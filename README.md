@@ -8,7 +8,7 @@ Boundaries between inputs and outputs:
 
 - Source extracts are obtained independently and live outside the repository, for example in sources/.
 - tools/ contains the Rust exporter and its tests.
-- platform.sh launches separate Rust export/release and Git tag tools. Run it without arguments for help, or pass -i / --interactive for the menu.
+- platform.sh exposes one publishing command: release. It prepares and audits the export, then asks before committing and pushing.
 - New releases keep one flat export in `dist/` with its `VERSION` and manifest. Git tags preserve the history. Earlier tags keep their original nested layout.
 
 ## Documentation
@@ -22,13 +22,11 @@ Boundaries between inputs and outputs:
 
 ## Export and verify locally
 
-    ./platform.sh quick-export
-    ./platform.sh quick-release
-    ./platform.sh export --source sources --snapshot YYYY-MM-DD --tag v0.1.2 --out tmp/export-v0.1.2
-    ./platform.sh release --tag v0.1.2 --out tmp/export-v0.1.2
+    ./platform.sh release
+    ./platform.sh release minor --preview
     ./platform.sh test
 
-Place the real source files in `tmp/sources/` with their source snapshot date (YYYY-MM-DD) in `tmp/sources/snapshot-date.txt`. The quick recipes export a joinable excerpt around Fès from those files. Recipes and tests write only their temporary work to `tmp/`, which is ignored by Git. They never generate sample values, write to the project’s `dist/`, or create repository tags.
+Place real upstream snapshots in tmp/sources/ with their source date in tmp/sources/snapshot-date.txt. A preview leaves dist/ and Git unchanged. Release cleans only its own temporary files after completion; it preserves the input snapshots and Rust target cache.
 
 Default label languages are English, French, Arabic, Spanish and Hebrew. Pass --langs en,fr,ar,es to export just that set. Each JSON file is a standard JSON array, not JSON Lines. Complete SQL exports are generated for PostgreSQL, SQLite and MySQL 8+ (the MySQL format also uses features present in MariaDB 10.6+). PostgreSQL sets the geo_catalog schema and additionally provides the native planar point (longitude, latitude); it is not a geodesic distance type.
 

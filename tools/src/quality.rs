@@ -178,6 +178,10 @@ fn check(audit: &mut Audit, dataset: &'static str, row: &Value, locales: &[Strin
 
 fn finish(audit: Audit) -> Result<()> {
     let dir = workspace::allocate("quality")?;
+    write_report(audit, &dir)
+}
+
+fn write_report(audit: Audit, dir: &Path) -> Result<()> {
     let path = dir.join("missing-data.json");
     let mut file = BufWriter::new(fs::File::create(&path)?);
     serde_json::to_writer_pretty(&mut file, &audit)?;
@@ -218,6 +222,10 @@ struct Place {
 /// translations in every language or a population figure. A null region means
 /// the source did not link that city to an admin-1 subdivision.
 pub fn recruitment(path: &Path) -> Result<()> {
+    recruitment_with_report(path, None)
+}
+
+pub fn recruitment_with_report(path: &Path, report_dir: Option<&Path>) -> Result<()> {
     use std::collections::{BTreeMap, BTreeSet};
     let manifest: Value = serde_json::from_reader(File::open(path.join("manifest.json"))?)?;
     let mut audit = Audit::default();
@@ -291,5 +299,8 @@ pub fn recruitment(path: &Path) -> Result<()> {
             }
         }
     }
-    finish(audit)
+    match report_dir {
+        Some(dir) => write_report(audit, dir),
+        None => finish(audit),
+    }
 }

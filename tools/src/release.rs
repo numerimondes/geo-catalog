@@ -124,7 +124,7 @@ pub fn run(args: impl Iterator<Item = String>) -> Result<()> {
     let staged = run.join("bundle");
     let outcome = (|| -> Result<bool> {
         if let Some(input) = input {
-            let files = emit::release_files(&input, &tag, true)?;
+            let files = public_assets(&input, &tag)?;
             fs::create_dir(&staged)?;
             for file in files {
                 fs::copy(
@@ -149,8 +149,8 @@ pub fn run(args: impl Iterator<Item = String>) -> Result<()> {
                 Some(&census_index::data_file("census-countries.json")),
             )?;
         }
-        emit::release_files(&staged, &tag, true)?;
-        quality::recruitment(&staged)?;
+        public_assets(&staged, &tag)?;
+        quality::recruitment_with_report(&staged, Some(&run))?;
         let Some((commit, annotation)) = messages else {
             println!("Preview only: dist/, Git and GitHub were not changed.");
             return Ok(false);
@@ -219,7 +219,7 @@ fn install(
     }
     command("git", &["add", "-A", "--", "dist"])?;
     command("git", &["commit", "-m", commit, "--", "dist"])?;
-    let files = emit::release_files(Path::new("dist"), tag, true)?;
+    let files = public_assets(Path::new("dist"), tag)?;
     for file in &files {
         let path = file.to_str().ok_or_else(|| err("Invalid asset path"))?;
         if gid(&["rev-parse", &format!("HEAD:{path}")])?
@@ -262,6 +262,46 @@ fn install(
         }
     }
     Ok(())
+}
+
+/// Refuse unexpected attachments even when listed and hashed in a supplied manifest.
+fn public_assets(path: &Path, tag: &str) -> Result<Vec<PathBuf>> {
+    let files = emit::release_files(path, tag, true)?;
+    let mut expected = std::collections::BTreeSet::from([
+        "VERSION",
+        "manifest.json",
+        "worlds.json",
+        "continents.json",
+        "countries.json",
+        "regions.json",
+        "cities.json",
+        "languages.json",
+        "label_locales.json",
+        "postgresql.sql",
+        "sqlite.sql",
+        "mysql.sql",
+        "census-countries.json",
+    ]);
+    if !tag.starts_with("v0.1.") && !tag.starts_with("v0.0.") {
+        expected.extend([
+            "currencies.json",
+            "territory_currencies.json",
+            "LICENSE-UNICODE.txt",
+        ]);
+    }
+    for file in &files {
+        let name = file
+            .file_name()
+            .and_then(|x| x.to_str())
+            .ok_or_else(|| err("Invalid release filename"))?;
+        if !expected.remove(name) || !fs::symlink_metadata(file)?.file_type().is_file() {
+            return Err(err(format!("Unexpected release asset: {name}")).into());
+        }
+    }
+    if !expected.is_empty() {
+        return Err(err(format!("Missing release assets: {expected:?}")).into());
+    }
+    Ok(files)
 }
 
 fn gid(args: &[&str]) -> io::Result<String> {

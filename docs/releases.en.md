@@ -1,27 +1,15 @@
 # Quality and releases
 
-## Strict verification
+## Publish a release
 
-`export --strict` audits source-derived rows before creating the version directory.
-`release --strict` audits existing export files before a preview or upload.
-The full report lives under `tmp/quality-*/missing-data.json`: it separates
-blocking gaps (requested translations, population or required keys) from
-advisory gaps (such as unknown language usage or an absent admin-1 match).
-A zero GeoNames population is treated as unconfirmed, not as a measured zero.
-Strict mode does not fill anything in.
+Run ./platform.sh release in a terminal. The version comes from the committed dist/VERSION. Choose patch, minor or major; the lower version components reset when appropriate. The commit message is also the annotated tag message by default, unless you choose a separate message. Review and confirm before the tool changes dist/ or Git.
 
-## Release
+The tool builds from tmp/sources/ (or validates a matching bundle provided with --bundle PATH), checks the public asset set, sizes and digests, and runs the TBR location-selector audit. It stages only dist/ from an otherwise clean checkout, commits it, checks the committed bytes, tags the result and pushes the branch and tag atomically. It then creates the GitHub Release and uploads the validated assets. GitHub CLI authentication is required unless --git-only is explicitly requested. No existing tag is moved or overwritten.
 
-From v0.1.2, export to a fresh directory, review it, then replace the contents of `dist/` with that bundle and commit. The exporter atomically installs a newly generated directory and refuses an existing output to avoid mixing versions. Bundle files live directly in `dist/`; past versions remain available in their Git tags. The uppercase `VERSION` file contains the exact tag followed by one newline, and must agree with the manifest. The tag command checks the committed files. Then run each operation separately:
+    ./platform.sh release
+    ./platform.sh release minor --preview
 
-    ./platform.sh tag v0.1.2                   # Guided in a terminal; otherwise preview
-    ./platform.sh tag v0.1.2 --preview         # Preview without prompts
-    ./platform.sh tag --tag v0.1.2 --create -i     # Create the local tag
-    ./platform.sh tag --tag v0.1.2 --push -i       # Push the existing tag
-    ./platform.sh release --tag v0.1.2           # Preview assets
-    ./platform.sh release --tag v0.1.2 --publish -i
-
-The last command uses an authenticated GitHub CLI and requires the same tag locally and on origin. It compares the checked-out bundle manifest and VERSION to those committed in the tag and checks every asset digest. To inspect an older nested release, use its historical checkout or point --out at its original parent directory. It never creates or pushes a tag. Use --yes instead of -i for explicitly confirmed automation. Release signing and automatic installation into an application are separate work, not part of this repository.
+A preview does not change dist/, Git or GitHub. Successful or cancelled releases clean only their own temporary files. If an operation fails, recovery files remain and the tool stops instead of attempting later steps. If the GitHub asset upload alone fails, the tag is already on origin: retry the asset upload for that same tag rather than issuing a new version. Source snapshots and the Rust target cache are never removed by release.
 
 Publish only public reference data, its attribution, and release metadata. Do not include application or production data, personal records or credentials.
 
@@ -45,9 +33,4 @@ A strict audit may flag gaps in the worldwide source. Review its report
 before approving publication; non-strict export or preview is not a claim
 of complete multilingual coverage.
 
-For the narrower location-selector contract, run
-`./platform.sh release --tag v0.1.2 --strict --profile tbr`.
-This checks real labels, row counts, unique IDs and country/region ownership.
-It does not require population data or a translation in every language.
-Omit the profile for the full global audit. Neither command publishes by
-default.
+The release audit checks real labels, row counts, unique IDs and country/region ownership. It does not require population data or a translation in every language.
