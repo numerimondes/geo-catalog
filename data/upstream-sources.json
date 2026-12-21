@@ -1,0 +1,14 @@
+[
+  {"file":"countryInfo.txt","kind":"input","url":"https://download.geonames.org/export/dump/countryInfo.txt"},
+  {"file":"admin1CodesASCII.txt","kind":"input","url":"https://download.geonames.org/export/dump/admin1CodesASCII.txt"},
+  {"file":"cities500.zip","kind":"input","url":"https://download.geonames.org/export/dump/cities500.zip"},
+  {"file":"alternateNamesV2.zip","kind":"input","url":"https://download.geonames.org/export/dump/alternateNamesV2.zip"},
+  {"file":"glottolog-languages.csv","kind":"input","url":"https://raw.githubusercontent.com/glottolog/glottolog-cldf/master/cldf/languages.csv"},
+  {"file":"glottolog-values.csv","kind":"input","url":"https://raw.githubusercontent.com/glottolog/glottolog-cldf/master/cldf/values.csv"},
+  {"file":"cldr-supplementalData.xml","kind":"input","url":"https://raw.githubusercontent.com/unicode-org/cldr/main/common/supplemental/supplementalData.xml"},
+  {"file":"cldr-{locale}.xml","kind":"input","url":"https://raw.githubusercontent.com/unicode-org/cldr/main/common/main/{locale}.xml","per_locale":true},
+  {"file":"PhoneNumberMetadata.xml","kind":"telephony","url":"https://raw.githubusercontent.com/google/libphonenumber/refs/tags/{version}/resources/PhoneNumberMetadata.xml"},
+  {"file":"iana-tlds.json","kind":"input","url":"https://data.iana.org/TLD/v1/tlds.json","since":"v0.2.1"},
+  {"file":"iana-registrar-ids.csv","kind":"input","url":"https://www.iana.org/assignments/registrar-ids/registrar-ids-1.csv","since":"v0.2.1"},
+  {"file":"domain-provider-directories.json","kind":"curated","since":"v0.2.1"}
+]

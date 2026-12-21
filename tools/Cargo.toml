@@ -7,8 +7,9 @@ publish = false
 [dependencies]
 csv = "1.4"
 quick-xml = "0.42"
+rusqlite = { version = "0.43.0", features = ["bundled"] }
 serde = { version = "1", features = ["derive"] }
-serde_json = "1"
+serde_json = { version = "1", features = ["float_roundtrip"] }
 sha2 = "0.10"
 zip = { version = "9.10", default-features = false, features = ["deflate-flate2-zlib-rs"] }
 

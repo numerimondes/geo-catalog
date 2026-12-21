@@ -8,7 +8,7 @@ use crate::{
         census::index,
         geography::{Catalog, Result},
     },
-    pipeline::{export, quality},
+    pipeline::{export, freshness, outputs, quality},
 };
 use sha2::{Digest, Sha256};
 use std::{
@@ -112,6 +112,7 @@ pub fn run(args: impl Iterator<Item = String>) -> Result<()> {
     let stamp = stamp.trim();
     crate::validate_snapshot(stamp)?;
     let locales = ["ar", "en", "es", "fr", "he"].map(str::to_owned);
+    progress("Check online sources against local snapshots", || freshness::verify(&source, &locales, &tag))?;
     let explicit_bundle = input.is_some();
     let input = match input {
         Some(path) => Some(path),
@@ -173,7 +174,9 @@ pub fn run(args: impl Iterator<Item = String>) -> Result<()> {
             public_assets(&staged, &tag)?;
             quality::recruitment_with_report(&staged, Some(&run))
         })?;
+        progress("Verify JSON and import all SQL exports in isolated databases", || outputs::verify(&staged, &run, &tag))?;
         print_verified_export(&staged, &tag, stamp)?;
+        println!("    {} Release {tag} is ready: online sources and exported data verified.\n", paint(Tone::Success, "[OK]"));
         if preview {
             println!("Preview only: dist/, Git and GitHub were not changed.");
             return Ok(false);
@@ -368,7 +371,7 @@ fn print_verified_export(path: &Path, tag: &str, stamp: &str) -> Result<()> {
     let bytes = fs::read(path.join("manifest.json"))?;
     let manifest: serde_json::Value = serde_json::from_slice(&bytes)?;
     println!("\n  Verified export: {}", paint(Tone::Success, tag));
-    println!("    Local source snapshot: {stamp} (upstream freshness not checked)");
+    println!("    Local source snapshot: {stamp}");
     println!("    Manifest SHA-256: {:x}", Sha256::digest(&bytes));
     if let Some(sources) = manifest["sources"].as_array() {
         println!("    Local inputs matched to the manifest:");

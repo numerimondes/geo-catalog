@@ -14,11 +14,11 @@ use std::{
     path::{Path, PathBuf},
 };
 
-struct Table {
-    name: &'static str,
-    title: [&'static str; 5],
-    fields: &'static str,
-    rows: Value,
+pub(crate) struct Table {
+    pub(crate) name: &'static str,
+    pub(crate) title: [&'static str; 5],
+    pub(crate) fields: &'static str,
+    pub(crate) rows: Value,
 }
 
 #[derive(Clone, Copy)]
@@ -344,6 +344,18 @@ pub fn export(
 
 /// Keep the same column names and keys in all engines. PostgreSQL additionally
 /// exposes its native planar point; all engines expose the same label view.
+pub(crate) fn verify_sql_for_rows(tables: &[Table], bundle: &Path, scratch: &Path) -> Result<()> {
+    for engine in [Engine::Postgres, Engine::Sqlite, Engine::Mysql] {
+        let file = format!("{}.sql", engine.name());
+        let rendered = scratch.join(&file);
+        dump(engine, tables, &rendered)?;
+        if metadata(&rendered)? != metadata(&bundle.join(&file))? {
+            return Err(io::Error::other(format!("{file} differs from the verified JSON datasets")).into());
+        }
+    }
+    Ok(())
+}
+
 fn dump(engine: Engine, tables: &[Table], path: &Path) -> Result<()> {
     let mut f = BufWriter::new(File::create(path)?);
     let json = match engine {

@@ -6,7 +6,7 @@ Geo Catalog publishes its data under `dist/` in Git tags. A tag contains one fix
 
 `manifest.json` lists the included datasets, row counts, source fingerprints and checksums of each file. The file size and SHA-256 help detect an incomplete or changed download. A checksum from an untrusted download does not prove who published it; applications that pin a version can verify it against the manifest from a trusted commit.
 
-A release checks the local source snapshots, the export files and the links between places. It does not check upstream websites for new data. A passed audit does not mean every language has a translation or every record has a population figure. The manifest identifies what was used for that release.
+Before publication, the release command compares online inputs with their local copies. A changed or unreachable source stops the release. It then checks the exported JSON and imports the SQL into isolated SQLite, PostgreSQL and MariaDB databases. The terminal shows the results before it asks for a commit message. A passed audit does not mean every language has a translation or every record has a population figure. The manifest identifies what was used for that release.
 
 ## Formats
 
