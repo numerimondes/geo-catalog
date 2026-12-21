@@ -338,6 +338,8 @@ fn public_assets(path: &Path, tag: &str) -> Result<Vec<PathBuf>> {
     }
     if crate::datasets::domains::required(tag) {
         expected.insert("domain_extensions.json");
+        expected.insert("domain_registrars.json");
+        expected.insert("domain_provider_directories.json");
     }
     for file in &files {
         let name = file
@@ -545,6 +547,7 @@ fn publishable_project_path(path: &str) -> bool {
             | "data/census-countries.json"
             | "data/census-country-aliases.json"
             | "data/census-sources.json"
+            | "data/domain-provider-directories.json"
     ) || ordinary
         && ((path.starts_with("docs/") && path.ends_with(".en.md"))
             || ((path.starts_with("tools/src/") || path.starts_with("tools/tests/"))

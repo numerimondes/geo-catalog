@@ -1,0 +1,20 @@
+[
+  {
+    "extension": "fr",
+    "source_url": "https://www.afnic.fr/noms-de-domaine/tout-savoir/annuaire-bureaux-enregistrement/",
+    "source_label": "Afnic",
+    "checked_on": "2026-12-21"
+  },
+  {
+    "extension": "ma",
+    "source_url": "https://www.anrt.ma/open-data",
+    "source_label": "ANRT",
+    "checked_on": "2026-12-21"
+  },
+  {
+    "extension": "uk",
+    "source_url": "https://registrars.nominet.uk/uk-namespace/registrar-agreement/list-of-registrars/",
+    "source_label": "Nominet",
+    "checked_on": "2026-12-21"
+  }
+]

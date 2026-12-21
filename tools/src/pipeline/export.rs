@@ -74,6 +74,13 @@ pub fn export(
     } else {
         None
     };
+    let registrars = crate::datasets::registrars::required(tag)
+        .then(|| crate::datasets::registrars::read(&source.join(crate::datasets::registrars::FILE)))
+        .transpose()?;
+    let provider_directories = domains
+        .as_ref()
+        .map(|domains| crate::datasets::provider_directories::read(&domains.rows))
+        .transpose()?;
     let mut locale_codes = BTreeSet::new();
     let languages: BTreeSet<_> = catalog
         .languages
@@ -186,6 +193,34 @@ pub fn export(
             rows: json!(domains.rows),
         });
     }
+    if let Some(registrars) = &registrars {
+        tables.push(Table {
+            name: "domain_registrars",
+            title: [
+                "Domain registrars",
+                "Bureaux d’enregistrement",
+                "مسجلو النطاقات",
+                "Registradores de dominios",
+                "רשמי מתחם",
+            ],
+            fields: "iana_id,name,source_status",
+            rows: json!(registrars),
+        });
+    }
+    if let Some(provider_directories) = &provider_directories {
+        tables.push(Table {
+            name: "domain_provider_directories",
+            title: [
+                "Domain provider directories",
+                "Annuaires des bureaux d’enregistrement",
+                "أدلة مزودي النطاقات",
+                "Directorios de proveedores de dominios",
+                "מדריכי ספקי מתחמים",
+            ],
+            fields: "extension,source_url,source_label,checked_on",
+            rows: json!(provider_directories),
+        });
+    }
     let mut coverage = std::collections::BTreeMap::new();
     let path = out;
     if path.exists() {
@@ -287,6 +322,13 @@ pub fn export(
             manifest["relationships"]["domain_extensions.country_code"] = json!("countries.code");
             manifest["domain_extensions"] = json!({"generated": domains.generated, "scope": "active IANA root delegations; normalized factual fields only; no registrar or manager data"});
         }
+        if registrars.is_some() {
+            manifest["domain_registrars"] = json!({"scope":"IANA registrar IDs and source status; no contact data or TLD authorization claims"});
+        }
+        if provider_directories.is_some() {
+            manifest["relationships"]["domain_provider_directories.extension"] =
+                json!("domain_extensions.name");
+        }
         serde_json::to_writer_pretty(&mut file, &manifest)?;
         file.write_all(b"\n")?;
         file.flush()?;
@@ -367,6 +409,25 @@ fn dump(engine: Engine, tables: &[Table], path: &Path) -> Result<()> {
         writeln!(
             f,
             "CREATE INDEX geo_domain_extensions_country ON domain_extensions(country_code);"
+        )?;
+    }
+    if tables.iter().any(|t| t.name == "domain_registrars") {
+        writeln!(
+            f,
+            "CREATE TABLE domain_registrars (iana_id BIGINT PRIMARY KEY NOT NULL, name VARCHAR(255) NOT NULL, source_status VARCHAR(16) NOT NULL CHECK(source_status IN ('Accredited','Terminated'))){mysql};"
+        )?;
+        writeln!(
+            f,
+            "CREATE INDEX geo_domain_registrars_status ON domain_registrars(source_status);"
+        )?;
+    }
+    if tables
+        .iter()
+        .any(|t| t.name == "domain_provider_directories")
+    {
+        writeln!(
+            f,
+            "CREATE TABLE domain_provider_directories (extension VARCHAR(63) NOT NULL PRIMARY KEY, source_url TEXT NOT NULL, source_label VARCHAR(255) NOT NULL, checked_on VARCHAR(10) NOT NULL, FOREIGN KEY(extension) REFERENCES domain_extensions(name)){mysql};"
         )?;
     }
     let money = tables.iter().any(|t| t.name == "currencies");
@@ -495,6 +556,22 @@ pub(crate) fn source_manifest(source: &Path, locales: &[String], tag: &str) -> R
             "source": crate::datasets::domains::SOURCE,
             "file": metadata(&domain_source)?,
             "reuse_scope": "normalized factual delegation fields only; original bytes not distributed"
+        }));
+    }
+    if crate::datasets::registrars::required(tag) {
+        sources.push(json!({
+            "source": crate::datasets::registrars::SOURCE,
+            "license": "CC0-1.0",
+            "license_url": crate::datasets::registrars::TERMS,
+            "file": metadata(&source.join(crate::datasets::registrars::FILE))?,
+            "reuse_scope": "assigned IANA registrar ID, registered name and source status only"
+        }));
+    }
+    if crate::datasets::domains::required(tag) {
+        sources.push(json!({
+            "source": "data/domain-provider-directories.json",
+            "file": metadata(&crate::datasets::provider_directories::snapshot())?,
+            "reuse_scope": "catalogue-authored links; upstream directory contents not included"
         }));
     }
     Ok(sources)

@@ -1,4 +1,4 @@
-# Sources and refresh
+# Sources and census dates
 
 ## Sources
 
@@ -30,22 +30,7 @@ separate facts. An announced census is not an announced publication date.
   connect source labels to catalogue codes. Unknown dates and unmatched rows
   remain explicit; no date is inferred from a prior cycle.
 
-```sh
-./platform.sh calendar
-./platform.sh calendar --refresh
-./platform.sh calendar --refresh --write-registry
-```
-
-The collector requires curl. `--refresh` explicitly checks sources and writes
-snapshots and a preview index under `tmp/census/`. Add `--write-registry` to
-update the tracked world index in `data/`. There is no fixed polling interval:
-use announced dates to plan future checks. An unannounced date does not trigger
-a scheduled download.
-
-Downloads retry automatically and can use an official mirror. An operator can
-configure `GEO_CATALOG_HTTPS_PROXY` as a last resort; HTTPS certificate checks
-remain enabled. Failed or unrecognized downloads leave the prior snapshot
-intact. The collector does not replace place populations or publish a release.
+The reference index is separate from place populations. It records announced dates where available; gaps stay unknown rather than being filled from a previous census cycle.
 
 ### Catalogue scope
 
