@@ -211,6 +211,15 @@ fn install(
     }
     command("git", &["commit", "-m", commit])?;
     let files = public_assets(Path::new("dist"), tag)?;
+    let (manifest, version) = terminal::committed_bundle("HEAD", tag)?
+        .ok_or_else(|| err("The release commit has no catalogue manifest"))?;
+    if manifest != fs::read("dist/manifest.json")?
+        || version.as_deref() != Some(fs::read("dist/VERSION")?.as_slice())
+    {
+        return Err(
+            err("The committed manifest or VERSION differs from the validated bundle").into(),
+        );
+    }
     for file in &files {
         let path = file.to_str().ok_or_else(|| err("Invalid asset path"))?;
         if gid(&["rev-parse", &format!("HEAD:{path}")])?

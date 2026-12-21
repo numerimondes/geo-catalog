@@ -10,17 +10,12 @@ mod telephony;
 mod terminal;
 mod workspace;
 use catalog::{Catalog, Result};
-use std::{
-    collections::BTreeMap,
-    env, io,
-    path::PathBuf,
-    process::{Command, ExitCode},
-};
+use std::{collections::BTreeMap, env, io, path::PathBuf, process::ExitCode};
 
 const HELP: &str = "Geo Catalog\n\
   ./platform.sh export --source sources --snapshot YYYY-MM-DD --tag v0.1.0 [--langs en,fr,ar,es,he] [--strict]\n\
-  ./platform.sh release --tag v0.1.0 [--strict [--profile tbr]] [--publish [--yes | -i]]\n\
-Release previews by default; --publish requires an existing remote tag. Both accept --out.";
+  ./platform.sh release [patch|minor|major] [--preview]\n\
+Publication uses only Git.";
 
 fn main() -> ExitCode {
     match run() {
@@ -52,25 +47,10 @@ fn run() -> Result<()> {
         return demo::run(op == "quick-release");
     }
     let mut options = BTreeMap::new();
-    let mut publish = false;
     let mut strict = false;
-    let mut yes = false;
-    let mut interactive = false;
     while let Some(flag) = args.next() {
         if flag == "--strict" && matches!(op.as_str(), "export" | "release") {
             strict = true;
-            continue;
-        }
-        if flag == "--publish" && op == "release" {
-            publish = true;
-            continue;
-        }
-        if matches!(flag.as_str(), "--interactive" | "-i") && op == "release" {
-            interactive = true;
-            continue;
-        }
-        if flag == "--yes" && op == "release" {
-            yes = true;
             continue;
         }
         if !matches!(
@@ -159,29 +139,7 @@ fn run() -> Result<()> {
             for file in &files {
                 println!("  • {}", file.display());
             }
-            if publish {
-                if !terminal::confirm(
-                    &format!("Publish these assets to existing remote tag {tag}?"),
-                    yes,
-                    interactive,
-                )? {
-                    println!("Cancelled: no release was published.");
-                    return Ok(());
-                }
-                terminal::verify_publish_tag(tag, &bundle)?;
-                let status = Command::new("gh")
-                    .args(["release", "create", tag, "--verify-tag", "--title"])
-                    .arg(format!("Geo Catalog {tag}"))
-                    .args(["--notes", "Versioned reference datasets."])
-                    .args(&files)
-                    .status()?;
-                if !status.success() {
-                    return Err(io::Error::other("GitHub release creation failed").into());
-                }
-                println!("[OK]  Published {tag}");
-            } else {
-                println!("Preview only: no tag or release was published.");
-            }
+            println!("Preview only: no tag or release was published.");
         }
         _ => return Err(io::Error::other(HELP).into()),
     }
