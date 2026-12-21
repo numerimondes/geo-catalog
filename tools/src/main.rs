@@ -137,7 +137,7 @@ fn run() -> Result<()> {
             terminal::heading("Release assets");
             println!("  Version  {tag}");
             for file in &files {
-                println!("  • {}", file.display());
+                println!("  - {}", file.display());
             }
             println!("Preview only: no tag or release was published.");
         }

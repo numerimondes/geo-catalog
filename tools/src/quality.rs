@@ -187,10 +187,10 @@ fn write_report(audit: Audit, dir: &Path) -> Result<()> {
     serde_json::to_writer_pretty(&mut file, &audit)?;
     file.flush()?;
     println!(
-        "  Strict audit: {} blocking records; {} advisory records\n  Report: {}",
+        "  Strict audit: {} blocking records; {} advisory records\n    Report: {}",
         audit.blocking.len(),
         audit.advisory.len(),
-        path.display()
+        workspace::display_path(&path).display()
     );
     for gap in audit.blocking.iter().take(6) {
         println!("  {} / {}: {}", gap.dataset, gap.key, gap.fields.join(", "));

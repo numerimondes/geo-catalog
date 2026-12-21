@@ -4,16 +4,34 @@ use std::{
     io::{self, IsTerminal, Write},
 };
 
-pub fn heading(title: &str) {
+/// ANSI styling is kept separate from printable (ASCII) CLI labels.
+pub enum Tone {
+    Title,
+    Accent,
+    Success,
+    Warning,
+}
+
+pub fn paint(tone: Tone, text: &str) -> String {
     if io::stdout().is_terminal()
         && env::var_os("NO_COLOR").is_none()
         && env::var("CLICOLOR").as_deref() != Ok("0")
         && env::var("TERM").as_deref() != Ok("dumb")
     {
-        println!("\x1b[1;35m{title}\x1b[0m");
+        let ansi = match tone {
+            Tone::Title => "1;35",
+            Tone::Accent => "36",
+            Tone::Success => "32",
+            Tone::Warning => "33",
+        };
+        format!("\x1b[{ansi}m{text}\x1b[0m")
     } else {
-        println!("{title}");
+        text.to_owned()
     }
+}
+
+pub fn heading(title: &str) {
+    println!("{}", paint(Tone::Title, title));
 }
 
 /// Refuse write operations in non-interactive calls unless explicitly approved.
@@ -31,7 +49,7 @@ pub fn confirm(question: &str, yes: bool, interactive: bool) -> io::Result<bool>
             "Use --yes to confirm in non-interactive mode",
         ));
     }
-    print!("{question} [y/N]: ");
+    print!("  {} [y/N]: ", paint(Tone::Warning, question));
     io::stdout().flush()?;
     let mut answer = String::new();
     io::stdin().read_line(&mut answer)?;

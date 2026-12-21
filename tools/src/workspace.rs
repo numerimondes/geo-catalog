@@ -24,3 +24,11 @@ pub fn allocate(kind: &str) -> io::Result<PathBuf> {
         .map_err(|e| io::Error::new(e.kind(), format!("{}: {e}", dir.display())))?;
     Ok(dir)
 }
+
+/// Show paths inside the checkout relative to the platform command directory.
+pub fn display_path(path: &Path) -> PathBuf {
+    match path.strip_prefix(scratch()) {
+        Ok(relative) => Path::new("tmp").join(relative),
+        Err(_) => path.to_path_buf(),
+    }
+}

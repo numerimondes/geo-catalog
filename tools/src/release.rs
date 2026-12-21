@@ -12,6 +12,7 @@ use std::{
     thread,
     time::{Duration, Instant},
 };
+use terminal::{Tone, paint};
 
 const HELP: &str = "Usage: ./platform.sh release [patch|minor|major] [--preview] [--bundle PATH]\n\
 Choose a version in a terminal. --preview leaves dist and Git untouched.";
@@ -50,10 +51,17 @@ pub fn run(args: impl Iterator<Item = String>) -> Result<()> {
     let head = gid(&["rev-parse", "HEAD"])?;
     let branch = gid(&["symbolic-ref", "HEAD"])?;
     terminal::heading("Geo Catalog release");
-    println!("  Current  {old}");
+    println!();
+    println!("  {:<10} {}", "Current", paint(Tone::Accent, old));
+    println!("\n  Version options");
     for kind in ["patch", "minor", "major"] {
-        println!("  {kind:<8} {}", next_version(old, kind)?);
+        println!(
+            "    {} {}",
+            paint(Tone::Accent, &format!("{kind:<8}")),
+            next_version(old, kind)?
+        );
     }
+    println!();
     let bump = match bump {
         Some(value) => value,
         None if tty => match ask("Release type", "patch")? {
@@ -65,16 +73,20 @@ pub fn run(args: impl Iterator<Item = String>) -> Result<()> {
     let tag = next_version(old, &bump)?;
     let tag_ref = format!("refs/tags/{tag}");
     println!(
-        "  Plan     {old} → {tag}\n  Branch   {} → origin",
+        "\n  Release plan\n    {:<10} {}\n    {:<10} {} -> origin",
+        "Version",
+        paint(Tone::Accent, &format!("{old} -> {tag}")),
+        "Branch",
         branch.trim_start_matches("refs/heads/")
     );
     let changes = reviewed_changes()?;
     if !changes.is_empty() {
-        println!("  Project files included in the release commit:");
+        println!("\n  Files included in the release commit");
         for change in &changes {
             println!("    {} {}", change.state, change.path);
         }
     }
+    println!();
     let messages = if preview {
         None
     } else {
@@ -121,7 +133,8 @@ pub fn run(args: impl Iterator<Item = String>) -> Result<()> {
     let outcome = (|| -> Result<bool> {
         let mut reused = false;
         if let Some(input) = input {
-            println!("  Found a prepared export for {tag} (snapshot {stamp}).");
+            println!("\n  Export verification");
+            println!("    Found a prepared export for {tag} (snapshot {stamp}).");
             let ready = progress(
                 "Verify local source fingerprints and prepared files",
                 || verify_prepared(&input, &tag, stamp, &source, &locales),
@@ -175,6 +188,7 @@ pub fn run(args: impl Iterator<Item = String>) -> Result<()> {
             println!("Preview only: dist/, Git and GitHub were not changed.");
             return Ok(false);
         };
+        println!();
         if !terminal::confirm(
             &format!("Publish {tag} (replace dist/, commit, tag and push to origin)?"),
             false,
@@ -199,15 +213,21 @@ pub fn run(args: impl Iterator<Item = String>) -> Result<()> {
     match outcome {
         Ok(published) => {
             if let Err(error) = fs::remove_dir_all(&run) {
-                eprintln!("Could not clean {}: {error}", run.display());
+                eprintln!(
+                    "Could not clean {}: {error}",
+                    workspace::display_path(&run).display()
+                );
             }
             if published {
-                println!("[OK] Published {tag}");
+                println!("\n  {} Published {tag}", paint(Tone::Success, "[OK]"));
             }
             Ok(())
         }
         Err(error) => {
-            eprintln!("Stopped. Recovery files: {}", run.display());
+            eprintln!(
+                "Stopped. Recovery files: {}",
+                workspace::display_path(&run).display()
+            );
             Err(error)
         }
     }
@@ -409,7 +429,7 @@ fn verify_prepared(
 /// Report the active operation even while its libraries are doing blocking work.
 fn progress<T>(label: &str, work: impl FnOnce() -> Result<T>) -> Result<T> {
     let started = Instant::now();
-    println!("  → {label}");
+    println!("    {} {label}", paint(Tone::Accent, "[..]"));
     let result = thread::scope(|scope| {
         let (finished, tick) = mpsc::channel::<()>();
         scope.spawn(move || {
@@ -417,7 +437,7 @@ fn progress<T>(label: &str, work: impl FnOnce() -> Result<T>) -> Result<T> {
                 tick.recv_timeout(Duration::from_secs(3)),
                 Err(mpsc::RecvTimeoutError::Timeout)
             ) {
-                println!("    {}s elapsed · {label}", started.elapsed().as_secs());
+                println!("         {label}: {}s elapsed", started.elapsed().as_secs());
             }
         });
         let result = work();
@@ -425,7 +445,11 @@ fn progress<T>(label: &str, work: impl FnOnce() -> Result<T>) -> Result<T> {
         result
     });
     if result.is_ok() {
-        println!("  ✓ {label} ({:.1}s)", started.elapsed().as_secs_f64());
+        println!(
+            "    {} {label} ({:.1}s)",
+            paint(Tone::Success, "[OK]"),
+            started.elapsed().as_secs_f64()
+        );
     }
     result
 }
@@ -529,7 +553,7 @@ fn git_raw(args: &[&str]) -> io::Result<String> {
     String::from_utf8(result.stdout).map_err(io::Error::other)
 }
 fn ask(question: &str, default: &str) -> io::Result<Option<String>> {
-    print!("  {question} [{default}]: ");
+    print!("  {} [{default}]: ", paint(Tone::Accent, question));
     io::stdout().flush()?;
     let mut answer = String::new();
     if io::stdin().read_line(&mut answer)? == 0 {

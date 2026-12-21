@@ -162,7 +162,7 @@ fn run(options: Options) -> io::Result<()> {
         }
         return Err(io::Error::other("Specify a version, for example v0.1.0"));
     }
-    terminal::heading("GEO CATALOG · GIT TAG");
+    terminal::heading("GEO CATALOG - GIT TAG");
     let tag = match options.tag {
         Some(tag) => tag,
         None => match choose_version(&committed_versions()?)? {
@@ -205,7 +205,10 @@ fn run(options: Options) -> io::Result<()> {
         if !preview {
             return Err(io::Error::other(message));
         }
-        println!("  Next      {message}");
+        println!(
+            "  {}      {message}",
+            terminal::paint(terminal::Tone::Accent, "Next")
+        );
     }
     if preview {
         println!("Preview only: no Git changes.");
@@ -233,12 +236,18 @@ fn run(options: Options) -> io::Result<()> {
             &format!("Geo Catalog {tag}"),
             commit,
         ])?;
-        println!("[OK]  Created local tag {tag}");
+        println!(
+            "{}  Created local tag {tag}",
+            terminal::paint(terminal::Tone::Success, "[OK]")
+        );
     }
     if guided || options.action == Action::Push {
         if terminal::confirm(&format!("Push {tag} to origin?"), options.yes, tty)? {
             git(&["push", "origin", &reference])?;
-            println!("[OK]  Pushed {tag} to origin");
+            println!(
+                "{}  Pushed {tag} to origin",
+                terminal::paint(terminal::Tone::Success, "[OK]")
+            );
         } else {
             println!("Nothing pushed. {tag} remains local.");
         }
