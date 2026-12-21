@@ -6,6 +6,8 @@
 - [Glottolog CLDF](https://github.com/glottolog/glottolog-cldf) (CC BY 4.0): cldf/languages.csv and cldf/values.csv, saved as glottolog-languages.csv and glottolog-values.csv.
 - [Unicode CLDR](https://github.com/unicode-org/cldr) (Unicode 3.0): common/supplemental/supplementalData.xml as cldr-supplementalData.xml, and common/main/LANGUAGE.xml as cldr-LANGUAGE.xml for each requested locale.
 
+- [Google libphonenumber v9.0.45](https://github.com/google/libphonenumber/tree/v9.0.45) (Apache 2.0): the pinned [telephone metadata](../data/telephony/libphonenumber-v9.0.45/PhoneNumberMetadata.xml) and its [license](../data/telephony/libphonenumber-v9.0.45/LICENSE) are bundled in the repository for offline exports. Only each geographic territory’s `id` and `countryCode` are used.
+
 Each release manifest records the exact source digests, selected outputs, and language coverage. Sources are never altered by the exporter. Language usage is unknown when sources provide insufficient evidence. An unlabeled source name is stored under und; absent translations are not fabricated.
 
 ## Census publication calendar

@@ -12,16 +12,16 @@ Strict mode does not fill anything in.
 
 ## Release
 
-Export first, review the public data, and commit the versioned files in dist/. Then run each operation separately:
+From v0.1.2, export to a fresh directory, review it, then replace the contents of `dist/` with that bundle and commit. The exporter atomically installs a newly generated directory and refuses an existing output to avoid mixing versions. Bundle files live directly in `dist/`; past versions remain available in their Git tags. The uppercase `VERSION` file contains the exact tag followed by one newline, and must agree with the manifest. The tag command checks the committed files. Then run each operation separately:
 
-    ./platform.sh tag v0.1.0                   # Guided in a terminal; otherwise preview
-    ./platform.sh tag v0.1.0 --preview         # Preview without prompts
-    ./platform.sh tag --tag v0.1.0 --create -i     # Create the local tag
-    ./platform.sh tag --tag v0.1.0 --push -i       # Push the existing tag
-    ./platform.sh release --tag v0.1.0           # Preview assets
-    ./platform.sh release --tag v0.1.0 --publish -i
+    ./platform.sh tag v0.1.2                   # Guided in a terminal; otherwise preview
+    ./platform.sh tag v0.1.2 --preview         # Preview without prompts
+    ./platform.sh tag --tag v0.1.2 --create -i     # Create the local tag
+    ./platform.sh tag --tag v0.1.2 --push -i       # Push the existing tag
+    ./platform.sh release --tag v0.1.2           # Preview assets
+    ./platform.sh release --tag v0.1.2 --publish -i
 
-The last command uses an authenticated GitHub CLI and requires that the tag already exists on GitHub. It never creates or pushes a tag. Use --yes instead of -i for explicitly confirmed automation. Release signing and automatic installation into an application are separate work, not part of this repository.
+The last command uses an authenticated GitHub CLI and requires the same tag locally and on origin. It compares the checked-out bundle manifest and VERSION to those committed in the tag and checks every asset digest. To inspect an older nested release, use its historical checkout or point --out at its original parent directory. It never creates or pushes a tag. Use --yes instead of -i for explicitly confirmed automation. Release signing and automatic installation into an application are separate work, not part of this repository.
 
 Publish only public reference data, its attribution, and release metadata. Do not include application or production data, personal records or credentials.
 
@@ -46,7 +46,7 @@ before approving publication; non-strict export or preview is not a claim
 of complete multilingual coverage.
 
 For the narrower location-selector contract, run
-`./platform.sh release --tag v0.1.0 --strict --profile tbr`.
+`./platform.sh release --tag v0.1.2 --strict --profile tbr`.
 This checks real labels, row counts, unique IDs and country/region ownership.
 It does not require population data or a translation in every language.
 Omit the profile for the full global audit. Neither command publishes by

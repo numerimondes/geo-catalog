@@ -1489,24 +1489,6 @@
     {
       "calendar": [
         {
-          "country_code": "EH",
-          "latest_observed": null,
-          "next_announced": null,
-          "source_name": "Western Sahara"
-        }
-      ],
-      "calendar_status": "listed",
-      "country_code": "EH",
-      "global_source": "unsd-census",
-      "label": {
-        "en": "Western Sahara"
-      },
-      "national_statistical_offices": [],
-      "official_releases": []
-    },
-    {
-      "calendar": [
-        {
           "country_code": "ER",
           "latest_observed": null,
           "next_announced": null,

@@ -1,9 +1,11 @@
 mod calendar;
 mod catalog;
 mod census_index;
+mod currencies;
 mod demo;
 mod emit;
 mod quality;
+mod telephony;
 mod terminal;
 mod workspace;
 use catalog::{Catalog, Result};
@@ -120,7 +122,7 @@ fn run() -> Result<()> {
             println!(
                 "  Version  {tag}\n  Source   {}\n  Output   {}",
                 source.display(),
-                out.join(tag).display()
+                out.display()
             );
             let catalog = Catalog::read(&source, &locales)?;
             if strict {
@@ -138,15 +140,14 @@ fn run() -> Result<()> {
             println!("[OK]  Export complete");
         }
         "release" => {
-            let (manifest_tag, files) = emit::release_files(&out.join(tag))?;
-            if manifest_tag != tag {
-                return Err(io::Error::other("Manifest and requested tag differ").into());
-            }
+            let flat = out.join("VERSION").exists() || out.join("manifest.json").exists();
+            let bundle = if flat { out.clone() } else { out.join(tag) };
+            let files = emit::release_files(&bundle, tag, flat)?;
             if strict {
                 if profile == Some("tbr") {
-                    quality::recruitment(&out.join(tag))?;
+                    quality::recruitment(&bundle)?;
                 } else {
-                    quality::release(&out.join(tag))?;
+                    quality::release(&bundle)?;
                 }
             }
             terminal::heading("Release assets");
@@ -163,6 +164,7 @@ fn run() -> Result<()> {
                     println!("Cancelled: no release was published.");
                     return Ok(());
                 }
+                terminal::verify_publish_tag(tag, &bundle)?;
                 let status = Command::new("gh")
                     .args(["release", "create", tag, "--verify-tag", "--title"])
                     .arg(format!("Geo Catalog {tag}"))

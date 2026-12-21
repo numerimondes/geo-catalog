@@ -91,6 +91,15 @@ impl Options {
 /// Only propose exports committed at HEAD, never directories left by a local
 /// recipe. Sort numeric components so v0.10.0 correctly follows v0.9.0.
 fn committed_versions() -> io::Result<Vec<String>> {
+    let flat = Command::new("git")
+        .args(["show", "HEAD:dist/VERSION"])
+        .output()?;
+    if flat.status.success() {
+        let tag = String::from_utf8_lossy(&flat.stdout).trim().to_owned();
+        terminal::validate_tag(&tag)?;
+        terminal::committed_bundle("HEAD", &tag)?;
+        return Ok(vec![tag]);
+    }
     let files = git(&["ls-tree", "-r", "--name-only", "HEAD", "--", "dist"])?;
     let mut versions = Vec::new();
     for path in String::from_utf8_lossy(&files.stdout).lines() {
@@ -187,15 +196,12 @@ fn run(options: Options) -> io::Result<()> {
             "not yet created"
         }
     );
-    let manifest = format!("{commit}:dist/{tag}/manifest.json");
-    let exported = Command::new("git")
-        .args(["cat-file", "-e", &manifest])
-        .output()?
-        .status
-        .success();
+    let exported = terminal::committed_bundle(commit, &tag)?.is_some();
     let preview = options.action == Action::Preview || (options.action == Action::Auto && !guided);
     if !exported {
-        let message = format!("Export {tag} and commit dist/{tag} before tagging it.");
+        let message = format!(
+            "Export {tag} and commit dist/ with its VERSION and manifest before tagging it."
+        );
         if !preview {
             return Err(io::Error::other(message));
         }

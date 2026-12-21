@@ -46,12 +46,11 @@ pub fn run(preview_release: bool) -> Result<()> {
         .languages
         .retain(|language| locales.contains(&language.code));
     let sample = serde_json::to_string_pretty(city)?;
-    let out = workspace::allocate("preview")?;
-    emit::export(catalog, &source, &out, &locales, snapshot, TAG, None)?;
-    let path = out.join(TAG);
+    let path = workspace::allocate("preview")?.join("bundle");
+    emit::export(catalog, &source, &path, &locales, snapshot, TAG, None)?;
     if preview_release {
         terminal::heading("Release preview · real source excerpt (not for publication)");
-        let (_, files) = emit::release_files(&path)?;
+        let files = emit::release_files(&path, TAG, true)?;
         for file in &files {
             println!(
                 "  • {}",

@@ -122,6 +122,14 @@ fn check(audit: &mut Audit, dataset: &'static str, row: &Value, locales: &[Strin
             required.push((*link).into());
         }
     }
+    if dataset == "countries" {
+        let code = &row["calling_code"];
+        if code.is_null() {
+            optional.push("calling_code".into());
+        } else if !code.as_str().is_some_and(crate::telephony::is_calling_code) {
+            required.push("calling_code".into());
+        }
+    }
     if dataset == "cities" {
         if !row["population"].as_u64().is_some_and(|p| p > 0) {
             required.push("population".into());
@@ -200,6 +208,8 @@ struct Place {
     country_code: Option<String>,
     #[serde(default)]
     region_id: Option<i64>,
+    #[serde(default)]
+    calling_code: Option<String>,
     label: std::collections::BTreeMap<String, String>,
 }
 
@@ -242,6 +252,13 @@ pub fn recruitment(path: &Path) -> Result<()> {
                     || !countries.insert(key.clone())
                 {
                     fields.push("code".into());
+                }
+                if row
+                    .calling_code
+                    .as_deref()
+                    .is_some_and(|code| !crate::telephony::is_calling_code(code))
+                {
+                    fields.push("calling_code".into());
                 }
             } else {
                 let cc = row.country_code.as_deref().unwrap_or_default();

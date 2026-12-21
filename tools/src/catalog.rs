@@ -42,6 +42,7 @@ pub struct Country {
     pub code3: String,
     pub geoname_id: i64,
     pub continent_code: String,
+    pub calling_code: Option<String>,
     pub label: Label,
 }
 #[derive(Serialize)]
@@ -49,12 +50,16 @@ pub struct Region {
     pub id: i64,
     pub code: String,
     pub country_code: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_country_code: Option<String>,
     pub label: Label,
 }
 #[derive(Serialize)]
 pub struct City {
     pub id: i64,
     pub country_code: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_country_code: Option<String>,
     pub region_id: Option<i64>,
     pub latitude: f64,
     pub longitude: f64,
@@ -129,6 +134,7 @@ impl Catalog {
             label: names(labels),
         })
         .collect();
+        let calling_codes = crate::telephony::read_calling_codes(&crate::telephony::snapshot())?;
         let mut countries = BTreeMap::<String, Country>::new();
         rows(
             BufReader::new(File::open(source.join("countryInfo.txt"))?),
@@ -157,6 +163,7 @@ impl Catalog {
                             raw_id.parse()?
                         },
                         continent_code: continent.into(),
+                        calling_code: calling_codes.get(code).cloned(),
                         label: one_name("en", field(r, 4)?),
                     },
                 )
@@ -183,6 +190,7 @@ impl Catalog {
                         id,
                         code: code.into(),
                         country_code: country.into(),
+                        source_country_code: None,
                         label: one_name("und", field(r, 1)?),
                     },
                 )
@@ -207,6 +215,7 @@ impl Catalog {
                 City {
                     id,
                     country_code: country.into(),
+                    source_country_code: None,
                     region_id: region_codes.get(&region).copied(),
                     latitude,
                     longitude,
@@ -270,6 +279,7 @@ impl Catalog {
             merge(entry.id, &mut entry.label);
         }
 
+        apply_publication_view(&mut countries, &mut regions, &mut cities)?;
         let languages = languages(source, locales)?;
         if countries.is_empty() || regions.is_empty() || cities.is_empty() || languages.is_empty() {
             return Err(invalid("A required dataset is empty").into());
@@ -283,6 +293,72 @@ impl Catalog {
             languages,
         })
     }
+}
+
+pub(crate) const GROUPED_SOURCE: &str = "EH";
+pub(crate) const GROUPED_DESTINATION: &str = "MA";
+pub(crate) const REGION_EVIDENCE: &str = "https://www.hcp.ma/file/246713/#page=16";
+pub(crate) const REVIEWED_REGIONS: [(i64, i64); 2] = [(2463447, 11281886), (2462881, 11281885)];
+
+/// Project the public catalogue hierarchy after source normalization. Retain each
+/// record's identifier and observed figures; never invent a subdivision link.
+fn apply_publication_view(
+    countries: &mut BTreeMap<String, Country>,
+    regions: &mut BTreeMap<i64, Region>,
+    cities: &mut BTreeMap<i64, City>,
+) -> Result<()> {
+    if countries.contains_key(GROUPED_SOURCE) && !countries.contains_key(GROUPED_DESTINATION) {
+        return Err(invalid("Publication target MA is missing from country data").into());
+    }
+    for row in regions
+        .values_mut()
+        .filter(|row| row.country_code == GROUPED_SOURCE)
+    {
+        row.source_country_code = Some(std::mem::replace(
+            &mut row.country_code,
+            GROUPED_DESTINATION.into(),
+        ));
+    }
+    for row in cities
+        .values_mut()
+        .filter(|row| row.country_code == GROUPED_SOURCE)
+    {
+        row.source_country_code = Some(std::mem::replace(
+            &mut row.country_code,
+            GROUPED_DESTINATION.into(),
+        ));
+        if let Some((_, region)) = REVIEWED_REGIONS.iter().find(|(city, _)| *city == row.id) {
+            if regions
+                .get(region)
+                .is_none_or(|region| region.country_code != GROUPED_DESTINATION)
+            {
+                return Err(invalid(format!(
+                    "Reviewed region {region} is missing or has an unexpected parent for city {}",
+                    row.id
+                ))
+                .into());
+            }
+            row.region_id = Some(*region);
+        }
+    }
+    countries.remove(GROUPED_SOURCE);
+    for row in regions.values() {
+        if !countries.contains_key(&row.country_code) {
+            return Err(invalid(format!("Published region {} has no country", row.id)).into());
+        }
+    }
+    for row in cities.values() {
+        if !countries.contains_key(&row.country_code)
+            || row.region_id.is_some_and(|region| {
+                regions
+                    .get(&region)
+                    .is_none_or(|region| region.country_code != row.country_code)
+            })
+        {
+            return Err(invalid(format!("Published city {} has an invalid parent", row.id)).into());
+        }
+    }
+    Ok(())
 }
 
 /// Keep translations, scripts, and spoken/signed classification independent.
@@ -426,7 +502,7 @@ fn cldr_names(source: &Path, locale: &str) -> Result<Label> {
     Ok(entries)
 }
 
-fn attr(e: &BytesStart<'_>, key: &str) -> Result<Option<String>> {
+pub(crate) fn attr(e: &BytesStart<'_>, key: &str) -> Result<Option<String>> {
     for a in e.attributes() {
         let a = a?;
         if a.key.as_ref() == key {

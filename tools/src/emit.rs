@@ -60,6 +60,11 @@ pub fn export(
     tag: &str,
     census_reference: Option<&Path>,
 ) -> Result<()> {
+    let version = tag.trim_start_matches('v').split('.').collect::<Vec<_>>();
+    let historical = matches!(version.as_slice(), [major, minor, _] if *major != "0" || !matches!(*minor, "0" | "1"));
+    let money = historical
+        .then(|| crate::currencies::read(source, locales, &catalog.countries))
+        .transpose()?;
     let mut locale_codes = BTreeSet::new();
     let languages: BTreeSet<_> = catalog
         .languages
@@ -75,6 +80,12 @@ pub fn export(
         .chain(catalog.regions.iter().map(|x| &x.label))
         .chain(catalog.cities.iter().map(|x| &x.label))
         .chain(catalog.languages.iter().map(|x| &x.label))
+        .chain(
+            money
+                .iter()
+                .flat_map(|x| &x.currencies)
+                .flat_map(|row| [&row.label, &row.symbol]),
+        )
     {
         locale_codes.extend(label.keys().map(String::as_str));
     }
@@ -82,7 +93,7 @@ pub fn export(
         .into_iter()
         .map(|code| json!({"code":code,"language_code":languages.contains(code).then_some(code)}))
         .collect();
-    let tables = [
+    let mut tables = vec![
         Table {
             name: "worlds",
             title: ["Worlds", "Mondes", "العوالم", "Mundos", "עולמות"],
@@ -110,19 +121,19 @@ pub fn export(
                 "Países y territorios",
                 "מדינות וטריטוריות",
             ],
-            fields: "code,code3,geoname_id,continent_code,label",
+            fields: "code,code3,geoname_id,continent_code,calling_code,label",
             rows: json!(catalog.countries),
         },
         Table {
             name: "regions",
             title: ["Regions", "Régions", "المناطق", "Regiones", "אזורים"],
-            fields: "id,code,country_code,label",
+            fields: "id,code,country_code,source_country_code,label",
             rows: json!(catalog.regions),
         },
         Table {
             name: "cities",
             title: ["Cities", "Villes", "المدن", "Ciudades", "ערים"],
-            fields: "id,country_code,region_id,latitude,longitude,population,label",
+            fields: "id,country_code,source_country_code,region_id,latitude,longitude,population,label",
             rows: json!(catalog.cities),
         },
         Table {
@@ -144,13 +155,25 @@ pub fn export(
             rows: json!(label_locales),
         },
     ];
-    let mut coverage = std::collections::BTreeMap::new();
-    let path = out.join(tag);
-    if path.exists() {
-        return Err(io::Error::other(format!("{} already exists", path.display())).into());
+    if let Some(money) = money {
+        tables.extend([
+            Table { name: "currencies", title: ["Currencies", "Devises", "العملات", "Monedas", "מטבעות"],
+                fields: "code,label,symbol,minor_unit_digits", rows: json!(money.currencies) },
+            Table { name: "territory_currencies", title: ["Historical currency usage", "Historique des devises", "تاريخ العملات", "Historial de monedas", "היסטוריית מטבעות"],
+                fields: "id,source_territory_code,country_code,currency_code,valid_from,valid_through,start_timezone,end_timezone,tender", rows: json!(money.usage) },
+        ]);
     }
-    fs::create_dir_all(out)?;
-    let stage = out.join(format!(".{tag}.{}", std::process::id()));
+    let mut coverage = std::collections::BTreeMap::new();
+    let path = out;
+    if path.exists() {
+        return Err(io::Error::other(format!("{} already exists; export to a new directory, review it, then replace dist/ explicitly", path.display())).into());
+    }
+    let parent = path
+        .parent()
+        .filter(|p| !p.as_os_str().is_empty())
+        .unwrap_or_else(|| Path::new("."));
+    fs::create_dir_all(parent)?;
+    let stage = parent.join(format!(".geo-catalog-{tag}.{}", std::process::id()));
     fs::create_dir(&stage)?;
     let result = (|| -> Result<()> {
         let mut datasets = Vec::new();
@@ -207,29 +230,61 @@ pub fn export(
                 json!({"source":CLDR,"license":"Unicode-3.0","file":metadata(&source.join(name))?}),
             );
         }
+        sources.push(
+            json!({"source":crate::telephony::SOURCE,"version":crate::telephony::VERSION,
+            "license":"Apache-2.0","file":metadata(&crate::telephony::snapshot())?}),
+        );
         // Keep the calendar separate from place populations: the figures and
         // dates belong to a different statistical source and reference period.
         let mut references = Vec::new();
+        if historical {
+            let notice = stage.join("LICENSE-UNICODE.txt");
+            fs::write(
+                &notice,
+                include_bytes!("../../data/licenses/Unicode-3.0.txt"),
+            )?;
+            references.push(
+                json!({"key":"unicode-license","spdx":"Unicode-3.0","file":metadata(&notice)?}),
+            );
+        }
         if let Some(path) = census_reference {
             let target = stage.join("census-countries.json");
-            fs::copy(path, &target)?;
+            let mut census: Value = serde_json::from_reader(File::open(path)?)?;
+            let countries = census["countries"]
+                .as_array_mut()
+                .ok_or_else(|| io::Error::other("Invalid census country index"))?;
+            countries.retain(|row| row["country_code"] != crate::catalog::GROUPED_SOURCE);
+            let mut writer = BufWriter::new(File::create(&target)?);
+            serde_json::to_writer_pretty(&mut writer, &census)?;
+            writer.write_all(b"\n")?;
+            writer.flush()?;
             references.push(json!({"key":"census-countries","file":metadata(&target)?}));
         }
+        fs::write(stage.join("VERSION"), format!("{tag}\n"))?;
         let mut file = BufWriter::new(File::create(stage.join("manifest.json"))?);
-        serde_json::to_writer_pretty(
-            &mut file,
-            &json!({"schema_version":1,"tag":tag,"snapshot":snapshot,"locales":locales,"datasets":datasets,"sql":sql,"references":references,"sources":sources,
-                "relationships":{
-                    "continents.world_id":"worlds.id","countries.continent_code":"continents.code",
-                    "regions.country_code":"countries.code","cities.country_code":"countries.code",
-                    "cities.region_id":"regions.id","label_locales.language_code":"languages.code",
-                    "*.label.*":"label_locales.code"
-                }
-            }),
-        )?;
+        let mut manifest = json!({"schema_version":1,"tag":tag,"snapshot":snapshot,"locales":locales,"datasets":datasets,"sql":sql,"references":references,"sources":sources,
+            "publication_view": {"id":"geo-catalog-public","grouped_country":{"source":crate::catalog::GROUPED_SOURCE,"parent":crate::catalog::GROUPED_DESTINATION},
+                "reviewed_city_regions":crate::catalog::REVIEWED_REGIONS.map(|(city,region)| json!({"city_id":city,"region_id":region})),
+                "region_evidence":crate::catalog::REGION_EVIDENCE},
+            "relationships":{
+                "continents.world_id":"worlds.id","countries.continent_code":"continents.code",
+                "regions.country_code":"countries.code","cities.country_code":"countries.code",
+                "cities.region_id":"regions.id","label_locales.language_code":"languages.code",
+                "*.label.*":"label_locales.code"
+            }
+        });
+        if historical {
+            manifest["relationships"]["territory_currencies.currency_code"] =
+                json!("currencies.code");
+            manifest["relationships"]["territory_currencies.country_code"] =
+                json!("countries.code");
+            manifest["relationships"]["currencies.symbol.*"] = json!("label_locales.code");
+            manifest["currency_history"] = json!({"source":"Unicode CLDR","attribution":"Copyright © 1991-2026 Unicode, Inc.","license":"Unicode-3.0","license_file":"LICENSE-UNICODE.txt","coverage_target_from":"1970-01-01","scope":"CLDR territory usage, not exchange rates or subnational usage"});
+        }
+        serde_json::to_writer_pretty(&mut file, &manifest)?;
         file.write_all(b"\n")?;
         file.flush()?;
-        fs::rename(&stage, &path)?;
+        fs::rename(&stage, path)?;
         Ok(())
     })();
     if result.is_err() {
@@ -280,15 +335,15 @@ fn dump(engine: Engine, tables: &[Table], path: &Path) -> Result<()> {
     )?;
     writeln!(
         f,
-        "CREATE TABLE countries (code VARCHAR(2) NOT NULL PRIMARY KEY, code3 VARCHAR(3) NOT NULL, geoname_id BIGINT NOT NULL, continent_code VARCHAR(2) NOT NULL, label {json} NOT NULL, FOREIGN KEY(continent_code) REFERENCES continents(code)){mysql};"
+        "CREATE TABLE countries (code VARCHAR(2) NOT NULL PRIMARY KEY, code3 VARCHAR(3) NOT NULL, geoname_id BIGINT NOT NULL, continent_code VARCHAR(2) NOT NULL, calling_code VARCHAR(3), label {json} NOT NULL, FOREIGN KEY(continent_code) REFERENCES continents(code)){mysql};"
     )?;
     writeln!(
         f,
-        "CREATE TABLE regions (id BIGINT NOT NULL PRIMARY KEY, code VARCHAR(25) NOT NULL UNIQUE, country_code VARCHAR(2) NOT NULL, label {json} NOT NULL, UNIQUE(id,country_code), FOREIGN KEY(country_code) REFERENCES countries(code)){mysql};"
+        "CREATE TABLE regions (id BIGINT NOT NULL PRIMARY KEY, code VARCHAR(25) NOT NULL UNIQUE, country_code VARCHAR(2) NOT NULL, source_country_code VARCHAR(2), label {json} NOT NULL, UNIQUE(id,country_code), FOREIGN KEY(country_code) REFERENCES countries(code)){mysql};"
     )?;
     writeln!(
         f,
-        "CREATE TABLE cities (id BIGINT NOT NULL PRIMARY KEY, country_code VARCHAR(2) NOT NULL, region_id BIGINT, latitude DOUBLE PRECISION NOT NULL CHECK(latitude BETWEEN -90 AND 90), longitude DOUBLE PRECISION NOT NULL CHECK(longitude BETWEEN -180 AND 180), population BIGINT NOT NULL, label {json} NOT NULL{point}, FOREIGN KEY(country_code) REFERENCES countries(code), FOREIGN KEY(region_id,country_code) REFERENCES regions(id,country_code)){mysql};"
+        "CREATE TABLE cities (id BIGINT NOT NULL PRIMARY KEY, country_code VARCHAR(2) NOT NULL, source_country_code VARCHAR(2), region_id BIGINT, latitude DOUBLE PRECISION NOT NULL CHECK(latitude BETWEEN -90 AND 90), longitude DOUBLE PRECISION NOT NULL CHECK(longitude BETWEEN -180 AND 180), population BIGINT NOT NULL, label {json} NOT NULL{point}, FOREIGN KEY(country_code) REFERENCES countries(code), FOREIGN KEY(region_id,country_code) REFERENCES regions(id,country_code)){mysql};"
     )?;
     writeln!(
         f,
@@ -298,6 +353,21 @@ fn dump(engine: Engine, tables: &[Table], path: &Path) -> Result<()> {
         f,
         "CREATE TABLE label_locales (code VARCHAR(35) NOT NULL PRIMARY KEY, language_code VARCHAR(3), FOREIGN KEY(language_code) REFERENCES languages(code)){mysql};"
     )?;
+    let money = tables.iter().any(|t| t.name == "currencies");
+    if money {
+        writeln!(
+            f,
+            "CREATE TABLE currencies (code VARCHAR(3) PRIMARY KEY NOT NULL, label {json} NOT NULL, symbol {json} NOT NULL, minor_unit_digits SMALLINT NOT NULL){mysql};"
+        )?;
+        writeln!(
+            f,
+            "CREATE TABLE territory_currencies (id VARCHAR(190) PRIMARY KEY NOT NULL, source_territory_code VARCHAR(3) NOT NULL, country_code VARCHAR(2), currency_code VARCHAR(3) NOT NULL, valid_from VARCHAR(10), valid_through VARCHAR(10), start_timezone VARCHAR(64), end_timezone VARCHAR(64), tender BOOLEAN NOT NULL, CHECK(valid_from <= valid_through), FOREIGN KEY(country_code) REFERENCES countries(code), FOREIGN KEY(currency_code) REFERENCES currencies(code)){mysql};"
+        )?;
+        writeln!(
+            f,
+            "CREATE INDEX geo_currency_on_date ON territory_currencies(country_code,valid_from,valid_through);"
+        )?;
+    }
     if matches!(engine, Engine::Mysql) {
         writeln!(f, "START TRANSACTION;")?;
     }
@@ -351,6 +421,7 @@ fn dump(engine: Engine, tables: &[Table], path: &Path) -> Result<()> {
         ("languages", "code"),
     ]
     .into_iter()
+    .chain(money.then_some(("currencies", "code")))
     .enumerate()
     {
         if i > 0 {
@@ -405,18 +476,22 @@ fn hex(data: &[u8]) -> String {
 
 /// Select only manifest-listed artifacts and verify their export-time identity.
 /// This catches stale/modified assets before preview or upload; it does not sign them.
-pub fn release_files(dir: &Path) -> Result<(String, Vec<PathBuf>)> {
+pub fn release_files(dir: &Path, tag: &str, flat: bool) -> Result<Vec<PathBuf>> {
     let manifest = dir.join("manifest.json");
-    let data: Value = serde_json::from_reader(File::open(&manifest)?)?;
-    if data["schema_version"] != 1 {
-        return Err(io::Error::other("Unsupported release manifest schema").into());
-    }
-    let tag = data["tag"]
-        .as_str()
-        .ok_or_else(|| io::Error::other("Missing tag"))?
-        .to_owned();
+    let raw_manifest = fs::read(&manifest)?;
+    let version = dir.join("VERSION");
+    let raw_version = match fs::read(&version) {
+        Ok(bytes) => Some(bytes),
+        Err(error) if error.kind() == io::ErrorKind::NotFound => None,
+        Err(error) => return Err(error.into()),
+    };
+    crate::terminal::verify_bundle_identity(&raw_manifest, raw_version.as_deref(), tag, flat)?;
+    let data: Value = serde_json::from_slice(&raw_manifest)?;
     let mut files = vec![manifest];
-    let mut seen = BTreeSet::from(["manifest.json"]);
+    if raw_version.is_some() {
+        files.push(version);
+    }
+    let mut seen = BTreeSet::from(["manifest.json", "VERSION"]);
     for list in ["datasets", "sql", "references"] {
         if list == "references" && data[list].is_null() {
             continue;
@@ -447,5 +522,5 @@ pub fn release_files(dir: &Path) -> Result<(String, Vec<PathBuf>)> {
             files.push(file);
         }
     }
-    Ok((tag, files))
+    Ok(files)
 }

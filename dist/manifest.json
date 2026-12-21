@@ -46,9 +46,9 @@
     },
     {
       "file": {
-        "bytes": 47340,
+        "bytes": 52253,
         "path": "countries.json",
-        "sha256": "b318847a01568bb7dac93a658467b53ac5257179f8b7e689a6f1b9f499c9407c"
+        "sha256": "29d7bb207a07e587bac92542e01a60ca48149264dfe869f0f20ff9ca22cf523c"
       },
       "key": "countries",
       "label": {
@@ -59,13 +59,13 @@
         "he": "מדינות וטריטוריות"
       },
       "label_coverage": {
-        "ar": 252,
-        "en": 252,
-        "es": 252,
-        "fr": 252,
-        "he": 250
+        "ar": 251,
+        "en": 251,
+        "es": 251,
+        "fr": 251,
+        "he": 249
       },
-      "rows": 252
+      "rows": 251
     },
     {
       "file": {
@@ -93,9 +93,9 @@
     },
     {
       "file": {
-        "bytes": 36658091,
+        "bytes": 36658855,
         "path": "cities.json",
-        "sha256": "2abbc10bb64b5653b3211c3df4490a49a6aaa88d429fe854bad4bcb686ddec3b"
+        "sha256": "64c11bfd21b14c80d406c638be22d6240c61f3f38714874d80d2aa419bb186a9"
       },
       "key": "cities",
       "label": {
@@ -163,12 +163,30 @@
     "fr",
     "he"
   ],
+  "publication_view": {
+    "grouped_country": {
+      "parent": "MA",
+      "source": "EH"
+    },
+    "id": "geo-catalog-public",
+    "region_evidence": "https://www.hcp.ma/file/246713/#page=16",
+    "reviewed_city_regions": [
+      {
+        "city_id": 2463447,
+        "region_id": 11281886
+      },
+      {
+        "city_id": 2462881,
+        "region_id": 11281885
+      }
+    ]
+  },
   "references": [
     {
       "file": {
-        "bytes": 147816,
+        "bytes": 147382,
         "path": "census-countries.json",
-        "sha256": "20b46745f122cff6d97796a6b14e0b6caecaabb358b1cf68e399c6ccb28d4651"
+        "sha256": "da7fa284eff6764a4197b2295656602b4bd3ee90a8d4bee52e7ab2ebfbc676cb"
       },
       "key": "census-countries"
     }
@@ -292,33 +310,43 @@
       },
       "license": "Unicode-3.0",
       "source": "https://github.com/unicode-org/cldr/tree/main/common"
+    },
+    {
+      "file": {
+        "bytes": 971652,
+        "path": "PhoneNumberMetadata.xml",
+        "sha256": "f62a559f536414faeb33f5d966f8b3ef21a14484c6cfdbbe57beae9ecdbdc581"
+      },
+      "license": "Apache-2.0",
+      "source": "https://github.com/google/libphonenumber/blob/v9.0.45/resources/PhoneNumberMetadata.xml",
+      "version": "v9.0.45"
     }
   ],
   "sql": [
     {
       "engine": "postgresql",
       "file": {
-        "bytes": 48714898,
+        "bytes": 49958565,
         "path": "postgresql.sql",
-        "sha256": "d60980db6eec7b87ea8583780a21fc7a1f203e974c7a48d1e5a630c04d060118"
+        "sha256": "d25ea3f7349153dff2be2401616a02c5d8b68d14533619463ee4c759e900dc00"
       }
     },
     {
       "engine": "sqlite",
       "file": {
-        "bytes": 36518886,
+        "bytes": 37757240,
         "path": "sqlite.sql",
-        "sha256": "7c2f15af7c06647c191374f14b745f22e8f9202844bcb5380f9114381d7f2ac5"
+        "sha256": "3619c415f04c4afa1439b9279e5a817df13b6c9de508ff7409da201bb31da8f9"
       }
     },
     {
       "engine": "mysql",
       "file": {
-        "bytes": 41196530,
+        "bytes": 42437278,
         "path": "mysql.sql",
-        "sha256": "1f5c24e32a2f1607b53175880f4650759e143feb9a36cb0d64303bf4e2910bb3"
+        "sha256": "9d6b420fa6842b8a2cf403127f24c36ca1aa314a7b1fbc376cee629a71769a23"
       }
     }
   ],
-  "tag": "v0.1.0"
+  "tag": "v0.1.2"
 }

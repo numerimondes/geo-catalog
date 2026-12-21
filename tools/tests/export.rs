@@ -70,7 +70,11 @@ fn real_source_keeps_population_labels_and_relationships() {
     let (export, _) = quick("quick-export");
     let (preview, output) = quick("quick-release");
     assert!(output.contains("Preview only"));
-    let path = export.0.join("v0.0.0");
+    let path = export.0.join("bundle");
+    assert_eq!(
+        fs::read_to_string(path.join("VERSION")).unwrap(),
+        "v0.0.0\n"
+    );
     let cities = read(&path.join("cities.json"));
     let city = &cities[0];
     assert_eq!(cities.as_array().unwrap().len(), 1);
@@ -84,15 +88,16 @@ fn real_source_keeps_population_labels_and_relationships() {
     assert_eq!(city["region_id"], regions[0]["id"]);
     assert_eq!(city["country_code"], countries[0]["code"]);
     assert_eq!(regions[0]["country_code"], countries[0]["code"]);
+    assert_eq!(countries[0]["calling_code"], "212");
     assert_eq!(countries[0]["continent_code"], continents[0]["code"]);
     assert_eq!(continents[0]["world_id"], "earth");
     assert_eq!(
         fs::read(path.join("manifest.json")).unwrap(),
-        fs::read(preview.0.join("v0.0.0/manifest.json")).unwrap()
+        fs::read(preview.0.join("bundle/manifest.json")).unwrap()
     );
     let strict = bin()
         .args(["release", "--strict", "--tag", "v0.0.0", "--out"])
-        .arg(&export.0)
+        .arg(&path)
         .output()
         .unwrap();
     assert!(!strict.status.success());
@@ -103,6 +108,10 @@ fn real_source_keeps_population_labels_and_relationships() {
         let sql = fs::read_to_string(path.join(format!("{engine}.sql"))).unwrap();
         assert!(sql.contains("FOREIGN KEY(region_id,country_code)"));
         assert!(sql.contains("CREATE VIEW localized_labels"));
+        assert!(sql.contains("calling_code VARCHAR(3)"));
+        assert!(sql.contains(
+            "INSERT INTO countries (code,code3,geoname_id,continent_code,calling_code,label)"
+        ));
     }
 }
 
@@ -174,8 +183,7 @@ fn git_tag_is_a_separate_explicit_operation() {
     checked(tag(&[]));
     assert!(!tag(&["--create", "--yes"]).status.success());
     let (preview, _) = quick("quick-export");
-    fs::create_dir(dir.0.join("dist")).unwrap();
-    fs::rename(preview.0.join("v0.0.0"), dir.0.join("dist/v0.0.0")).unwrap();
+    fs::rename(preview.0.join("bundle"), dir.0.join("dist")).unwrap();
     assert!(!tag(&["--create", "--yes"]).status.success());
     checked(git(&["add", "dist"]));
     commit("Versioned export");
@@ -187,4 +195,134 @@ fn git_tag_is_a_separate_explicit_operation() {
         git(&["cat-file", "-t", "refs/tags/v0.0.0"]).stdout,
         b"tag\n"
     );
+}
+
+#[test]
+#[ignore = "requires GEO_PUBLIC_TEST_BUNDLE pointing to a real candidate export"]
+fn publication_view_reparents_source_places_without_merging_censuses() {
+    let bundle = PathBuf::from(std::env::var_os("GEO_PUBLIC_TEST_BUNDLE").unwrap());
+    let countries = read(&bundle.join("countries.json"));
+    assert!(
+        !countries
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|row| row["code"] == "EH")
+    );
+    assert!(
+        countries
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|row| row["code"] == "MA")
+    );
+    let cities = read(&bundle.join("cities.json"));
+    let cities = cities.as_array().unwrap();
+    assert!(!cities.iter().any(|row| row["country_code"] == "EH"));
+    for (id, region) in [(2463447, 11281886), (2462881, 11281885)] {
+        let city = cities.iter().find(|row| row["id"] == id).unwrap();
+        assert_eq!(city["source_country_code"], "EH");
+        assert_eq!(city["country_code"], "MA");
+        assert_eq!(city["region_id"], region);
+    }
+    assert!(
+        cities
+            .iter()
+            .any(|row| row["source_country_code"] == "EH" && row["region_id"].is_null())
+    );
+    let source = read(&Path::new(env!("CARGO_MANIFEST_DIR")).join("../data/census-countries.json"));
+    let exported = read(&bundle.join("census-countries.json"));
+    let countries = exported["countries"].as_array().unwrap();
+    assert!(!countries.iter().any(|row| row["country_code"] == "EH"));
+    let source_morocco = source["countries"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|row| row["country_code"] == "MA");
+    let public_morocco = countries.iter().find(|row| row["country_code"] == "MA");
+    assert!(source_morocco.is_some());
+    assert_eq!(source_morocco, public_morocco);
+}
+
+/// Keep both tenders in the French changeover and retain pre-1970 history.
+/// The full release here is generated from the same real inputs as the CLI.
+#[test]
+fn real_currency_history_is_joinable_and_attributed() {
+    let dir = Sandbox(workspace::allocate("currency-test").unwrap());
+    let path = dir.0.join("bundle");
+    let source = workspace::sources();
+    let stamp = fs::read_to_string(source.join("snapshot-date.txt")).unwrap();
+    checked(
+        bin()
+            .args([
+                "export",
+                "--tag",
+                "v0.2.0",
+                "--snapshot",
+                stamp.trim(),
+                "--source",
+            ])
+            .arg(&source)
+            .arg("--out")
+            .arg(&path)
+            .output()
+            .unwrap(),
+    );
+    let currencies = read(&path.join("currencies.json"));
+    let usage = read(&path.join("territory_currencies.json"));
+    let france: Vec<_> = usage
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|row| {
+            row["country_code"] == "FR"
+                && row["tender"] == true
+                && row["valid_from"]
+                    .as_str()
+                    .is_some_and(|date| date <= "2001-01-01")
+                && row["valid_through"]
+                    .as_str()
+                    .is_none_or(|date| "2001-01-01" <= date)
+        })
+        .map(|row| row["currency_code"].as_str().unwrap())
+        .collect();
+    assert_eq!(france, ["EUR", "FRF"]);
+    let usage = usage.as_array().unwrap();
+    assert!(usage.iter().any(|row| row["country_code"] == "MA"
+        && row["currency_code"] == "MAD"
+        && row["valid_from"] == "1959-10-17"
+        && row["valid_through"].is_null()));
+    assert!(usage.iter().any(|row| row["source_territory_code"] == "ZZ"
+        && row["country_code"].is_null()
+        && row["tender"] == false));
+    assert!(
+        usage
+            .iter()
+            .any(|row| row["currency_code"] == "XCG" && row["start_timezone"] == "America/Curacao")
+    );
+    assert!(usage.iter().all(|row| row["source_territory_code"] != "EH"));
+    let eur = currencies
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|row| row["code"] == "EUR")
+        .unwrap();
+    assert_eq!(eur["minor_unit_digits"], 2);
+    assert_eq!(eur["symbol"]["en"], "€");
+    assert_eq!(eur["label"]["fr"], "euro");
+    let manifest = read(&path.join("manifest.json"));
+    assert_eq!(manifest["currency_history"]["license"], "Unicode-3.0");
+    assert_eq!(
+        manifest["relationships"]["territory_currencies.currency_code"],
+        "currencies.code"
+    );
+    let preview = checked(
+        bin()
+            .args(["release", "--tag", "v0.2.0", "--out"])
+            .arg(&path)
+            .output()
+            .unwrap(),
+    );
+    assert!(preview.contains("LICENSE-UNICODE.txt"));
+    assert!(preview.contains("Preview only"));
 }
