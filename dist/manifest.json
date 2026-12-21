@@ -101,9 +101,9 @@
     },
     {
       "file": {
-        "bytes": 36658855,
+        "bytes": 36660161,
         "path": "cities.json",
-        "sha256": "64c11bfd21b14c80d406c638be22d6240c61f3f38714874d80d2aa419bb186a9"
+        "sha256": "da33cb78156bb9c3a392ed2977f8eb5de2f9f7d6d60d652ebb66acdd93075336"
       },
       "key": "cities",
       "label": {
@@ -115,13 +115,13 @@
       },
       "label_coverage": {
         "ar": 22851,
-        "en": 48134,
+        "en": 48135,
         "es": 27781,
         "fr": 30323,
         "he": 5678,
-        "und": 237864
+        "und": 237873
       },
-      "rows": 237864
+      "rows": 237873
     },
     {
       "file": {
@@ -202,8 +202,66 @@
       },
       "label_coverage": {},
       "rows": 505
+    },
+    {
+      "file": {
+        "bytes": 112506,
+        "path": "domain_extensions.json",
+        "sha256": "814191a5df245b32c219b3c7afdf4e59114c099c88c737d5afe68a115b3345e9"
+      },
+      "key": "domain_extensions",
+      "label": {
+        "ar": "امتدادات النطاقات",
+        "en": "Domain extensions",
+        "es": "Extensiones de dominio",
+        "fr": "Extensions de domaine",
+        "he": "סיומות מתחם"
+      },
+      "label_coverage": {},
+      "rows": 1435
+    },
+    {
+      "file": {
+        "bytes": 347094,
+        "path": "domain_registrars.json",
+        "sha256": "53bf91b8731e3196eb9689e3053e6b232b796183092ed7cf4239bea06ca5878d"
+      },
+      "key": "domain_registrars",
+      "label": {
+        "ar": "مسجلو النطاقات",
+        "en": "Domain registrars",
+        "es": "Registradores de dominios",
+        "fr": "Bureaux d’enregistrement",
+        "he": "רשמי מתחם"
+      },
+      "label_coverage": {},
+      "rows": 4500
+    },
+    {
+      "file": {
+        "bytes": 451,
+        "path": "domain_provider_directories.json",
+        "sha256": "64cfe132bb47c99647f9072ea0013b126f239c103d8882edfbab7b5f229c92a6"
+      },
+      "key": "domain_provider_directories",
+      "label": {
+        "ar": "أدلة مزودي النطاقات",
+        "en": "Domain provider directories",
+        "es": "Directorios de proveedores de dominios",
+        "fr": "Annuaires des bureaux d’enregistrement",
+        "he": "מדריכי ספקי מתחמים"
+      },
+      "label_coverage": {},
+      "rows": 3
     }
   ],
+  "domain_extensions": {
+    "generated": "2026-12-18T22:49:02+00:00",
+    "scope": "active IANA root delegations; normalized factual fields only; no registrar or manager data"
+  },
+  "domain_registrars": {
+    "scope": "IANA registrar IDs and source status; no contact data or TLD authorization claims"
+  },
   "locales": [
     "ar",
     "en",
@@ -255,13 +313,15 @@
     "continents.world_id": "worlds.id",
     "countries.continent_code": "continents.code",
     "currencies.symbol.*": "label_locales.code",
+    "domain_extensions.country_code": "countries.code",
+    "domain_provider_directories.extension": "domain_extensions.name",
     "label_locales.language_code": "languages.code",
     "regions.country_code": "countries.code",
     "territory_currencies.country_code": "countries.code",
     "territory_currencies.currency_code": "currencies.code"
   },
   "schema_version": 1,
-  "snapshot": "2026-12-20",
+  "snapshot": "2026-12-21",
   "sources": [
     {
       "file": {
@@ -270,7 +330,8 @@
         "sha256": "79f8f59ea01cbb40438bf1856dd6c2ff201f03f8fc72d0530b2646aaf603ef04"
       },
       "license": "CC-BY-4.0",
-      "source": "https://download.geonames.org/export/dump/countryInfo.txt"
+      "source": "https://download.geonames.org/export/dump/countryInfo.txt",
+      "upstream_url": "https://download.geonames.org/export/dump/countryInfo.txt"
     },
     {
       "file": {
@@ -279,25 +340,28 @@
         "sha256": "f8f097f17c62ce2d751a235be3cae5ca5d099c5794d8eab3afb0385f08f05813"
       },
       "license": "CC-BY-4.0",
-      "source": "https://download.geonames.org/export/dump/admin1CodesASCII.txt"
+      "source": "https://download.geonames.org/export/dump/admin1CodesASCII.txt",
+      "upstream_url": "https://download.geonames.org/export/dump/admin1CodesASCII.txt"
     },
     {
       "file": {
-        "bytes": 13960320,
+        "bytes": 13960786,
         "path": "cities500.zip",
-        "sha256": "6f1e2ca9bcf9a060af8343b43cd241f7a8c509aa11d4509d286e4f6daee1e4e0"
+        "sha256": "455541efa7c0eeb829a28f44a4068288f1e4aa67786aaf1091ca798a1f4efd10"
       },
       "license": "CC-BY-4.0",
-      "source": "https://download.geonames.org/export/dump/cities500.zip"
+      "source": "https://download.geonames.org/export/dump/cities500.zip",
+      "upstream_url": "https://download.geonames.org/export/dump/cities500.zip"
     },
     {
       "file": {
-        "bytes": 205228269,
+        "bytes": 205229052,
         "path": "alternateNamesV2.zip",
-        "sha256": "422d29177f74702b4089f6a74b243da1649e394d0a849ad139ddbb21a2c4810d"
+        "sha256": "ecdf969b845644ee0906cfaa1a54bb82b5d482852bbb23d16db8324dcb5a6992"
       },
       "license": "CC-BY-4.0",
-      "source": "https://download.geonames.org/export/dump/alternateNamesV2.zip"
+      "source": "https://download.geonames.org/export/dump/alternateNamesV2.zip",
+      "upstream_url": "https://download.geonames.org/export/dump/alternateNamesV2.zip"
     },
     {
       "file": {
@@ -306,7 +370,8 @@
         "sha256": "ecadbfd440f3d0c28182f676b7e49c6e38fd3d40774c7ae3d90bf28ca137fe90"
       },
       "license": "CC-BY-4.0",
-      "source": "https://github.com/glottolog/glottolog-cldf/tree/master/cldf"
+      "source": "https://github.com/glottolog/glottolog-cldf/tree/master/cldf",
+      "upstream_url": "https://raw.githubusercontent.com/glottolog/glottolog-cldf/master/cldf/languages.csv"
     },
     {
       "file": {
@@ -315,7 +380,8 @@
         "sha256": "f7f39813ed2ff80f71172a1f962b7ac19fb5306ac8aea55af168ad1219e330d7"
       },
       "license": "CC-BY-4.0",
-      "source": "https://github.com/glottolog/glottolog-cldf/tree/master/cldf"
+      "source": "https://github.com/glottolog/glottolog-cldf/tree/master/cldf",
+      "upstream_url": "https://raw.githubusercontent.com/glottolog/glottolog-cldf/master/cldf/values.csv"
     },
     {
       "file": {
@@ -324,7 +390,8 @@
         "sha256": "90f77206670e9a2d8819fbe5d97e0b0a803560d4ba6ed810d52d44d8c462fe18"
       },
       "license": "Unicode-3.0",
-      "source": "https://github.com/unicode-org/cldr/tree/main/common"
+      "source": "https://github.com/unicode-org/cldr/tree/main/common",
+      "upstream_url": "https://raw.githubusercontent.com/unicode-org/cldr/main/common/supplemental/supplementalData.xml"
     },
     {
       "file": {
@@ -333,7 +400,8 @@
         "sha256": "68258620324e96ce3c219598c7676db3f1e97cd45a8dbf21250c8df8822be94c"
       },
       "license": "Unicode-3.0",
-      "source": "https://github.com/unicode-org/cldr/tree/main/common"
+      "source": "https://github.com/unicode-org/cldr/tree/main/common",
+      "upstream_url": "https://raw.githubusercontent.com/unicode-org/cldr/main/common/main/ar.xml"
     },
     {
       "file": {
@@ -342,7 +410,8 @@
         "sha256": "c9285193492b40640de4a895f58c714ec89f3102000938976f1c942ebf9f195f"
       },
       "license": "Unicode-3.0",
-      "source": "https://github.com/unicode-org/cldr/tree/main/common"
+      "source": "https://github.com/unicode-org/cldr/tree/main/common",
+      "upstream_url": "https://raw.githubusercontent.com/unicode-org/cldr/main/common/main/en.xml"
     },
     {
       "file": {
@@ -351,7 +420,8 @@
         "sha256": "85eb95dea0f020b13f7f615b09c86ebe568d71fd71f59c3720e23a65b9cddf50"
       },
       "license": "Unicode-3.0",
-      "source": "https://github.com/unicode-org/cldr/tree/main/common"
+      "source": "https://github.com/unicode-org/cldr/tree/main/common",
+      "upstream_url": "https://raw.githubusercontent.com/unicode-org/cldr/main/common/main/es.xml"
     },
     {
       "file": {
@@ -360,7 +430,8 @@
         "sha256": "7aa6b2f783d3223fb7e8fd1b4e0f3782d9731f2f91f829e93747e20ac7b3c268"
       },
       "license": "Unicode-3.0",
-      "source": "https://github.com/unicode-org/cldr/tree/main/common"
+      "source": "https://github.com/unicode-org/cldr/tree/main/common",
+      "upstream_url": "https://raw.githubusercontent.com/unicode-org/cldr/main/common/main/fr.xml"
     },
     {
       "file": {
@@ -369,7 +440,8 @@
         "sha256": "751c06b1d548f2f12db869efb96a8c01feadf9961740f8c2e1922240ca52bfad"
       },
       "license": "Unicode-3.0",
-      "source": "https://github.com/unicode-org/cldr/tree/main/common"
+      "source": "https://github.com/unicode-org/cldr/tree/main/common",
+      "upstream_url": "https://raw.githubusercontent.com/unicode-org/cldr/main/common/main/he.xml"
     },
     {
       "file": {
@@ -379,34 +451,67 @@
       },
       "license": "Apache-2.0",
       "source": "https://github.com/google/libphonenumber/blob/v9.0.45/resources/PhoneNumberMetadata.xml",
+      "upstream_url": "https://raw.githubusercontent.com/google/libphonenumber/refs/tags/v9.0.45/resources/PhoneNumberMetadata.xml",
       "version": "v9.0.45"
+    },
+    {
+      "file": {
+        "bytes": 2917027,
+        "path": "iana-tlds.json",
+        "sha256": "3a8de91f5525436d571127b78347cc64663abeb50c725ee0a9f77a3f0b375220"
+      },
+      "reuse_scope": "normalized factual delegation fields only; original bytes not distributed",
+      "source": "https://data.iana.org/TLD/v1/tlds.json",
+      "upstream_url": "https://data.iana.org/TLD/v1/tlds.json"
+    },
+    {
+      "file": {
+        "bytes": 281066,
+        "path": "iana-registrar-ids.csv",
+        "sha256": "27b4ebdec57a9346263903ce418044248dd954c52afbc93a121ef74e22f83dbf"
+      },
+      "license": "CC0-1.0",
+      "license_url": "https://www.iana.org/help/licensing-terms",
+      "reuse_scope": "assigned IANA registrar ID, registered name and source status only",
+      "source": "https://www.iana.org/assignments/registrar-ids/registrar-ids-1.csv",
+      "upstream_url": "https://www.iana.org/assignments/registrar-ids/registrar-ids-1.csv"
+    },
+    {
+      "file": {
+        "bytes": 538,
+        "path": "domain-provider-directories.json",
+        "sha256": "8ac2781415d4a4966dc65b6a4bed1a8d2865f0d5bebbd3dd5093b629a4d58000"
+      },
+      "reuse_scope": "catalogue-authored links; upstream directory contents not included",
+      "source": "data/domains/domain-provider-directories.json",
+      "upstream_url": null
     }
   ],
   "sql": [
     {
       "engine": "postgresql",
       "file": {
-        "bytes": 50255205,
+        "bytes": 51096493,
         "path": "postgresql.sql",
-        "sha256": "ecadea515a4b638282db7557721320457d9554b344be65e3cfd61fd3b69455aa"
+        "sha256": "951c129709f2233fc9a513335bca12c82cbb96b0605bf18cedf9e7083ce55d51"
       }
     },
     {
       "engine": "sqlite",
       "file": {
-        "bytes": 37977426,
+        "bytes": 38571551,
         "path": "sqlite.sql",
-        "sha256": "a3aaed98f217014f4dff7beef6a219a5808132f35567fce1a821a9c1e04d4917"
+        "sha256": "3be22e37b5c31734f5b2f1ee16b47d78fd033c014241bff864a950b4e59f6179"
       }
     },
     {
       "engine": "mysql",
       "file": {
-        "bytes": 42690159,
+        "bytes": 43395653,
         "path": "mysql.sql",
-        "sha256": "3e87af9debffd43b1a185cba609bc1c956f3a771ab439474d5315e68c14677c9"
+        "sha256": "59ae11c379c36c5cac736bcf69b7e81fe4dab5a905b1a7e1952fbf9c1250687e"
       }
     }
   ],
-  "tag": "v0.2.0"
+  "tag": "v0.2.1"
 }
