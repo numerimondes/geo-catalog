@@ -211,29 +211,7 @@ pub fn export(
             dump(engine, &tables, &filename)?;
             sql.push(json!({"engine":engine.name(),"file":metadata(&filename)?}));
         }
-        let mut sources = Vec::new();
-        for name in [
-            "countryInfo.txt",
-            "admin1CodesASCII.txt",
-            "cities500.zip",
-            "alternateNamesV2.zip",
-        ] {
-            sources.push(json!({"source":format!("{GEONAMES}{name}"),"license":"CC-BY-4.0","file":metadata(&source.join(name))?}));
-        }
-        for name in ["glottolog-languages.csv", "glottolog-values.csv"] {
-            sources.push(json!({"source":GLOTTOLOG,"license":"CC-BY-4.0","file":metadata(&source.join(name))?}));
-        }
-        for name in std::iter::once("cldr-supplementalData.xml".to_owned())
-            .chain(locales.iter().map(|v| format!("cldr-{v}.xml")))
-        {
-            sources.push(
-                json!({"source":CLDR,"license":"Unicode-3.0","file":metadata(&source.join(name))?}),
-            );
-        }
-        sources.push(
-            json!({"source":crate::telephony::SOURCE,"version":crate::telephony::VERSION,
-            "license":"Apache-2.0","file":metadata(&crate::telephony::snapshot())?}),
-        );
+        let sources = source_manifest(source, locales)?;
         // Keep the calendar separate from place populations: the figures and
         // dates belong to a different statistical source and reference period.
         let mut references = Vec::new();
@@ -445,6 +423,35 @@ fn dump(engine: Engine, tables: &[Table], path: &Path) -> Result<()> {
     writeln!(f, ";\nCOMMIT;")?;
     f.flush()?;
     Ok(())
+}
+
+pub(crate) fn source_manifest(source: &Path, locales: &[String]) -> Result<Vec<Value>> {
+    let mut sources = Vec::new();
+    for name in [
+        "countryInfo.txt",
+        "admin1CodesASCII.txt",
+        "cities500.zip",
+        "alternateNamesV2.zip",
+    ] {
+        sources.push(json!({"source":format!("{GEONAMES}{name}"),"license":"CC-BY-4.0","file":metadata(&source.join(name))?}));
+    }
+    for name in ["glottolog-languages.csv", "glottolog-values.csv"] {
+        sources.push(
+            json!({"source":GLOTTOLOG,"license":"CC-BY-4.0","file":metadata(&source.join(name))?}),
+        );
+    }
+    for name in std::iter::once("cldr-supplementalData.xml".to_owned())
+        .chain(locales.iter().map(|v| format!("cldr-{v}.xml")))
+    {
+        sources.push(
+            json!({"source":CLDR,"license":"Unicode-3.0","file":metadata(&source.join(name))?}),
+        );
+    }
+    sources.push(
+        json!({"source":crate::telephony::SOURCE,"version":crate::telephony::VERSION,
+        "license":"Apache-2.0","file":metadata(&crate::telephony::snapshot())?}),
+    );
+    Ok(sources)
 }
 
 fn metadata(path: &Path) -> Result<Value> {

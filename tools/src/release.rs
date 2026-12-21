@@ -8,6 +8,9 @@ use std::{
     io::{self, IsTerminal, Write},
     path::{Path, PathBuf},
     process::Command,
+    sync::mpsc,
+    thread,
+    time::{Duration, Instant},
 };
 
 const HELP: &str = "Usage: ./platform.sh release [patch|minor|major] [--preview] [--bundle PATH]\n\
@@ -76,7 +79,10 @@ pub fn run(args: impl Iterator<Item = String>) -> Result<()> {
         None
     } else {
         if !gid(&["tag", "--list", &tag])?.is_empty()
-            || !gid(&["ls-remote", "--tags", "origin", &tag_ref])?.is_empty()
+            || !progress("Check the Git tag on origin", || {
+                Ok(gid(&["ls-remote", "--tags", "origin", &tag_ref])?)
+            })?
+            .is_empty()
         {
             return Err(err(format!(
                 "Tag {tag} already exists; it will not be overwritten"
@@ -100,37 +106,71 @@ pub fn run(args: impl Iterator<Item = String>) -> Result<()> {
         };
         Some((commit, annotation))
     };
+    let source = workspace::sources();
+    let stamp = fs::read_to_string(source.join("snapshot-date.txt"))?;
+    let stamp = stamp.trim();
+    crate::validate_snapshot(stamp)?;
+    let locales = ["ar", "en", "es", "fr", "he"].map(str::to_owned);
+    let explicit_bundle = input.is_some();
+    let input = match input {
+        Some(path) => Some(path),
+        None => latest_bundle(&workspace::scratch(), &tag, stamp)?,
+    };
     let run = workspace::allocate("release-run")?;
     let staged = run.join("bundle");
     let outcome = (|| -> Result<bool> {
+        let mut reused = false;
         if let Some(input) = input {
-            let files = public_assets(&input, &tag)?;
-            fs::create_dir(&staged)?;
-            for file in files {
-                fs::copy(
-                    &file,
-                    staged.join(file.file_name().ok_or_else(|| err("Invalid asset path"))?),
-                )?;
+            println!("  Found a prepared export for {tag} (snapshot {stamp}).");
+            let ready = progress(
+                "Verify local source fingerprints and prepared files",
+                || verify_prepared(&input, &tag, stamp, &source, &locales),
+            );
+            match ready {
+                Ok(files) => {
+                    progress("Copy the verified export", || {
+                        fs::create_dir(&staged)?;
+                        for file in files {
+                            fs::copy(
+                                &file,
+                                staged.join(
+                                    file.file_name().ok_or_else(|| err("Invalid asset path"))?,
+                                ),
+                            )?;
+                        }
+                        Ok(())
+                    })?;
+                    reused = true;
+                }
+                Err(error) if !explicit_bundle => {
+                    println!(
+                        "  Prepared export cannot be reused ({error}). Rebuilding from current sources."
+                    );
+                }
+                Err(error) => return Err(error),
             }
-        } else {
-            println!("Preparing catalogue from the local source snapshot…");
-            let source = workspace::sources();
-            let stamp = fs::read_to_string(source.join("snapshot-date.txt"))?;
-            let stamp = stamp.trim();
-            crate::validate_snapshot(stamp)?;
-            let locales = ["ar", "en", "es", "fr", "he"].map(str::to_owned);
-            emit::export(
-                Catalog::read(&source, &locales)?,
-                &source,
-                &staged,
-                &locales,
-                stamp,
-                &tag,
-                Some(&census_index::data_file("census-countries.json")),
-            )?;
         }
-        public_assets(&staged, &tag)?;
-        quality::recruitment_with_report(&staged, Some(&run))?;
+        if !reused {
+            let catalog = progress(
+                "Read GeoNames places, language labels and relationships",
+                || Catalog::read(&source, &locales),
+            )?;
+            progress("Write JSON, SQL, licences and manifest", || {
+                emit::export(
+                    catalog,
+                    &source,
+                    &staged,
+                    &locales,
+                    stamp,
+                    &tag,
+                    Some(&census_index::data_file("census-countries.json")),
+                )
+            })?;
+        }
+        progress("Audit the staged export and verify every file", || {
+            public_assets(&staged, &tag)?;
+            quality::recruitment_with_report(&staged, Some(&run))
+        })?;
         let Some((commit, annotation)) = messages else {
             println!("Preview only: dist/, Git and GitHub were not changed.");
             return Ok(false);
@@ -209,7 +249,9 @@ fn install(
             return Err(err(format!("Unexpected staged path: {path}")).into());
         }
     }
-    command("git", &["commit", "-m", commit])?;
+    progress("Commit the verified files", || {
+        Ok(command("git", &["commit", "-m", commit])?)
+    })?;
     let files = public_assets(Path::new("dist"), tag)?;
     let (manifest, version) = terminal::committed_bundle("HEAD", tag)?
         .ok_or_else(|| err("The release commit has no catalogue manifest"))?;
@@ -234,6 +276,7 @@ fn install(
         &[
             "push",
             "--atomic",
+            "--progress",
             "origin",
             &format!("HEAD:{branch}"),
             tag_ref,
@@ -280,6 +323,111 @@ fn public_assets(path: &Path, tag: &str) -> Result<Vec<PathBuf>> {
         return Err(err(format!("Missing release assets: {expected:?}")).into());
     }
     Ok(files)
+}
+
+/// Find completed, matching bundles only. Partial export directories and old
+/// versions are never candidates; file content is checked in a separate step.
+fn latest_bundle(scratch: &Path, tag: &str, stamp: &str) -> Result<Option<PathBuf>> {
+    let mut newest = None;
+    let expected = format!("{tag}\n");
+    for entry in fs::read_dir(scratch)? {
+        let entry = entry?;
+        if !entry.file_type()?.is_dir() {
+            continue;
+        }
+        for path in [
+            entry.path(),
+            entry.path().join("bundle"),
+            entry.path().join("dist"),
+        ] {
+            if !fs::symlink_metadata(&path).is_ok_and(|m| m.is_dir()) {
+                continue;
+            }
+            if fs::read_to_string(path.join("VERSION")).as_deref().ok() != Some(expected.as_str()) {
+                continue;
+            }
+            let manifest_path = path.join("manifest.json");
+            let Ok(meta) = fs::symlink_metadata(&manifest_path) else {
+                continue;
+            };
+            if !meta.is_file() || meta.len() > 1_048_576 {
+                continue;
+            }
+            let Ok(manifest) = fs::read(&manifest_path).and_then(|bytes| {
+                serde_json::from_slice::<serde_json::Value>(&bytes).map_err(io::Error::other)
+            }) else {
+                continue;
+            };
+            if manifest["tag"] != tag || manifest["snapshot"] != stamp {
+                continue;
+            }
+            let modified = meta.modified()?;
+            if newest.as_ref().is_none_or(|(time, _)| modified > *time) {
+                newest = Some((modified, path));
+            }
+        }
+    }
+    Ok(newest.map(|(_, path)| path))
+}
+
+fn verify_prepared(
+    path: &Path,
+    tag: &str,
+    stamp: &str,
+    source: &Path,
+    locales: &[String],
+) -> Result<Vec<PathBuf>> {
+    let manifest: serde_json::Value =
+        serde_json::from_reader(fs::File::open(path.join("manifest.json"))?)?;
+    if manifest["snapshot"] != stamp
+        || manifest["locales"] != serde_json::json!(locales)
+        || manifest["sources"] != serde_json::json!(emit::source_manifest(source, locales)?)
+    {
+        return Err(err("the version's source snapshot or input files changed").into());
+    }
+    let mut current: serde_json::Value = serde_json::from_reader(fs::File::open(
+        census_index::data_file("census-countries.json"),
+    )?)?;
+    current["countries"]
+        .as_array_mut()
+        .ok_or_else(|| err("Invalid census reference"))?
+        .retain(|row| row["country_code"] != crate::catalog::GROUPED_SOURCE);
+    let exported: serde_json::Value =
+        serde_json::from_reader(fs::File::open(path.join("census-countries.json"))?)?;
+    if current != exported {
+        return Err(err("the census reference changed").into());
+    }
+    if path.join("LICENSE-UNICODE.txt").exists()
+        && fs::read(path.join("LICENSE-UNICODE.txt"))?
+            != include_bytes!("../../data/licenses/Unicode-3.0.txt")
+    {
+        return Err(err("the Unicode notice changed").into());
+    }
+    public_assets(path, tag)
+}
+
+/// Report the active operation even while its libraries are doing blocking work.
+fn progress<T>(label: &str, work: impl FnOnce() -> Result<T>) -> Result<T> {
+    let started = Instant::now();
+    println!("  → {label}");
+    let result = thread::scope(|scope| {
+        let (finished, tick) = mpsc::channel::<()>();
+        scope.spawn(move || {
+            while matches!(
+                tick.recv_timeout(Duration::from_secs(3)),
+                Err(mpsc::RecvTimeoutError::Timeout)
+            ) {
+                println!("    {}s elapsed · {label}", started.elapsed().as_secs());
+            }
+        });
+        let result = work();
+        drop(finished);
+        result
+    });
+    if result.is_ok() {
+        println!("  ✓ {label} ({:.1}s)", started.elapsed().as_secs_f64());
+    }
+    result
 }
 
 fn gid(args: &[&str]) -> io::Result<String> {

@@ -11,3 +11,7 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 sha2 = "0.10"
 zip = { version = "9.10", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+
+# Hash large public source files quickly even in the local launcher.
+[profile.dev.package.sha2]
+opt-level = 3

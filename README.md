@@ -18,7 +18,6 @@ Boundaries between inputs and outputs:
 - [Quality and releases](docs/releases.en.md)
 - [Domain extensions and registrars roadmap](docs/domains.en.md)
 - [Currency history and minor units (v0.2.0)](docs/currencies.en.md)
-- [In-app update workflow (planned)](docs/updates.en.md)
 
 ## Export and verify locally
 
