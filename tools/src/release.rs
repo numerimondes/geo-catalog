@@ -328,7 +328,7 @@ fn reviewed_changes() -> Result<Vec<Change>> {
             return Err(err("Resolve the Git conflicts or invalid paths before releasing").into());
         }
         if !publishable_project_path(path) {
-            return Err(err(format!("Not part of this release: {path}. Move or commit it separately; release will not stage it.")).into());
+            return Err(err(format!("Not part of this release: {path}. Keep private files ignored or outside the checkout; release will not stage this path.")).into());
         }
         let blob = match fs::symlink_metadata(path) {
             Ok(meta) if meta.is_file() => Some(gid(&["hash-object", "--no-filters", "--", path])?),
