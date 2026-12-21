@@ -9,8 +9,12 @@ use std::{
     path::{Path, PathBuf},
 };
 
+pub(crate) const REPOSITORY_PATH: &str = "data/domains/domain-provider-directories.json";
+
 pub fn snapshot() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).join("../data/domain-provider-directories.json")
+    Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("..")
+        .join(REPOSITORY_PATH)
 }
 
 #[derive(Serialize, Deserialize)]

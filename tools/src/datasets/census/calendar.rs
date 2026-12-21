@@ -50,7 +50,7 @@ pub fn run(mut args: impl Iterator<Item = String>) -> Result<()> {
             }
         }
     }
-    let config = Path::new(env!("CARGO_MANIFEST_DIR")).join("../data/census-sources.json");
+    let config = index::data_file("census-sources.json");
     let registry: Registry = serde_json::from_reader(File::open(config)?)?;
     let root = workspace::scratch().join("census");
     let now = SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs();

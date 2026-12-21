@@ -303,11 +303,16 @@ fn configured_inputs(source: &Path, locales: &[String], tag: &str) -> Result<Vec
             Kind::Input => source.join(file),
             Kind::Telephony if provenance == telephony::SOURCE => telephony::snapshot(),
             Kind::Curated if provenance == format!("data/{file}") => {
-                println!("  curated offline: data/{file}");
+                println!(
+                    "  curated offline: {}",
+                    provider_directories::REPOSITORY_PATH
+                );
                 continue;
             }
             _ => {
-                return Err(io::Error::other(format!("invalid manifest provenance: {file}")).into());
+                return Err(
+                    io::Error::other(format!("invalid manifest provenance: {file}")).into(),
+                );
             }
         };
         if !provenance.starts_with("https://") {

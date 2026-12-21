@@ -350,7 +350,10 @@ pub(crate) fn verify_sql_for_rows(tables: &[Table], bundle: &Path, scratch: &Pat
         let rendered = scratch.join(&file);
         dump(engine, tables, &rendered)?;
         if metadata(&rendered)? != metadata(&bundle.join(&file))? {
-            return Err(io::Error::other(format!("{file} differs from the verified JSON datasets")).into());
+            return Err(io::Error::other(format!(
+                "{file} differs from the verified JSON datasets"
+            ))
+            .into());
         }
     }
     Ok(())
@@ -581,10 +584,26 @@ pub(crate) fn source_manifest(source: &Path, locales: &[String], tag: &str) -> R
     }
     if crate::datasets::domains::required(tag) {
         sources.push(json!({
-            "source": "data/domain-provider-directories.json",
+            "source": crate::datasets::provider_directories::REPOSITORY_PATH,
             "file": metadata(&crate::datasets::provider_directories::snapshot())?,
             "reuse_scope": "catalogue-authored links; upstream directory contents not included"
         }));
+    }
+    let mut upstream = super::freshness::upstream_urls(locales, tag)?;
+    for entry in &mut sources {
+        let file = entry["file"]["path"]
+            .as_str()
+            .ok_or_else(|| io::Error::other("Source filename missing"))?;
+        let url = upstream
+            .remove(file)
+            .ok_or_else(|| io::Error::other(format!("Source provenance not declared: {file}")))?;
+        entry["upstream_url"] = json!(url);
+    }
+    if !upstream.is_empty() {
+        return Err(io::Error::other(
+            "Upstream registry declares files missing from the source manifest",
+        )
+        .into());
     }
     Ok(sources)
 }

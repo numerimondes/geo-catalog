@@ -24,9 +24,9 @@ separate facts. An announced census is not an announced publication date.
   identifies national authorities. An office homepage is not necessarily a
   direct census-results link.
 - Verified national publications, such as the HCP release, are recorded
-  separately in [the source registry](../data/census-sources.json).
-- The [country index](../data/census-countries.json) covers all Geo Catalog
-  country and territory codes. [Reviewed name aliases](../data/census-country-aliases.json)
+  separately in [the source registry](../data/census/census-sources.json).
+- The [country index](../data/census/census-countries.json) covers all Geo Catalog
+  country and territory codes. [Reviewed name aliases](../data/census/census-country-aliases.json)
   connect source labels to catalogue codes. Unknown dates and unmatched rows
   remain explicit; no date is inferred from a prior cycle.
 

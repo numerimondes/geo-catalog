@@ -112,7 +112,9 @@ pub fn run(args: impl Iterator<Item = String>) -> Result<()> {
     let stamp = stamp.trim();
     crate::validate_snapshot(stamp)?;
     let locales = ["ar", "en", "es", "fr", "he"].map(str::to_owned);
-    progress("Check online sources against local snapshots", || freshness::verify(&source, &locales, &tag))?;
+    progress("Check online sources against local snapshots", || {
+        freshness::verify(&source, &locales, &tag)
+    })?;
     let explicit_bundle = input.is_some();
     let input = match input {
         Some(path) => Some(path),
@@ -174,9 +176,15 @@ pub fn run(args: impl Iterator<Item = String>) -> Result<()> {
             public_assets(&staged, &tag)?;
             quality::recruitment_with_report(&staged, Some(&run))
         })?;
-        progress("Verify JSON and import all SQL exports in isolated databases", || outputs::verify(&staged, &run, &tag))?;
+        progress(
+            "Verify JSON and import all SQL exports in isolated databases",
+            || outputs::verify(&staged, &run, &tag),
+        )?;
         print_verified_export(&staged, &tag, stamp)?;
-        println!("    {} Release {tag} is ready: online sources and exported data verified.\n", paint(Tone::Success, "[OK]"));
+        println!(
+            "    {} Release {tag} is ready: online sources and exported data verified.\n",
+            paint(Tone::Success, "[OK]")
+        );
         if preview {
             println!("Preview only: dist/, Git and GitHub were not changed.");
             return Ok(false);
@@ -213,6 +221,16 @@ pub fn run(args: impl Iterator<Item = String>) -> Result<()> {
             cancelled()?;
             return Ok(false);
         }
+        if fs::read_to_string(source.join("snapshot-date.txt"))?.trim() != stamp {
+            return Err(err(
+                "The local source snapshot changed after verification. Restart release.",
+            )
+            .into());
+        }
+        progress(
+            "Confirm that the verified inputs and files did not change",
+            || verify_prepared(&staged, &tag, stamp, &source, &locales).map(|_| ()),
+        )?;
         install(
             &staged,
             &run,
@@ -565,6 +583,9 @@ fn reviewed_changes() -> Result<Vec<Change>> {
             return Err(err(format!("Not part of this release: {path}. Keep private files ignored or outside the checkout; release will not stage this path.")).into());
         }
         let blob = match fs::symlink_metadata(path) {
+            Ok(meta) if meta.is_file() && path.ends_with("/.gitkeep") && meta.len() != 0 => {
+                return Err(err(format!("A directory marker must be empty: {path}")).into());
+            }
             Ok(meta) if meta.is_file() => Some(gid(&["hash-object", "--no-filters", "--", path])?),
             Ok(_) => {
                 return Err(err(format!(
@@ -600,6 +621,12 @@ fn publishable_project_path(path: &str) -> bool {
             | "data/census-country-aliases.json"
             | "data/census-sources.json"
             | "data/domain-provider-directories.json"
+            | "data/domains/domain-provider-directories.json"
+            | "data/census/census-countries.json"
+            | "data/census/census-country-aliases.json"
+            | "data/census/census-sources.json"
+            | "data/upstream-sources.json"
+            | "data/telephony/.gitkeep"
     ) || ordinary
         && ((path.starts_with("docs/") && path.ends_with(".en.md"))
             || ((path.starts_with("tools/src/") || path.starts_with("tools/tests/"))

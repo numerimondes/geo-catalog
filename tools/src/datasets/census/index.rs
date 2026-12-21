@@ -11,7 +11,7 @@ use std::{
 
 pub fn data_file(name: &str) -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("../data")
+        .join("../data/census")
         .join(name)
 }
 

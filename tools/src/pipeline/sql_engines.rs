@@ -21,13 +21,18 @@ pub(crate) fn verify(bundle: &Path, tag: &str, expected: &[(&str, u64)]) -> Resu
     {
         return Err(io::Error::other("Invalid table names for SQL verification").into());
     }
-    let path = env::current_dir()?.join("tmp").join(format!(
-        "sql-{}-{:x}",
-        std::process::id(),
-        SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos() as u32
-    ));
+    let path = crate::cli::workspace::scratch()
+        .canonicalize()?
+        .join(format!(
+            "sql-{}-{:x}",
+            std::process::id(),
+            SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos() as u32
+        ));
     fs::create_dir_all(path.parent().expect("SQL scratch has parent"))?;
-    fs::create_dir(&path)?;
+    {
+        use std::os::unix::fs::DirBuilderExt as _;
+        fs::DirBuilder::new().mode(0o700).create(&path)?;
+    }
     let scratch = Scratch(fs::canonicalize(&path)?);
     if scratch.0.join(".s.PGSQL.5432").as_os_str().len() >= 104 {
         return Err(

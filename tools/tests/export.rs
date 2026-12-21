@@ -230,7 +230,8 @@ fn publication_view_reparents_source_places_without_merging_censuses() {
             .iter()
             .any(|row| row["source_country_code"] == "EH" && row["region_id"].is_null())
     );
-    let source = read(&Path::new(env!("CARGO_MANIFEST_DIR")).join("../data/census-countries.json"));
+    let source =
+        read(&Path::new(env!("CARGO_MANIFEST_DIR")).join("../data/census/census-countries.json"));
     let exported = read(&bundle.join("census-countries.json"));
     let countries = exported["countries"].as_array().unwrap();
     assert!(!countries.iter().any(|row| row["country_code"] == "EH"));
