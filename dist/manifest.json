@@ -1,4 +1,12 @@
 {
+  "currency_history": {
+    "attribution": "Copyright © 1991-2026 Unicode, Inc.",
+    "coverage_target_from": "1970-01-01",
+    "license": "Unicode-3.0",
+    "license_file": "LICENSE-UNICODE.txt",
+    "scope": "CLDR territory usage, not exchange rates or subnational usage",
+    "source": "Unicode CLDR"
+  },
   "datasets": [
     {
       "file": {
@@ -154,6 +162,46 @@
       },
       "label_coverage": {},
       "rows": 6
+    },
+    {
+      "file": {
+        "bytes": 62077,
+        "path": "currencies.json",
+        "sha256": "05e9e2139cb308c92e054084a1e2628b5f59dcc3ac58995f8951916c916ca7cf"
+      },
+      "key": "currencies",
+      "label": {
+        "ar": "العملات",
+        "en": "Currencies",
+        "es": "Monedas",
+        "fr": "Devises",
+        "he": "מטבעות"
+      },
+      "label_coverage": {
+        "ar": 262,
+        "en": 306,
+        "es": 283,
+        "fr": 305,
+        "he": 237
+      },
+      "rows": 307
+    },
+    {
+      "file": {
+        "bytes": 109775,
+        "path": "territory_currencies.json",
+        "sha256": "4bfde00f388419a05849655d36ef898bf0bf3c63b702c34d5f8246219e83e21f"
+      },
+      "key": "territory_currencies",
+      "label": {
+        "ar": "تاريخ العملات",
+        "en": "Historical currency usage",
+        "es": "Historial de monedas",
+        "fr": "Historique des devises",
+        "he": "היסטוריית מטבעות"
+      },
+      "label_coverage": {},
+      "rows": 505
     }
   ],
   "locales": [
@@ -184,6 +232,15 @@
   "references": [
     {
       "file": {
+        "bytes": 1995,
+        "path": "LICENSE-UNICODE.txt",
+        "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96"
+      },
+      "key": "unicode-license",
+      "spdx": "Unicode-3.0"
+    },
+    {
+      "file": {
         "bytes": 147382,
         "path": "census-countries.json",
         "sha256": "da7fa284eff6764a4197b2295656602b4bd3ee90a8d4bee52e7ab2ebfbc676cb"
@@ -197,8 +254,11 @@
     "cities.region_id": "regions.id",
     "continents.world_id": "worlds.id",
     "countries.continent_code": "continents.code",
+    "currencies.symbol.*": "label_locales.code",
     "label_locales.language_code": "languages.code",
-    "regions.country_code": "countries.code"
+    "regions.country_code": "countries.code",
+    "territory_currencies.country_code": "countries.code",
+    "territory_currencies.currency_code": "currencies.code"
   },
   "schema_version": 1,
   "snapshot": "2026-12-20",
@@ -326,27 +386,27 @@
     {
       "engine": "postgresql",
       "file": {
-        "bytes": 49958565,
+        "bytes": 50255205,
         "path": "postgresql.sql",
-        "sha256": "d25ea3f7349153dff2be2401616a02c5d8b68d14533619463ee4c759e900dc00"
+        "sha256": "ecadea515a4b638282db7557721320457d9554b344be65e3cfd61fd3b69455aa"
       }
     },
     {
       "engine": "sqlite",
       "file": {
-        "bytes": 37757240,
+        "bytes": 37977426,
         "path": "sqlite.sql",
-        "sha256": "3619c415f04c4afa1439b9279e5a817df13b6c9de508ff7409da201bb31da8f9"
+        "sha256": "a3aaed98f217014f4dff7beef6a219a5808132f35567fce1a821a9c1e04d4917"
       }
     },
     {
       "engine": "mysql",
       "file": {
-        "bytes": 42437278,
+        "bytes": 42690159,
         "path": "mysql.sql",
-        "sha256": "9d6b420fa6842b8a2cf403127f24c36ca1aa314a7b1fbc376cee629a71769a23"
+        "sha256": "3e87af9debffd43b1a185cba609bc1c956f3a771ab439474d5315e68c14677c9"
       }
     }
   ],
-  "tag": "v0.1.2"
+  "tag": "v0.2.0"
 }
