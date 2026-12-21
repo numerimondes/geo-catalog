@@ -29,7 +29,7 @@ usage() {
     entry 'release' 'Preview assets; --publish uploads to an existing remote tag'
     entry 'calendar' 'Review source dates; --refresh downloads official sources'
     heading 'Git'
-    entry 'tag' 'Preview an annotated tag; --create creates it locally'
+    entry 'tag' 'Guide Git tagging; --preview makes no changes'
     entry 'tag --push' 'Push an existing tag to origin (does not create a release)'
     printf '\nRun %s./platform.sh <command> --help%s for options, or use -i for the menu.\n' "$cyan" "$reset"
 }
@@ -46,7 +46,7 @@ if [[ $1 == -i || $1 == --interactive ]]; then
     entry '3' 'Run tests'
     entry '4' 'Export a version'
     entry '5' 'Preview a release'
-    entry '6' 'Preview a Git tag'
+    entry '6' 'Tag a committed export'
     ask 'Recipe' 'quit'
     IFS= read -r choice || exit 0
     case "$choice" in
@@ -62,7 +62,7 @@ if [[ $1 == -i || $1 == --interactive ]]; then
         5|6)
             read_default version 'Version' v0.1.0 || exit 0
             if [[ $choice == 5 ]]; then set -- release --tag "$version"
-            else set -- tag --tag "$version"; fi
+            else set -- tag -i "$version"; fi
             ;;
         ''|q|quit) exit 0 ;;
         *) printf '%sUnknown option.%s\n' "$yellow" "$reset" >&2; exit 2 ;;

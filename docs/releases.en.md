@@ -14,7 +14,8 @@ Strict mode does not fill anything in.
 
 Export first, review the public data, and commit the versioned files in dist/. Then run each operation separately:
 
-    ./platform.sh tag --tag v0.1.0                 # Preview only
+    ./platform.sh tag v0.1.0                   # Guided in a terminal; otherwise preview
+    ./platform.sh tag v0.1.0 --preview         # Preview without prompts
     ./platform.sh tag --tag v0.1.0 --create -i     # Create the local tag
     ./platform.sh tag --tag v0.1.0 --push -i       # Push the existing tag
     ./platform.sh release --tag v0.1.0           # Preview assets
