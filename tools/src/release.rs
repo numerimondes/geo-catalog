@@ -11,11 +11,11 @@ use std::{
 };
 
 const HELP: &str = "Usage: ./platform.sh release [patch|minor|major] [--preview] [--bundle PATH]\n\
-Choose a version in a terminal. --preview leaves dist and Git untouched. --git-only skips GitHub assets.";
+Choose a version in a terminal. --preview leaves dist and Git untouched.";
 
 pub fn run(args: impl Iterator<Item = String>) -> Result<()> {
     let mut args = args.peekable();
-    let (mut bump, mut input, mut preview, mut git_only) = (None, None, false, false);
+    let (mut bump, mut input, mut preview) = (None, None, false);
     while let Some(arg) = args.next() {
         match arg.as_str() {
             "-h" | "--help" => {
@@ -23,7 +23,6 @@ pub fn run(args: impl Iterator<Item = String>) -> Result<()> {
                 return Ok(());
             }
             "--preview" => preview = true,
-            "--git-only" => git_only = true,
             "--bundle" if input.is_none() => {
                 input = Some(PathBuf::from(
                     args.next().ok_or_else(|| err("Missing bundle path"))?,
@@ -66,10 +65,16 @@ pub fn run(args: impl Iterator<Item = String>) -> Result<()> {
         "  Plan     {old} → {tag}\n  Branch   {} → origin",
         branch.trim_start_matches("refs/heads/")
     );
+    let changes = reviewed_changes()?;
+    if !changes.is_empty() {
+        println!("  Project files included in the release commit:");
+        for change in &changes {
+            println!("    {} {}", change.state, change.path);
+        }
+    }
     let messages = if preview {
         None
     } else {
-        clean_status()?;
         if !gid(&["tag", "--list", &tag])?.is_empty()
             || !gid(&["ls-remote", "--tags", "origin", &tag_ref])?.is_empty()
         {
@@ -94,31 +99,6 @@ pub fn run(args: impl Iterator<Item = String>) -> Result<()> {
             }
         };
         Some((commit, annotation))
-    };
-    let remote = if preview || git_only {
-        None
-    } else {
-        let url = gid(&["remote", "get-url", "origin"])?;
-        let path = [
-            "https://github.com/",
-            "git@github.com:",
-            "ssh://git@github.com/",
-        ]
-        .iter()
-        .find_map(|prefix| url.strip_prefix(prefix))
-        .ok_or_else(|| err("Origin is not GitHub; use --git-only for a Git-only remote"))?;
-        let repo = path.strip_suffix(".git").unwrap_or(path);
-        if repo.split('/').count() != 2
-            || !repo.split('/').all(|s| {
-                !s.is_empty()
-                    && s.bytes()
-                        .all(|b| b.is_ascii_alphanumeric() || b"._-".contains(&b))
-            })
-        {
-            return Err(err("Invalid GitHub origin").into());
-        }
-        command("gh", &["auth", "status", "--hostname", "github.com"])?;
-        Some(repo.to_owned())
     };
     let run = workspace::allocate("release-run")?;
     let staged = run.join("bundle");
@@ -172,7 +152,7 @@ pub fn run(args: impl Iterator<Item = String>) -> Result<()> {
             &tag_ref,
             &commit,
             &annotation,
-            remote.as_deref(),
+            &changes,
         )?;
         Ok(true)
     })();
@@ -205,20 +185,31 @@ fn install(
     tag_ref: &str,
     commit: &str,
     annotation: &str,
-    remote: Option<&str>,
+
+    changes: &[Change],
 ) -> Result<()> {
     if gid(&["rev-parse", "HEAD"])? != head || gid(&["symbolic-ref", "HEAD"])? != branch {
         return Err(err("HEAD changed during preparation; restart release").into());
     }
-    clean_status()?;
+    if reviewed_changes()? != changes {
+        return Err(err("Project files changed after review; restart release.").into());
+    }
     let backup = run.join("previous-dist");
     fs::rename("dist", &backup)?;
     if let Err(error) = fs::rename(staged, "dist") {
         fs::rename(&backup, "dist")?;
         return Err(error.into());
     }
-    command("git", &["add", "-A", "--", "dist"])?;
-    command("git", &["commit", "-m", commit, "--", "dist"])?;
+    let mut paths = vec!["--literal-pathspecs", "add", "-A", "--", "dist"];
+    paths.extend(changes.iter().map(|change| change.path.as_str()));
+    command("git", &paths)?;
+    let index = git_raw(&["diff", "--cached", "--no-renames", "--name-only", "-z"])?;
+    for path in index.split('\0').filter(|path| !path.is_empty()) {
+        if !path.starts_with("dist/") && !changes.iter().any(|change| change.path == path) {
+            return Err(err(format!("Unexpected staged path: {path}")).into());
+        }
+    }
+    command("git", &["commit", "-m", commit])?;
     let files = public_assets(Path::new("dist"), tag)?;
     for file in &files {
         let path = file.to_str().ok_or_else(|| err("Invalid asset path"))?;
@@ -239,28 +230,6 @@ fn install(
             tag_ref,
         ],
     )?;
-    if let Some(repo) = remote {
-        let title = format!("Geo Catalog {tag}");
-        if !Command::new("gh")
-            .args([
-                "release",
-                "create",
-                tag,
-                "--repo",
-                repo,
-                "--verify-tag",
-                "--title",
-                &title,
-                "--notes",
-                annotation,
-            ])
-            .args(files)
-            .status()?
-            .success()
-        {
-            return Err(err(format!("Git tag {tag} was pushed; GitHub asset publication failed. Retry the upload for that tag, not a new bump.")).into());
-        }
-    }
     Ok(())
 }
 
@@ -324,13 +293,83 @@ fn command(program: &str, args: &[&str]) -> io::Result<()> {
     }
     Ok(())
 }
-fn clean_status() -> io::Result<()> {
-    if !gid(&["status", "--porcelain", "--untracked-files=all"])?.is_empty() {
-        return Err(err(
-            "The checkout has changes. Commit or set them aside before release; only dist/ is staged by release.",
-        ));
+#[derive(Debug, PartialEq, Eq)]
+struct Change {
+    state: String,
+    path: String,
+    blob: Option<String>,
+}
+
+/// Review only recognised repo files. Unknown paths are never staged, and
+/// existing changes to dist/ cannot be overwritten by a prepared export.
+fn reviewed_changes() -> Result<Vec<Change>> {
+    let status = git_raw(&[
+        "status",
+        "--porcelain=v1",
+        "-z",
+        "--no-renames",
+        "--untracked-files=all",
+    ])?;
+    let mut changes = Vec::new();
+    for item in status.split('\0').filter(|item| !item.is_empty()) {
+        let state = item.get(..2).ok_or_else(|| err("Invalid Git status"))?;
+        let path = item.get(3..).ok_or_else(|| err("Invalid Git path"))?;
+        if state.contains('U') || matches!(state, "AA" | "DD") || path.chars().any(char::is_control)
+        {
+            return Err(err("Resolve the Git conflicts or invalid paths before releasing").into());
+        }
+        if !publishable_project_path(path) {
+            return Err(err(format!("Not part of this release: {path}. Move or commit it separately; release will not stage it.")).into());
+        }
+        let blob = match fs::symlink_metadata(path) {
+            Ok(meta) if meta.is_file() => Some(gid(&["hash-object", "--no-filters", "--", path])?),
+            Ok(_) => {
+                return Err(err(format!(
+                    "Release will not stage a link or special file: {path}"
+                ))
+                .into());
+            }
+            Err(error) if error.kind() == io::ErrorKind::NotFound => None,
+            Err(error) => return Err(error.into()),
+        };
+        changes.push(Change {
+            state: state.to_owned(),
+            path: path.to_owned(),
+            blob,
+        });
     }
-    Ok(())
+    changes.sort_by(|a, b| a.path.cmp(&b.path));
+    Ok(changes)
+}
+fn publishable_project_path(path: &str) -> bool {
+    let ordinary = path
+        .split('/')
+        .all(|part| !part.is_empty() && !part.starts_with('.'));
+    matches!(
+        path,
+        ".gitignore"
+            | "platform.sh"
+            | "README.md"
+            | "LICENSE"
+            | "tools/Cargo.toml"
+            | "tools/Cargo.lock"
+            | "data/census-countries.json"
+            | "data/census-country-aliases.json"
+            | "data/census-sources.json"
+    ) || ordinary
+        && ((path.starts_with("docs/") && path.ends_with(".en.md"))
+            || ((path.starts_with("tools/src/") || path.starts_with("tools/tests/"))
+                && path.ends_with(".rs"))
+            || (path.starts_with("data/licenses/") && path.ends_with(".txt"))
+            || (path.starts_with("data/telephony/libphonenumber-")
+                && (path.ends_with("/LICENSE") || path.ends_with("/PhoneNumberMetadata.xml"))))
+}
+fn git_raw(args: &[&str]) -> io::Result<String> {
+    let result = Command::new("git").args(args).output()?;
+    if !result.status.success() {
+        return Err(err(format!("git {} failed", args[0])));
+    }
+    String::from_utf8(result.stdout).map_err(io::Error::other)
 }
 fn ask(question: &str, default: &str) -> io::Result<Option<String>> {
     print!("  {question} [{default}]: ");

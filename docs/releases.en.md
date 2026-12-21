@@ -4,12 +4,12 @@
 
 Run ./platform.sh release in a terminal. The version comes from the committed dist/VERSION. Choose patch, minor or major; the lower version components reset when appropriate. The commit message is also the annotated tag message by default, unless you choose a separate message. Review and confirm before the tool changes dist/ or Git.
 
-The tool builds from tmp/sources/ (or validates a matching bundle provided with --bundle PATH), checks the public asset set, sizes and digests, and runs the TBR location-selector audit. It stages only dist/ from an otherwise clean checkout, commits it, checks the committed bytes, tags the result and pushes the branch and tag atomically. It then creates the GitHub Release and uploads the validated assets. GitHub CLI authentication is required unless --git-only is explicitly requested. No existing tag is moved or overwritten.
+The tool builds from tmp/sources/ (or validates a matching bundle provided with --bundle PATH), checks the public asset set, sizes and digests, and runs the TBR location-selector audit. It lists the recognised project files to include before confirmation, stages them with the verified dist/ bundle, and commits them, checks the committed bytes, tags the result and pushes the branch and tag atomically. Origin only receives the branch and annotated Git tag. There is no GitHub CLI or separate GitHub Release page: consumers download dist/ directly from the tag. No existing tag is moved or overwritten.
 
     ./platform.sh release
     ./platform.sh release minor --preview
 
-A preview does not change dist/, Git or GitHub. Successful or cancelled releases clean only their own temporary files. If an operation fails, recovery files remain and the tool stops instead of attempting later steps. If the GitHub asset upload alone fails, the tag is already on origin: retry the asset upload for that same tag rather than issuing a new version. Source snapshots and the Rust target cache are never removed by release.
+A preview does not change dist/, Git or GitHub. Successful or cancelled releases clean only their own temporary files. If an operation fails, recovery files remain and the tool stops instead of attempting later steps. Source snapshots and the Rust target cache are never removed by release.
 
 Publish only public reference data, its attribution, and release metadata. Do not include application or production data, personal records or credentials.
 
