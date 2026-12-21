@@ -5,6 +5,7 @@ mod currencies;
 mod demo;
 mod emit;
 mod quality;
+mod release;
 mod telephony;
 mod terminal;
 mod workspace;
@@ -40,6 +41,9 @@ fn run() -> Result<()> {
     if matches!(args.peek().map(String::as_str), Some("--help" | "-h")) {
         println!("{HELP}");
         return Ok(());
+    }
+    if op == "release-flow" {
+        return release::run(args);
     }
     if op == "calendar" {
         return calendar::run(args);
