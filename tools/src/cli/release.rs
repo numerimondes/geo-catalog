@@ -10,6 +10,7 @@ use crate::{
     },
     pipeline::{export, quality},
 };
+use sha2::{Digest, Sha256};
 use std::{
     fs,
     io::{self, IsTerminal, Write},
@@ -93,9 +94,7 @@ pub fn run(args: impl Iterator<Item = String>) -> Result<()> {
         }
     }
     println!();
-    let messages = if preview {
-        None
-    } else {
+    if !preview {
         if !gid(&["tag", "--list", &tag])?.is_empty()
             || !progress("Check the Git tag on origin", || {
                 Ok(gid(&["ls-remote", "--tags", "origin", &tag_ref])?)
@@ -107,23 +106,7 @@ pub fn run(args: impl Iterator<Item = String>) -> Result<()> {
             ))
             .into());
         }
-        let default = format!("Release Geo Catalog {tag}");
-        let Some(commit) = ask("Commit message", &default)? else {
-            return cancelled();
-        };
-        let annotation = loop {
-            match ask("Use the same message for the tag? (y/n)", "y")?.as_deref() {
-                Some("y" | "yes") => break commit.clone(),
-                Some("n" | "no") => match ask("Tag message", &default)? {
-                    Some(value) => break value,
-                    None => return cancelled(),
-                },
-                None => return cancelled(),
-                _ => eprintln!("Answer y or n."),
-            }
-        };
-        Some((commit, annotation))
-    };
+    }
     let source = workspace::sources();
     let stamp = fs::read_to_string(source.join("snapshot-date.txt"))?;
     let stamp = stamp.trim();
@@ -190,10 +173,34 @@ pub fn run(args: impl Iterator<Item = String>) -> Result<()> {
             public_assets(&staged, &tag)?;
             quality::recruitment_with_report(&staged, Some(&run))
         })?;
-        let Some((commit, annotation)) = messages else {
+        print_verified_export(&staged, &tag, stamp)?;
+        if preview {
             println!("Preview only: dist/, Git and GitHub were not changed.");
             return Ok(false);
+        }
+        let default = format!("Release Geo Catalog {tag}");
+        let Some(commit) = ask("Commit message", &default)? else {
+            cancelled()?;
+            return Ok(false);
         };
+        let annotation = loop {
+            match ask("Use the same message for the tag? (y/n)", "y")?.as_deref() {
+                Some("y" | "yes") => break commit.clone(),
+                Some("n" | "no") => match ask("Tag message", &default)? {
+                    Some(value) => break value,
+                    None => {
+                        cancelled()?;
+                        return Ok(false);
+                    }
+                },
+                None => {
+                    cancelled()?;
+                    return Ok(false);
+                }
+                _ => eprintln!("Answer y or n."),
+            }
+        };
+
         println!();
         if !terminal::confirm(
             &format!("Publish {tag} (replace dist/, commit, tag and push to origin)?"),
@@ -354,6 +361,48 @@ fn public_assets(path: &Path, tag: &str) -> Result<Vec<PathBuf>> {
         return Err(err(format!("Missing release assets: {expected:?}")).into());
     }
     Ok(files)
+}
+
+/// Explain exactly what has passed before asking for a commit or tag message.
+fn print_verified_export(path: &Path, tag: &str, stamp: &str) -> Result<()> {
+    let bytes = fs::read(path.join("manifest.json"))?;
+    let manifest: serde_json::Value = serde_json::from_slice(&bytes)?;
+    println!("\n  Verified export: {}", paint(Tone::Success, tag));
+    println!("    Local source snapshot: {stamp} (upstream freshness not checked)");
+    println!("    Manifest SHA-256: {:x}", Sha256::digest(&bytes));
+    if let Some(sources) = manifest["sources"].as_array() {
+        println!("    Local inputs matched to the manifest:");
+        for source in sources {
+            let file = &source["file"];
+            let name = file["path"].as_str().unwrap_or("unknown");
+            let hash = file["sha256"].as_str().unwrap_or_default();
+            println!(
+                "      {} {name:<33} SHA-256 {}",
+                paint(Tone::Success, "[OK]"),
+                hash.get(..12).unwrap_or(hash)
+            );
+        }
+    }
+    println!("    Verified rows:");
+    if let Some(datasets) = manifest["datasets"].as_array() {
+        let keys = [
+            "countries",
+            "regions",
+            "cities",
+            "currencies",
+            "territory_currencies",
+            "domain_extensions",
+            "domain_registrars",
+            "domain_provider_directories",
+        ];
+        for key in keys {
+            if let Some(entry) = datasets.iter().find(|entry| entry["key"] == key) {
+                println!("    {:<28} {}", key.replace('_', " "), entry["rows"]);
+            }
+        }
+    }
+    println!("    No changes have been made to dist/ or Git.\n");
+    Ok(())
 }
 
 /// Find completed, matching bundles only. Partial export directories and old
