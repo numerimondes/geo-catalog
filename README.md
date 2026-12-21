@@ -22,6 +22,10 @@ The catalogue links each country to its extensions and, where available, to the 
 - [Sources and census dates](docs/sources.en.md)
 - [Versions and verification](docs/releases.en.md)
 
+## Release checks
+
+Before publishing a tag, the release command checks upstream sources and rebuilds the catalogue when inputs change. It checks the JSON and test-imports the SQL into PostgreSQL, SQLite and MariaDB before asking for confirmation.
+
 ## License
 
 Geo Catalog's own tooling is licensed under [EPL-2.0](LICENSE). Third-party data keep their original terms. The manifest identifies the sources and their licences.
