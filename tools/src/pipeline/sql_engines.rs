@@ -1,5 +1,6 @@
 //! Execute the independently rendered SQL in disposable local database servers.
 
+use crate::cli::display::console_eprintln as eprintln;
 use crate::datasets::geography::Result;
 use std::{
     env,
@@ -39,9 +40,9 @@ pub(crate) fn verify(bundle: &Path, tag: &str, expected: &[(&str, u64)]) -> Resu
             io::Error::other("Geo Catalog path too long for private database sockets").into(),
         );
     }
-    eprintln!("  {tag}: import PostgreSQL artifact and verify all tables");
+    eprintln!("      {tag}: import PostgreSQL artifact and verify all tables");
     postgres(&scratch.0, &bundle.join("postgresql.sql"), expected)?;
-    eprintln!("  {tag}: import MySQL artifact with MariaDB and verify all tables");
+    eprintln!("      {tag}: import MySQL artifact with MariaDB and verify all tables");
     mariadb(&scratch.0, &bundle.join("mysql.sql"), expected)?;
     Ok(())
 }

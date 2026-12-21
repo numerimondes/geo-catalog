@@ -1,5 +1,6 @@
 //! Audit gaps without pretending unknown values are known. A strict operation
 //! reports every incomplete record before it writes exports or contacts GitHub.
+use crate::cli::display::console_println as println;
 use crate::{
     cli::workspace,
     datasets::geography::{Catalog, Result},

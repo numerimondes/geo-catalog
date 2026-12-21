@@ -6,7 +6,7 @@ export TMPDIR="$PWD/tmp"
 operation=help
 if (( $# )); then operation=$1; fi
 case "$operation" in
-    release) shift; exec cargo run --locked --quiet --manifest-path "$manifest" --bin geo-catalog-export -- release-flow "$@" ;;
+    release) mkdir -p -- "$TMPDIR"; shift; exec cargo run --locked --quiet --manifest-path "$manifest" --bin geo-catalog-export -- release-flow "$@" ;;
     calendar) exec cargo run --locked --quiet --manifest-path "$manifest" --bin geo-catalog-export -- "$@" ;;
     test) shift; exec cargo test --locked --manifest-path "$manifest" -- "$@" ;;
     help|-h|--help)

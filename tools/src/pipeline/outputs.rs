@@ -2,6 +2,7 @@
 //! SQL is executed only after comparison to a deterministic SQL rendering of
 //! the verified JSON, so custom statements cannot enter the audit databases.
 
+use crate::cli::display::console_println as println;
 use crate::{
     datasets::geography::Result,
     pipeline::{export, sql_engines},

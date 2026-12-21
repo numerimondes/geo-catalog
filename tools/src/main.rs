@@ -1,3 +1,4 @@
+use crate::cli::display::{console_eprintln as eprintln, console_println as println};
 mod cli;
 mod datasets;
 mod pipeline;
@@ -16,10 +17,19 @@ const HELP: &str = "Geo Catalog\n\
 Publication uses only Git.";
 
 fn main() -> ExitCode {
+    let release_flow = env::args().nth(1).as_deref() == Some("release-flow");
     match run() {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {
-            eprintln!("Geo Catalog: {error}");
+            if release_flow {
+                eprintln!("    {error}");
+                eprintln!(
+                    "{}",
+                    terminal::paint(terminal::Tone::Warning, "[FAIL] Geo Catalog release")
+                );
+            } else {
+                eprintln!("Geo Catalog: {error}");
+            }
             ExitCode::FAILURE
         }
     }

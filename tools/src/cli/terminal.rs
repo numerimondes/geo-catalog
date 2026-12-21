@@ -34,7 +34,8 @@ pub fn heading(title: &str) {
     println!("{}", paint(Tone::Title, title));
 }
 
-/// Refuse write operations in non-interactive calls unless explicitly approved.
+/// Confirmation for the standalone Git tag tool.
+#[allow(dead_code)]
 pub fn confirm(question: &str, yes: bool, interactive: bool) -> io::Result<bool> {
     if yes {
         return Ok(true);

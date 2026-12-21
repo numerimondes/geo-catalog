@@ -19,6 +19,7 @@ pub fn allocate(kind: &str) -> io::Result<PathBuf> {
         .duration_since(UNIX_EPOCH)
         .map_err(io::Error::other)?
         .as_nanos();
+    fs::create_dir_all(scratch())?;
     let dir = scratch().join(format!("{kind}-{}-{suffix}", std::process::id()));
     fs::create_dir(&dir)
         .map_err(|e| io::Error::new(e.kind(), format!("{}: {e}", dir.display())))?;

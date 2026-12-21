@@ -1,29 +1,43 @@
 //! Fail-closed checks of the exact bytes used to generate a candidate release.
+use crate::cli::display::{console_eprintln as eprintln, console_println as println};
+use crate::cli::terminal::{Tone, paint};
 use crate::datasets::{geography::Result, provider_directories, telephony};
 use sha2::{Digest, Sha256};
 use std::{
     collections::BTreeMap,
-    fs::File,
-    io::{self, Read},
+    fs::{self, File},
+    io::{self, Read, Write},
     path::{Path, PathBuf},
     process::{Command, Stdio},
+    sync::mpsc,
     thread,
+    time::{Duration, Instant},
 };
 
 const MAX_BYTES: u64 = 1_073_741_824;
 const PARALLEL: usize = 3;
+const AGENT: &str = "Geo-Catalog (+https://github.com/thebestrecruit/geo-catalog)";
 
 struct Input {
     path: PathBuf,
     url: String,
+    rolling: bool,
 }
 
 enum Outcome {
     Matched(u64),
-    Different { local: u64, online: u64 },
+    Different {
+        local: u64,
+        online: u64,
+        proof: &'static str,
+    },
 }
 
 fn digest(reader: impl Read) -> io::Result<([u8; 32], u64)> {
+    digest_into(reader, io::sink())
+}
+
+fn digest_into(reader: impl Read, mut writer: impl Write) -> io::Result<([u8; 32], u64)> {
     let mut reader = reader.take(MAX_BYTES + 1);
     let mut sha = Sha256::new();
     let mut size = 0;
@@ -40,12 +54,41 @@ fn digest(reader: impl Read) -> io::Result<([u8; 32], u64)> {
             ));
         }
         sha.update(&buf[..n]);
+        writer.write_all(&buf[..n])?;
     }
+    writer.flush()?;
     Ok((sha.finalize().into(), size))
 }
 
-fn check(input: &Input) -> io::Result<Outcome> {
-    let (local_hash, local) = digest(File::open(&input.path)?)?;
+fn check(
+    input: &Input,
+    staged: Option<&Path>,
+    changed: impl Fn(&'static str),
+) -> io::Result<Outcome> {
+    changed("download and compare SHA-256");
+    let local = match File::open(&input.path) {
+        Ok(file) => Some(digest(file)?),
+        Err(error)
+            if error.kind() == io::ErrorKind::NotFound && staged.is_some() && input.rolling =>
+        {
+            None
+        }
+        Err(error) => return Err(error),
+    };
+    let output = if let Some(directory) = staged.filter(|_| input.rolling) {
+        let name = input
+            .path
+            .file_name()
+            .ok_or_else(|| io::Error::other("source is missing its basename"))?;
+        Some(
+            fs::OpenOptions::new()
+                .write(true)
+                .create_new(true)
+                .open(directory.join(name))?,
+        )
+    } else {
+        None
+    };
     let mut curl = Command::new("curl")
         .args([
             "-q",
@@ -63,31 +106,49 @@ fn check(input: &Input) -> io::Result<Outcome> {
             "15",
             "--max-time",
             "300",
+            "--user-agent",
+            AGENT,
+            "--header",
+            "Accept-Encoding: identity",
             "--max-filesize",
             "1073741824",
         ])
         .arg(&input.url)
         .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
         .spawn()?;
     let result = curl
         .stdout
         .take()
         .ok_or_else(|| io::Error::other("curl pipe unavailable"))
-        .and_then(digest);
+        .and_then(|pipe| match output {
+            Some(file) => digest_into(pipe, io::BufWriter::new(file)),
+            None => digest(pipe),
+        });
     if result.is_err() {
         let _ = curl.kill();
     }
-    let status = curl.wait()?;
+    let response = curl.wait_with_output()?;
     let (remote_hash, online) = result?;
-    if !status.success() {
+    if !response.status.success() {
         return Err(io::Error::other(format!(
-            "upstream download did not complete successfully ({status})"
+            "download incomplete ({}): {}",
+            response.status,
+            String::from_utf8_lossy(&response.stderr).trim()
         )));
     }
-    Ok(if local == online && local_hash == remote_hash {
-        Outcome::Matched(local)
+    Ok(if local == Some((remote_hash, online)) {
+        Outcome::Matched(online)
     } else {
-        Outcome::Different { local, online }
+        Outcome::Different {
+            local: local.map_or(0, |(_, size)| size),
+            online,
+            proof: if local.is_none() {
+                "missing local source"
+            } else {
+                "downloaded SHA-256"
+            },
+        }
     })
 }
 
@@ -302,7 +363,7 @@ fn configured_inputs(source: &Path, locales: &[String], tag: &str) -> Result<Vec
         let path = match kind {
             Kind::Input => source.join(file),
             Kind::Telephony if provenance == telephony::SOURCE => telephony::snapshot(),
-            Kind::Curated if provenance == format!("data/{file}") => {
+            Kind::Curated if provenance == provider_directories::REPOSITORY_PATH => {
                 println!(
                     "  curated offline: {}",
                     provider_directories::REPOSITORY_PATH
@@ -320,7 +381,11 @@ fn configured_inputs(source: &Path, locales: &[String], tag: &str) -> Result<Vec
         }
         let url =
             url.ok_or_else(|| io::Error::other(format!("upstream URL missing for {file}")))?;
-        inputs.push(Input { path, url });
+        inputs.push(Input {
+            path,
+            url,
+            rolling: matches!(kind, Kind::Input),
+        });
     }
     if !mappings.is_empty() {
         return Err(io::Error::other(format!(
@@ -332,53 +397,193 @@ fn configured_inputs(source: &Path, locales: &[String], tag: &str) -> Result<Vec
     Ok(inputs)
 }
 
-pub(crate) fn verify(source: &Path, locales: &[String], tag: &str) -> Result<()> {
-    let inputs = configured_inputs(source, locales, tag)?;
+/// Initial download requires no local rolling input or generated manifest.
+fn bootstrap_inputs(source: &Path, locales: &[String], tag: &str) -> Result<Vec<Input>> {
+    let mut inputs = Vec::new();
+    for (file, (kind, url)) in expanded_sources(locales, tag)? {
+        let path = match kind {
+            Kind::Input => source.join(&file),
+            Kind::Telephony => telephony::snapshot(),
+            Kind::Curated => {
+                File::open(provider_directories::snapshot())?;
+                println!(
+                    "  curated offline: {}",
+                    provider_directories::REPOSITORY_PATH
+                );
+                continue;
+            }
+        };
+        let url =
+            url.ok_or_else(|| io::Error::other(format!("upstream URL missing for {file}")))?;
+        inputs.push(Input {
+            path,
+            url,
+            rolling: matches!(kind, Kind::Input),
+        });
+    }
+    Ok(inputs)
+}
 
-    let mut failed = 0;
+enum Progress {
+    Stage(usize, &'static str),
+    Done(usize, io::Result<Outcome>),
+}
+
+/// Put source names on the wire before waiting, show which operations remain
+/// active, and print completions in order of arrival rather than list order.
+pub(crate) fn refresh(
+    source: &Path,
+    staged_sources: &Path,
+    locales: &[String],
+    tag: &str,
+) -> Result<bool> {
+    let inputs = bootstrap_inputs(source, locales, tag)?;
+    fs::create_dir(staged_sources)?;
+    let result = (|| -> Result<bool> {
+        if !process(&inputs, Some(staged_sources))? && source.join("snapshot-date.txt").is_file() {
+            return Ok(false);
+        }
+        let marker = "snapshot-date.txt";
+        configured_inputs(staged_sources, locales, tag)?;
+        match fs::copy(source.join(marker), staged_sources.join(marker)) {
+            Ok(_) => {}
+            Err(error) if error.kind() == io::ErrorKind::NotFound => {}
+            Err(error) => return Err(error.into()),
+        }
+        Ok(true)
+    })();
+    if !matches!(result, Ok(true)) {
+        fs::remove_dir_all(staged_sources)?;
+    }
+    result
+}
+
+fn process(inputs: &[Input], staged: Option<&Path>) -> Result<bool> {
+    let mut any_changed = false;
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
     for batch in inputs.chunks(PARALLEL) {
-        thread::scope(|scope| {
-            let handles: Vec<_> = batch
-                .iter()
-                .map(|input| scope.spawn(move || check(input)))
-                .collect();
-            for (input, handle) in batch.iter().zip(handles) {
-                match handle.join() {
-                    Ok(Ok(Outcome::Matched(bytes))) => println!(
-                        "  matched: {} ({bytes} bytes) — {}",
-                        input.path.display(),
-                        input.url
-                    ),
-                    Ok(Ok(Outcome::Different { local, online })) => {
-                        eprintln!(
-                            "  different: {} (local {local}, online {online} bytes; full SHA-256 comparison) — {}",
-                            input.path.display(),
-                            input.url
+        let (failures, changes) = thread::scope(|scope| {
+            let (send, receive) = mpsc::channel();
+            let mut current = vec![Some(("connect", Instant::now())); batch.len()];
+            let mut failures = 0;
+            let mut changes = false;
+            for (i, input) in batch.iter().enumerate() {
+                let send = send.clone();
+                scope.spawn(move || {
+                    let result = check(input, staged, |stage| {
+                        let _ = send.send(Progress::Stage(i, stage));
+                    });
+                    let _ = send.send(Progress::Done(i, result));
+                });
+            }
+            drop(send);
+            while current.iter().any(Option::is_some) {
+                match receive.recv_timeout(Duration::from_secs(4)) {
+                    Ok(Progress::Stage(i, stage)) => {
+                        current[i] = Some((stage, Instant::now()));
+                        let path = batch[i].path.strip_prefix(&root).unwrap_or(&batch[i].path);
+                        println!(
+                            "    {} {}: {stage}",
+                            paint(Tone::Accent, "[..]"),
+                            path.display()
                         );
-                        failed += 1;
                     }
-                    Ok(Err(error)) => {
-                        eprintln!(
-                            "  unreachable or unreadable: {} — {} — {error}",
-                            input.path.display(),
-                            input.url
-                        );
-                        failed += 1;
+                    Ok(Progress::Done(i, result)) => {
+                        current[i] = None;
+                        let input = &batch[i];
+                        let path = input.path.strip_prefix(&root).unwrap_or(&input.path);
+                        match result {
+                            Ok(Outcome::Matched(bytes)) => println!(
+                                "    {} {}: identical SHA-256 ({bytes} bytes)",
+                                paint(Tone::Success, "[OK]"),
+                                path.display()
+                            ),
+                            Ok(Outcome::Different {
+                                local,
+                                online,
+                                proof,
+                            }) => {
+                                if staged.is_some() && input.rolling {
+                                    println!(
+                                        "    {} {}: updated in stage ({local} -> {online} bytes)",
+                                        paint(Tone::Success, "[OK]"),
+                                        path.display()
+                                    );
+                                    changes = true;
+                                    continue;
+                                }
+                                eprintln!(
+                                    "    {} {}: changed ({proof}; local {local}, online {online} bytes)",
+                                    paint(Tone::Warning, "[FAIL]"),
+                                    path.display()
+                                );
+                                failures += 1;
+                            }
+                            Err(error) => {
+                                eprintln!(
+                                    "    {} {}: {error} | {}",
+                                    paint(Tone::Warning, "[FAIL]"),
+                                    path.display(),
+                                    input.url
+                                );
+                                failures += 1;
+                            }
+                        }
                     }
-                    Err(_) => {
-                        eprintln!(
-                            "  verification failed: {} — {}",
-                            input.path.display(),
-                            input.url
-                        );
-                        failed += 1;
+                    Err(mpsc::RecvTimeoutError::Timeout) => {
+                        for (i, task) in current.iter().enumerate() {
+                            if let Some((stage, time)) = task {
+                                let path =
+                                    batch[i].path.strip_prefix(&root).unwrap_or(&batch[i].path);
+                                println!(
+                                    "         {}: {stage} ({}s)",
+                                    path.display(),
+                                    time.elapsed().as_secs()
+                                );
+                            }
+                        }
+                    }
+                    Err(mpsc::RecvTimeoutError::Disconnected) => {
+                        failures += current.iter().filter(|stage| stage.is_some()).count();
+                        break;
                     }
                 }
             }
+            (failures, changes)
         });
+        any_changed |= changes;
+        if failures != 0 {
+            return Err(io::Error::other(format!("Release stopped: {failures} source(s) changed or could not be verified. Remaining batches were not checked. No input was overwritten.")).into());
+        }
     }
-    if failed != 0 {
-        return Err(io::Error::other(format!("Live verification blocked: {failed} source(s) changed or could not be verified. No input was overwritten.")).into());
+    Ok(any_changed)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::upstream_urls;
+
+    #[test]
+    fn publisher_urls_come_from_the_registry_and_are_not_applied_to_curated_data() {
+        let urls = upstream_urls(&["en".into()], "v0.2.1").unwrap();
+        assert!(
+            urls["cities500.zip"]
+                .as_deref()
+                .unwrap()
+                .starts_with("https://")
+        );
+        assert!(
+            urls["cldr-en.xml"]
+                .as_deref()
+                .unwrap()
+                .ends_with("/main/en.xml")
+        );
+        assert!(
+            urls["PhoneNumberMetadata.xml"]
+                .as_deref()
+                .unwrap()
+                .contains("/v9.0.45/")
+        );
+        assert_eq!(urls["domain-provider-directories.json"], None);
     }
-    Ok(())
 }

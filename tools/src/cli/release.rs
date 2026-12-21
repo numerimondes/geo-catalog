@@ -3,6 +3,7 @@ use super::{
     terminal::{self, Tone, paint},
     workspace,
 };
+use crate::cli::display::{console_eprintln as eprintln, console_println as println};
 use crate::{
     datasets::{
         census::index,
@@ -13,9 +14,9 @@ use crate::{
 use sha2::{Digest, Sha256};
 use std::{
     fs,
-    io::{self, IsTerminal, Write},
+    io::{self, BufRead, BufReader, IsTerminal, Read, Write},
     path::{Path, PathBuf},
-    process::Command,
+    process::{Command, Stdio},
     sync::mpsc,
     thread,
     time::{Duration, Instant},
@@ -57,7 +58,7 @@ pub fn run(args: impl Iterator<Item = String>) -> Result<()> {
     }
     let head = gid(&["rev-parse", "HEAD"])?;
     let branch = gid(&["symbolic-ref", "HEAD"])?;
-    terminal::heading("Geo Catalog release");
+    println!("{}", paint(Tone::Title, "[..] Geo Catalog release"));
     println!();
     println!("  {:<10} {}", "Current", paint(Tone::Accent, old));
     println!("\n  Version options");
@@ -107,25 +108,59 @@ pub fn run(args: impl Iterator<Item = String>) -> Result<()> {
             .into());
         }
     }
-    let source = workspace::sources();
-    let stamp = fs::read_to_string(source.join("snapshot-date.txt"))?;
-    let stamp = stamp.trim();
-    crate::validate_snapshot(stamp)?;
+    let current_sources = workspace::sources();
+    let initial_sources = source_state(&current_sources)?;
     let locales = ["ar", "en", "es", "fr", "he"].map(str::to_owned);
-    progress("Check online sources against local snapshots", || {
-        freshness::verify(&source, &locales, &tag)
-    })?;
-    let explicit_bundle = input.is_some();
-    let input = match input {
-        Some(path) => Some(path),
-        None => latest_bundle(&workspace::scratch(), &tag, stamp)?,
-    };
     let run = workspace::allocate("release-run")?;
+    let fetched = run.join("refreshed-sources");
     let staged = run.join("bundle");
     let outcome = (|| -> Result<bool> {
+        println!(
+            "\n  {} Check public source files",
+            paint(Tone::Accent, "[..]")
+        );
+        let refreshed = freshness::refresh(&current_sources, &fetched, &locales, &tag)?;
+        if refreshed {
+            let now = Command::new("date").args(["-u", "+%Y-%m-%d"]).output()?;
+            if !now.status.success() {
+                return Err(err("Cannot read UTC collection date").into());
+            }
+            let now = String::from_utf8(now.stdout)?;
+            crate::validate_snapshot(now.trim())?;
+            fs::write(
+                fetched.join("snapshot-date.txt"),
+                format!("{}\n", now.trim()),
+            )?;
+            println!(
+                "  {} New source files staged. Rebuild needed.",
+                paint(Tone::Success, "[OK]")
+            );
+        } else {
+            println!(
+                "  {} Online source files match the local copies.",
+                paint(Tone::Success, "[OK]")
+            );
+        }
+        let source = if refreshed {
+            &fetched
+        } else {
+            &current_sources
+        };
+        let stamp_value = fs::read_to_string(source.join("snapshot-date.txt"))?;
+        let stamp = stamp_value.trim();
+        crate::validate_snapshot(stamp)?;
+        let explicit_bundle = input.is_some() && !refreshed;
+        let input = if explicit_bundle {
+            input
+        } else {
+            latest_bundle(&workspace::scratch(), &tag, stamp)?
+        };
+        println!(
+            "\n  {} Prepare and verify the export",
+            paint(Tone::Accent, "[..]")
+        );
         let mut reused = false;
         if let Some(input) = input {
-            println!("\n  Export verification");
             println!("    Found a prepared export for {tag} (snapshot {stamp}).");
             let ready = progress(
                 "Verify local source fingerprints and prepared files",
@@ -180,13 +215,18 @@ pub fn run(args: impl Iterator<Item = String>) -> Result<()> {
             "Verify JSON and import all SQL exports in isolated databases",
             || outputs::verify(&staged, &run, &tag),
         )?;
+        println!("  {} Export verified", paint(Tone::Success, "[OK]"));
         print_verified_export(&staged, &tag, stamp)?;
         println!(
             "    {} Release {tag} is ready: online sources and exported data verified.\n",
             paint(Tone::Success, "[OK]")
         );
         if preview {
-            println!("Preview only: dist/, Git and GitHub were not changed.");
+            println!(
+                "{} Geo Catalog release preview",
+                paint(Tone::Success, "[OK]")
+            );
+            println!("    Preview only. No files or Git refs changed.");
             return Ok(false);
         }
         let default = format!("Release Geo Catalog {tag}");
@@ -213,24 +253,27 @@ pub fn run(args: impl Iterator<Item = String>) -> Result<()> {
         };
 
         println!();
-        if !terminal::confirm(
-            &format!("Publish {tag} (replace dist/, commit, tag and push to origin)?"),
-            false,
-            true,
-        )? {
+        if !ask(&format!("Publish {tag} to origin?"), "y/N")?.is_some_and(|answer| {
+            answer.eq_ignore_ascii_case("y") || answer.eq_ignore_ascii_case("yes")
+        }) {
             cancelled()?;
             return Ok(false);
         }
-        if fs::read_to_string(source.join("snapshot-date.txt"))?.trim() != stamp {
-            return Err(err(
-                "The local source snapshot changed after verification. Restart release.",
-            )
-            .into());
+        if source_state(&current_sources)? != initial_sources {
+            return Err(err("Cached sources changed during this release. Start again.").into());
         }
-        progress(
-            "Confirm that the verified inputs and files did not change",
-            || verify_prepared(&staged, &tag, stamp, &source, &locales).map(|_| ()),
-        )?;
+        progress("Recheck the verified inputs and output files", || {
+            verify_prepared(&staged, &tag, stamp, &source, &locales).map(|_| ())
+        })?;
+        if refreshed {
+            progress("Install the verified source updates locally", || {
+                install_refreshed_sources(&fetched, &current_sources, &run.join("previous-sources"))
+            })?;
+        }
+        println!(
+            "\n  {} Publish verified export",
+            paint(Tone::Accent, "[..]")
+        );
         install(
             &staged,
             &run,
@@ -242,6 +285,7 @@ pub fn run(args: impl Iterator<Item = String>) -> Result<()> {
             &annotation,
             &changes,
         )?;
+        println!("  {} Commit and tag pushed", paint(Tone::Success, "[OK]"));
         Ok(true)
     })();
     match outcome {
@@ -253,7 +297,10 @@ pub fn run(args: impl Iterator<Item = String>) -> Result<()> {
                 );
             }
             if published {
-                println!("\n  {} Published {tag}", paint(Tone::Success, "[OK]"));
+                println!(
+                    "\n{} Geo Catalog release: published {tag}",
+                    paint(Tone::Success, "[OK]")
+                );
             }
             Ok(())
         }
@@ -324,18 +371,22 @@ fn install(
             return Err(err(format!("Committed asset differs: {path}")).into());
         }
     }
-    command("git", &["tag", "-a", "-m", annotation, tag])?;
-    command(
-        "git",
-        &[
-            "push",
-            "--atomic",
-            "--progress",
-            "origin",
-            &format!("HEAD:{branch}"),
-            tag_ref,
-        ],
-    )?;
+    progress("Create the annotated tag", || {
+        Ok(command("git", &["tag", "-a", "-m", annotation, tag])?)
+    })?;
+    progress("Push the commit and tag together", || {
+        Ok(command(
+            "git",
+            &[
+                "push",
+                "--atomic",
+                "--progress",
+                "origin",
+                &format!("HEAD:{branch}"),
+                tag_ref,
+            ],
+        )?)
+    })?;
     Ok(())
 }
 
@@ -382,6 +433,68 @@ fn public_assets(path: &Path, tag: &str) -> Result<Vec<PathBuf>> {
         return Err(err(format!("Missing release assets: {expected:?}")).into());
     }
     Ok(files)
+}
+
+/// Reject concurrent cache changes rather than overwriting a detached refresh.
+fn source_state(
+    source: &Path,
+) -> io::Result<::std::collections::BTreeMap<String, (u64, ::std::time::SystemTime)>> {
+    let mut state = ::std::collections::BTreeMap::new();
+    let entries = match fs::read_dir(source) {
+        Ok(entries) => entries,
+        Err(error) if error.kind() == io::ErrorKind::NotFound => return Ok(state),
+        Err(error) => return Err(error),
+    };
+    for entry in entries {
+        let entry = entry?;
+        let meta = fs::symlink_metadata(entry.path())?;
+        let name = entry
+            .file_name()
+            .into_string()
+            .map_err(|_| err("Invalid source cache filename"))?;
+        state.insert(name, (meta.len(), meta.modified()?));
+    }
+    Ok(state)
+}
+
+/// Promote reviewed files one at a time, keeping existing unrelated material.
+/// Old copies remain available for rollback if a filesystem operation fails.
+fn install_refreshed_sources(staged: &Path, active: &Path, backup: &Path) -> Result<()> {
+    fs::create_dir_all(active)?;
+    fs::create_dir(backup)?;
+    let mut replacements = Vec::new();
+    for file in fs::read_dir(staged)? {
+        let file = file?;
+        let name = file.file_name();
+        if !file.file_type()?.is_file() {
+            return Err(err("A refreshed source is not a regular file").into());
+        }
+        let dest = active.join(&name);
+        let saved = backup.join(&name);
+        let had_old = match fs::symlink_metadata(&dest) {
+            Ok(meta) if meta.is_file() => {
+                fs::hard_link(&dest, &saved).or_else(|_| fs::copy(&dest, &saved).map(|_| ()))?;
+                true
+            }
+            Ok(_) => return Err(err("A source cache destination is not a regular file").into()),
+            Err(error) if error.kind() == io::ErrorKind::NotFound => false,
+            Err(error) => return Err(error.into()),
+        };
+        replacements.push((file.path(), dest, saved, had_old));
+    }
+    for (index, (download, dest, _, _)) in replacements.iter().enumerate() {
+        if let Err(error) = fs::rename(download, dest) {
+            for (_, replaced, saved, had_old) in replacements[..index].iter().rev() {
+                if *had_old {
+                    fs::rename(saved, replaced)?;
+                } else {
+                    fs::remove_file(replaced)?;
+                }
+            }
+            return Err(error.into());
+        }
+    }
+    Ok(())
 }
 
 /// Explain exactly what has passed before asking for a commit or tag message.
@@ -545,8 +658,54 @@ fn gid(args: &[&str]) -> io::Result<String> {
     }
     Ok(String::from_utf8_lossy(&output.stdout).trim_end().into())
 }
+fn relay(stream: impl Read, error_stream: bool) -> io::Result<()> {
+    let mut lines = BufReader::new(stream);
+    let mut bytes = Vec::new();
+    while lines.read_until(b'\n', &mut bytes)? != 0 {
+        let text = String::from_utf8_lossy(&bytes);
+        let final_status = text
+            .trim_end_matches(['\r', '\n'])
+            .rsplit('\r')
+            .next()
+            .unwrap_or_default();
+        if !final_status.is_empty() {
+            let line = format!("      {final_status}");
+            if error_stream {
+                super::display::error(&line);
+            } else {
+                super::display::line(&line);
+            }
+        }
+        bytes.clear();
+    }
+    Ok(())
+}
+
 fn command(program: &str, args: &[&str]) -> io::Result<()> {
-    if !Command::new(program).args(args).status()?.success() {
+    let mut child = Command::new(program)
+        .args(args)
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()?;
+    let stdout = child
+        .stdout
+        .take()
+        .ok_or_else(|| err("Missing command output"))?;
+    let stderr = child
+        .stderr
+        .take()
+        .ok_or_else(|| err("Missing command diagnostics"))?;
+    let status = thread::scope(|scope| -> io::Result<_> {
+        let out = scope.spawn(move || relay(stdout, false));
+        let errors = scope.spawn(move || relay(stderr, true));
+        let status = child.wait()?;
+        out.join().map_err(|_| err("Output relay stopped"))??;
+        errors
+            .join()
+            .map_err(|_| err("Diagnostics relay stopped"))??;
+        Ok(status)
+    })?;
+    if !status.success() {
         return Err(err(format!(
             "{program} {} failed; later steps were not run",
             args[0]
@@ -627,6 +786,7 @@ fn publishable_project_path(path: &str) -> bool {
             | "data/census/census-sources.json"
             | "data/upstream-sources.json"
             | "data/telephony/.gitkeep"
+            | "tmp/.gitkeep"
     ) || ordinary
         && ((path.starts_with("docs/") && path.ends_with(".en.md"))
             || ((path.starts_with("tools/src/") || path.starts_with("tools/tests/"))
@@ -643,7 +803,7 @@ fn git_raw(args: &[&str]) -> io::Result<String> {
     String::from_utf8(result.stdout).map_err(io::Error::other)
 }
 fn ask(question: &str, default: &str) -> io::Result<Option<String>> {
-    print!("  {} [{default}]: ", paint(Tone::Accent, question));
+    super::display::prompt(&format!("  {} [{default}]:", paint(Tone::Accent, question)));
     io::stdout().flush()?;
     let mut answer = String::new();
     if io::stdin().read_line(&mut answer)? == 0 {
@@ -657,7 +817,8 @@ fn ask(question: &str, default: &str) -> io::Result<Option<String>> {
     }))
 }
 fn cancelled() -> Result<()> {
-    println!("Cancelled: no commit, tag or push.");
+    println!("[CANCELLED] Geo Catalog release");
+    println!("    No commit, tag or push.");
     Ok(())
 }
 fn err(message: impl Into<String>) -> io::Error {
