@@ -1,5 +1,5 @@
 //! Git-only tag management. Export and GitHub release upload are separate commands.
-#[path = "../terminal.rs"]
+#[path = "../cli/terminal.rs"]
 mod terminal;
 
 use std::{

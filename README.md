@@ -7,7 +7,9 @@ Geo Catalog publishes reference datasets, not an application. It starts with Ear
 Boundaries between inputs and outputs:
 
 - Source extracts are obtained independently and live outside the repository, for example in sources/.
-- tools/ contains the Rust exporter and its tests.
+- `tools/src/datasets/` contains the source adapters: geography, currencies, telephony, domains and census.
+- `tools/src/pipeline/` validates data and writes JSON and SQL exports.
+- `tools/src/cli/` contains the release command, terminal, local workspace and preview. Integration tests live in `tools/tests/`.
 - platform.sh exposes one publishing command: release. It prepares and audits the export, then asks before committing and pushing.
 - New releases keep one flat export in `dist/` with its `VERSION` and manifest. Git tags preserve the history. Earlier tags keep their original nested layout.
 

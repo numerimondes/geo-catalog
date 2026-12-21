@@ -1,8 +1,8 @@
 //! Audit gaps without pretending unknown values are known. A strict operation
 //! reports every incomplete record before it writes exports or contacts GitHub.
 use crate::{
-    catalog::{Catalog, Result},
-    workspace,
+    cli::workspace,
+    datasets::geography::{Catalog, Result},
 };
 use serde::Serialize;
 use serde_json::Value;
@@ -126,7 +126,10 @@ fn check(audit: &mut Audit, dataset: &'static str, row: &Value, locales: &[Strin
         let code = &row["calling_code"];
         if code.is_null() {
             optional.push("calling_code".into());
-        } else if !code.as_str().is_some_and(crate::telephony::is_calling_code) {
+        } else if !code
+            .as_str()
+            .is_some_and(crate::datasets::telephony::is_calling_code)
+        {
             required.push("calling_code".into());
         }
     }
@@ -264,7 +267,7 @@ pub fn recruitment_with_report(path: &Path, report_dir: Option<&Path>) -> Result
                 if row
                     .calling_code
                     .as_deref()
-                    .is_some_and(|code| !crate::telephony::is_calling_code(code))
+                    .is_some_and(|code| !crate::datasets::telephony::is_calling_code(code))
                 {
                     fields.push("calling_code".into());
                 }

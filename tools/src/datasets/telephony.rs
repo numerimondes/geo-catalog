@@ -1,6 +1,6 @@
 //! E.164 calling codes from a pinned Google libphonenumber region snapshot.
 
-use crate::catalog::Result;
+use crate::datasets::geography::Result;
 use quick_xml::{Reader, events::Event};
 use std::{
     collections::BTreeMap,

@@ -1,6 +1,6 @@
 //! Link census rows and office listings to the catalogue without guessing
 //! dates or conflating subnational observations with a national census.
-use crate::{catalog::Result, workspace};
+use crate::{cli::workspace, datasets::geography::Result};
 use serde_json::{Value, json};
 use std::{
     collections::BTreeMap,

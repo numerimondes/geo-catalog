@@ -1,15 +1,13 @@
-mod calendar;
-mod catalog;
-mod census_index;
-mod currencies;
-mod demo;
-mod emit;
-mod quality;
-mod release;
-mod telephony;
-mod terminal;
-mod workspace;
-use catalog::{Catalog, Result};
+mod cli;
+mod datasets;
+mod pipeline;
+
+use cli::{preview, release, terminal};
+use datasets::{
+    census::{calendar, index},
+    geography::{Catalog, Result},
+};
+use pipeline::{export, quality};
 use std::{collections::BTreeMap, env, io, path::PathBuf, process::ExitCode};
 
 const HELP: &str = "Geo Catalog\n\
@@ -44,7 +42,7 @@ fn run() -> Result<()> {
         return calendar::run(args);
     }
     if matches!(op.as_str(), "quick-export" | "quick-release") && args.peek().is_none() {
-        return demo::run(op == "quick-release");
+        return preview::run(op == "quick-release");
     }
     let mut options = BTreeMap::new();
     let mut strict = false;
@@ -112,21 +110,21 @@ fn run() -> Result<()> {
             if strict {
                 quality::export(&catalog, &locales)?;
             }
-            emit::export(
+            export::export(
                 catalog,
                 &source,
                 &out,
                 &locales,
                 stamp,
                 tag,
-                Some(&census_index::data_file("census-countries.json")),
+                Some(&index::data_file("census-countries.json")),
             )?;
             println!("[OK]  Export complete");
         }
         "release" => {
             let flat = out.join("VERSION").exists() || out.join("manifest.json").exists();
             let bundle = if flat { out.clone() } else { out.join(tag) };
-            let files = emit::release_files(&bundle, tag, flat)?;
+            let files = export::release_files(&bundle, tag, flat)?;
             if strict {
                 if profile == Some("tbr") {
                     quality::recruitment(&bundle)?;

@@ -4,7 +4,7 @@
 //! the source's calendar dates, time zones and non-tender entries; do not fill
 //! unknown dates, derive minor-unit names, or infer usage from a country code.
 
-use crate::catalog::{Country, GROUPED_SOURCE, Label, Result, attr};
+use crate::datasets::geography::{Country, GROUPED_SOURCE, Label, Result, attr};
 use quick_xml::{Reader, events::Event};
 use serde::Serialize;
 use std::{

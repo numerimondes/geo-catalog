@@ -1,7 +1,8 @@
 //! Export a small, joinable selection of real data for interactive inspection.
+use super::{terminal, workspace};
 use crate::{
-    catalog::{Catalog, Result},
-    emit, terminal, workspace,
+    datasets::geography::{Catalog, Result},
+    pipeline::export,
 };
 use std::{fs, io};
 
@@ -47,10 +48,10 @@ pub fn run(preview_release: bool) -> Result<()> {
         .retain(|language| locales.contains(&language.code));
     let sample = serde_json::to_string_pretty(city)?;
     let path = workspace::allocate("preview")?.join("bundle");
-    emit::export(catalog, &source, &path, &locales, snapshot, TAG, None)?;
+    export::export(catalog, &source, &path, &locales, snapshot, TAG, None)?;
     if preview_release {
         terminal::heading("Release preview · real source excerpt (not for publication)");
-        let files = emit::release_files(&path, TAG, true)?;
+        let files = export::release_files(&path, TAG, true)?;
         for file in &files {
             println!(
                 "  • {}",

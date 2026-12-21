@@ -1,6 +1,10 @@
 //! Collect official census calendars; collection dates and census dates never
 //! stand in for each other. A failed refresh cannot replace a good snapshot.
-use crate::{catalog::Result, census_index, terminal, workspace};
+use super::index;
+use crate::{
+    cli::{terminal, workspace},
+    datasets::geography::Result,
+};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
@@ -100,9 +104,9 @@ pub fn run(mut args: impl Iterator<Item = String>) -> Result<()> {
         write_json(&root.join("calendar.json"), &report)?;
         println!("  Calendar  {}", root.join("calendar.json").display());
         if failures.is_empty() {
-            let index = census_index::build(&states, &registry.official_releases)?;
+            let index = index::build(&states, &registry.official_releases)?;
             if write_registry {
-                let path = census_index::data_file("census-countries.json");
+                let path = index::data_file("census-countries.json");
                 write_json(&path, &index)?;
                 println!("  World registry  {}", path.display());
             } else {
@@ -155,7 +159,7 @@ fn fetch(root: &Path, source: &Source, state: &Value, now: u64) -> Result<bool> 
         let changed = state["sha256"].as_str() != Some(&digest);
         let observations = match source.id.as_str() {
             "unsd-census" => serde_json::to_value(unsd(page)?)?,
-            "unsd-offices" => serde_json::to_value(census_index::national_offices(page, text)?)?,
+            "unsd-offices" => serde_json::to_value(index::national_offices(page, text)?)?,
             "hcp-rgph" => {
                 if !page.contains("RGPH 2024") || !page.contains("3974") {
                     return Err(io::Error::other("Unexpected HCP source page").into());
@@ -252,7 +256,7 @@ fn write_json(path: &Path, document: &Value) -> Result<()> {
 /// its date expressions verbatim (including ranges and year-only announcements).
 /// Exact-name ISO matches are safe; unresolved variants remain visibly unmapped.
 fn unsd(page: &str) -> Result<Vec<CensusRow>> {
-    let codes = census_index::country_codes()?;
+    let codes = index::country_codes()?;
     let mut result = Vec::new();
     for row in page.split("<div class=\"row\">").skip(1) {
         let cols: Vec<_> = row
@@ -280,7 +284,7 @@ fn unsd(page: &str) -> Result<Vec<CensusRow>> {
             .then(|| value(&cols[5]))
             .flatten();
         result.push(CensusRow {
-            country_code: census_index::code(&codes, &cols[0]).cloned(),
+            country_code: index::code(&codes, &cols[0]).cloned(),
             source_name: cols[0].clone(),
             latest_observed,
             next_announced,

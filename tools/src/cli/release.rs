@@ -1,7 +1,14 @@
 //! Validate a complete export before publishing one annotated version.
+use super::{
+    terminal::{self, Tone, paint},
+    workspace,
+};
 use crate::{
-    catalog::{Catalog, Result},
-    census_index, emit, quality, terminal, workspace,
+    datasets::{
+        census::index,
+        geography::{Catalog, Result},
+    },
+    pipeline::{export, quality},
 };
 use std::{
     fs,
@@ -12,7 +19,6 @@ use std::{
     thread,
     time::{Duration, Instant},
 };
-use terminal::{Tone, paint};
 
 const HELP: &str = "Usage: ./platform.sh release [patch|minor|major] [--preview] [--bundle PATH]\n\
 Choose a version in a terminal. --preview leaves dist and Git untouched.";
@@ -169,14 +175,14 @@ pub fn run(args: impl Iterator<Item = String>) -> Result<()> {
                 || Catalog::read(&source, &locales),
             )?;
             progress("Write JSON, SQL, licences and manifest", || {
-                emit::export(
+                export::export(
                     catalog,
                     &source,
                     &staged,
                     &locales,
                     stamp,
                     &tag,
-                    Some(&census_index::data_file("census-countries.json")),
+                    Some(&index::data_file("census-countries.json")),
                 )
             })?;
         }
@@ -307,7 +313,7 @@ fn install(
 
 /// Refuse unexpected attachments even when listed and hashed in a supplied manifest.
 fn public_assets(path: &Path, tag: &str) -> Result<Vec<PathBuf>> {
-    let files = emit::release_files(path, tag, true)?;
+    let files = export::release_files(path, tag, true)?;
     let mut expected = std::collections::BTreeSet::from([
         "VERSION",
         "manifest.json",
@@ -329,6 +335,9 @@ fn public_assets(path: &Path, tag: &str) -> Result<Vec<PathBuf>> {
             "territory_currencies.json",
             "LICENSE-UNICODE.txt",
         ]);
+    }
+    if crate::datasets::domains::required(tag) {
+        expected.insert("domain_extensions.json");
     }
     for file in &files {
         let name = file
@@ -401,17 +410,16 @@ fn verify_prepared(
         serde_json::from_reader(fs::File::open(path.join("manifest.json"))?)?;
     if manifest["snapshot"] != stamp
         || manifest["locales"] != serde_json::json!(locales)
-        || manifest["sources"] != serde_json::json!(emit::source_manifest(source, locales)?)
+        || manifest["sources"] != serde_json::json!(export::source_manifest(source, locales, tag)?)
     {
         return Err(err("the version's source snapshot or input files changed").into());
     }
-    let mut current: serde_json::Value = serde_json::from_reader(fs::File::open(
-        census_index::data_file("census-countries.json"),
-    )?)?;
+    let mut current: serde_json::Value =
+        serde_json::from_reader(fs::File::open(index::data_file("census-countries.json"))?)?;
     current["countries"]
         .as_array_mut()
         .ok_or_else(|| err("Invalid census reference"))?
-        .retain(|row| row["country_code"] != crate::catalog::GROUPED_SOURCE);
+        .retain(|row| row["country_code"] != crate::datasets::geography::GROUPED_SOURCE);
     let exported: serde_json::Value =
         serde_json::from_reader(fs::File::open(path.join("census-countries.json"))?)?;
     if current != exported {
@@ -419,7 +427,7 @@ fn verify_prepared(
     }
     if path.join("LICENSE-UNICODE.txt").exists()
         && fs::read(path.join("LICENSE-UNICODE.txt"))?
-            != include_bytes!("../../data/licenses/Unicode-3.0.txt")
+            != include_bytes!("../../../data/licenses/Unicode-3.0.txt")
     {
         return Err(err("the Unicode notice changed").into());
     }

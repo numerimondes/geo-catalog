@@ -1,6 +1,6 @@
 # Domain extensions and registrars roadmap
 
-**Proposed for v0.2.0.** This adds linked reference datasets, not fields to a
+**Roadmap; extensions begin in v0.2.1.** This adds linked reference datasets, not fields to a
 country row. Keep them optional in the release manifest for existing consumers.
 No registration, purchase, reseller shop, pricing, domain availability,
 individual registrant/contact data, or WHOIS/RDAP harvesting is planned here.
@@ -49,3 +49,33 @@ not root-zone TLDs; these are out of scope for the first release.
 4. Export linked JSON and SQL datasets alongside, not in place of, geography.
    Test representative queries such as a country's extensions and a TLD's
    verified registrars before publishing.
+
+## First export: extensions only
+
+The next patch, **v0.2.1**, exports the active root delegations as
+`domain_extensions.json` and a `domain_extensions` SQL table. Download the
+official IANA JSON snapshot into the ignored source directory before exporting:
+
+```sh
+curl --fail --show-error --silent --location --proto '=https' \
+  https://data.iana.org/TLD/v1/tlds.json \
+  --output tmp/sources/iana-tlds.json
+./platform.sh release patch --preview
+```
+
+Retain the exact input locally if the snapshot must be reproduced. The
+manifest records the upstream generation timestamp and source digest.
+The initial implementation exports only normalized factual fields:
+`name` (lowercase ASCII DNS label, without a dot), `unicode_label` (when
+provided), `kind` and nullable `country_code`. Use IANA's explicit
+ISO territory when supplied; for an ASCII country-code label, use its
+two-letter designation only if that country is present in Geo Catalog,
+with [.uk](https://www.iana.org/domains/root/db/uk.html) explicitly joined
+to ISO `GB`. Generic or unresolved extensions have no country link.
+
+The [IANA licensing statement](https://www.iana.org/help/licensing-terms)
+identifies only Protocol Registries for its CC0 dedication; it is not a
+blanket DNS JSON license. The upstream bytes, manager records, provider lists,
+and contact data are not re-exported. Registrar and authorization tables
+remain future, separately sourced work; do not read this dataset as a
+directory of registrars or as evidence that a domain is available to buy.

@@ -1,5 +1,5 @@
 //! Exercise the real source snapshot and keep every generated artifact in tmp/.
-#[path = "../src/workspace.rs"]
+#[path = "../src/cli/workspace.rs"]
 mod workspace;
 
 use serde_json::Value;

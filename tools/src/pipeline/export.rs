@@ -4,7 +4,7 @@
 //! escaping settings, so quotes and non-Latin names cannot alter a statement.
 //! A release directory only becomes visible after all its artifacts are written.
 
-use crate::catalog::{CLDR, Catalog, GEONAMES, GLOTTOLOG, Result};
+use crate::datasets::geography::{CLDR, Catalog, GEONAMES, GLOTTOLOG, Result};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use std::{
@@ -63,8 +63,17 @@ pub fn export(
     let version = tag.trim_start_matches('v').split('.').collect::<Vec<_>>();
     let historical = matches!(version.as_slice(), [major, minor, _] if *major != "0" || !matches!(*minor, "0" | "1"));
     let money = historical
-        .then(|| crate::currencies::read(source, locales, &catalog.countries))
+        .then(|| crate::datasets::currencies::read(source, locales, &catalog.countries))
         .transpose()?;
+    let domains_path = source.join(crate::datasets::domains::FILE);
+    let domains = if crate::datasets::domains::required(tag) {
+        Some(crate::datasets::domains::read(
+            &domains_path,
+            &catalog.countries,
+        )?)
+    } else {
+        None
+    };
     let mut locale_codes = BTreeSet::new();
     let languages: BTreeSet<_> = catalog
         .languages
@@ -163,6 +172,20 @@ pub fn export(
                 fields: "id,source_territory_code,country_code,currency_code,valid_from,valid_through,start_timezone,end_timezone,tender", rows: json!(money.usage) },
         ]);
     }
+    if let Some(domains) = &domains {
+        tables.push(Table {
+            name: "domain_extensions",
+            title: [
+                "Domain extensions",
+                "Extensions de domaine",
+                "امتدادات النطاقات",
+                "Extensiones de dominio",
+                "סיומות מתחם",
+            ],
+            fields: "name,unicode_label,kind,country_code",
+            rows: json!(domains.rows),
+        });
+    }
     let mut coverage = std::collections::BTreeMap::new();
     let path = out;
     if path.exists() {
@@ -211,7 +234,7 @@ pub fn export(
             dump(engine, &tables, &filename)?;
             sql.push(json!({"engine":engine.name(),"file":metadata(&filename)?}));
         }
-        let sources = source_manifest(source, locales)?;
+        let sources = source_manifest(source, locales, tag)?;
         // Keep the calendar separate from place populations: the figures and
         // dates belong to a different statistical source and reference period.
         let mut references = Vec::new();
@@ -219,7 +242,7 @@ pub fn export(
             let notice = stage.join("LICENSE-UNICODE.txt");
             fs::write(
                 &notice,
-                include_bytes!("../../data/licenses/Unicode-3.0.txt"),
+                include_bytes!("../../../data/licenses/Unicode-3.0.txt"),
             )?;
             references.push(
                 json!({"key":"unicode-license","spdx":"Unicode-3.0","file":metadata(&notice)?}),
@@ -231,7 +254,8 @@ pub fn export(
             let countries = census["countries"]
                 .as_array_mut()
                 .ok_or_else(|| io::Error::other("Invalid census country index"))?;
-            countries.retain(|row| row["country_code"] != crate::catalog::GROUPED_SOURCE);
+            countries
+                .retain(|row| row["country_code"] != crate::datasets::geography::GROUPED_SOURCE);
             let mut writer = BufWriter::new(File::create(&target)?);
             serde_json::to_writer_pretty(&mut writer, &census)?;
             writer.write_all(b"\n")?;
@@ -241,9 +265,9 @@ pub fn export(
         fs::write(stage.join("VERSION"), format!("{tag}\n"))?;
         let mut file = BufWriter::new(File::create(stage.join("manifest.json"))?);
         let mut manifest = json!({"schema_version":1,"tag":tag,"snapshot":snapshot,"locales":locales,"datasets":datasets,"sql":sql,"references":references,"sources":sources,
-            "publication_view": {"id":"geo-catalog-public","grouped_country":{"source":crate::catalog::GROUPED_SOURCE,"parent":crate::catalog::GROUPED_DESTINATION},
-                "reviewed_city_regions":crate::catalog::REVIEWED_REGIONS.map(|(city,region)| json!({"city_id":city,"region_id":region})),
-                "region_evidence":crate::catalog::REGION_EVIDENCE},
+            "publication_view": {"id":"geo-catalog-public","grouped_country":{"source":crate::datasets::geography::GROUPED_SOURCE,"parent":crate::datasets::geography::GROUPED_DESTINATION},
+                "reviewed_city_regions":crate::datasets::geography::REVIEWED_REGIONS.map(|(city,region)| json!({"city_id":city,"region_id":region})),
+                "region_evidence":crate::datasets::geography::REGION_EVIDENCE},
             "relationships":{
                 "continents.world_id":"worlds.id","countries.continent_code":"continents.code",
                 "regions.country_code":"countries.code","cities.country_code":"countries.code",
@@ -258,6 +282,10 @@ pub fn export(
                 json!("countries.code");
             manifest["relationships"]["currencies.symbol.*"] = json!("label_locales.code");
             manifest["currency_history"] = json!({"source":"Unicode CLDR","attribution":"Copyright © 1991-2026 Unicode, Inc.","license":"Unicode-3.0","license_file":"LICENSE-UNICODE.txt","coverage_target_from":"1970-01-01","scope":"CLDR territory usage, not exchange rates or subnational usage"});
+        }
+        if let Some(domains) = &domains {
+            manifest["relationships"]["domain_extensions.country_code"] = json!("countries.code");
+            manifest["domain_extensions"] = json!({"generated": domains.generated, "scope": "active IANA root delegations; normalized factual fields only; no registrar or manager data"});
         }
         serde_json::to_writer_pretty(&mut file, &manifest)?;
         file.write_all(b"\n")?;
@@ -331,6 +359,16 @@ fn dump(engine: Engine, tables: &[Table], path: &Path) -> Result<()> {
         f,
         "CREATE TABLE label_locales (code VARCHAR(35) NOT NULL PRIMARY KEY, language_code VARCHAR(3), FOREIGN KEY(language_code) REFERENCES languages(code)){mysql};"
     )?;
+    if tables.iter().any(|t| t.name == "domain_extensions") {
+        writeln!(
+            f,
+            "CREATE TABLE domain_extensions (name VARCHAR(63) PRIMARY KEY NOT NULL, unicode_label VARCHAR(255), kind VARCHAR(16) NOT NULL, country_code VARCHAR(2), FOREIGN KEY(country_code) REFERENCES countries(code)){mysql};"
+        )?;
+        writeln!(
+            f,
+            "CREATE INDEX geo_domain_extensions_country ON domain_extensions(country_code);"
+        )?;
+    }
     let money = tables.iter().any(|t| t.name == "currencies");
     if money {
         writeln!(
@@ -425,7 +463,7 @@ fn dump(engine: Engine, tables: &[Table], path: &Path) -> Result<()> {
     Ok(())
 }
 
-pub(crate) fn source_manifest(source: &Path, locales: &[String]) -> Result<Vec<Value>> {
+pub(crate) fn source_manifest(source: &Path, locales: &[String], tag: &str) -> Result<Vec<Value>> {
     let mut sources = Vec::new();
     for name in [
         "countryInfo.txt",
@@ -448,9 +486,17 @@ pub(crate) fn source_manifest(source: &Path, locales: &[String]) -> Result<Vec<V
         );
     }
     sources.push(
-        json!({"source":crate::telephony::SOURCE,"version":crate::telephony::VERSION,
-        "license":"Apache-2.0","file":metadata(&crate::telephony::snapshot())?}),
+        json!({"source":crate::datasets::telephony::SOURCE,"version":crate::datasets::telephony::VERSION,
+        "license":"Apache-2.0","file":metadata(&crate::datasets::telephony::snapshot())?}),
     );
+    let domain_source = source.join(crate::datasets::domains::FILE);
+    if crate::datasets::domains::required(tag) {
+        sources.push(json!({
+            "source": crate::datasets::domains::SOURCE,
+            "file": metadata(&domain_source)?,
+            "reuse_scope": "normalized factual delegation fields only; original bytes not distributed"
+        }));
+    }
     Ok(sources)
 }
 
@@ -492,7 +538,7 @@ pub fn release_files(dir: &Path, tag: &str, flat: bool) -> Result<Vec<PathBuf>> 
         Err(error) if error.kind() == io::ErrorKind::NotFound => None,
         Err(error) => return Err(error.into()),
     };
-    crate::terminal::verify_bundle_identity(&raw_manifest, raw_version.as_deref(), tag, flat)?;
+    crate::cli::terminal::verify_bundle_identity(&raw_manifest, raw_version.as_deref(), tag, flat)?;
     let data: Value = serde_json::from_slice(&raw_manifest)?;
     let mut files = vec![manifest];
     if raw_version.is_some() {

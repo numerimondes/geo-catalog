@@ -134,7 +134,9 @@ impl Catalog {
             label: names(labels),
         })
         .collect();
-        let calling_codes = crate::telephony::read_calling_codes(&crate::telephony::snapshot())?;
+        let calling_codes = crate::datasets::telephony::read_calling_codes(
+            &crate::datasets::telephony::snapshot(),
+        )?;
         let mut countries = BTreeMap::<String, Country>::new();
         rows(
             BufReader::new(File::open(source.join("countryInfo.txt"))?),
