@@ -1,0 +1,3 @@
+/tools/target/
+/tmp/*
+!/tmp/.gitkeep

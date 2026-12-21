@@ -1,0 +1,5761 @@
+{
+  "countries": [
+    {
+      "calendar": [
+        {
+          "country_code": "AD",
+          "latest_observed": "1 January 2021",
+          "next_announced": "2031",
+          "source_name": "Andorra"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "AD",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Andorra"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "AD",
+          "office": "Departament d'Estad&iacute;stica",
+          "source_name": "Andorra",
+          "url": "http://www.estadistica.ad"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "AE",
+          "latest_observed": "30 September 2023",
+          "next_announced": null,
+          "source_name": "United Arab Emirates"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "AE",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "United Arab Emirates"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "AE",
+          "office": "Federal Competitiveness & Statistics Authority",
+          "source_name": "United Arab Emirates",
+          "url": "http://www.fcsa.gov.ae/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [],
+      "calendar_status": "not_listed",
+      "country_code": "AF",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Afghanistan"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "AG",
+          "latest_observed": "25 June 2025",
+          "next_announced": null,
+          "source_name": "Antigua and Barbuda"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "AG",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Antigua and Barbuda"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [],
+      "calendar_status": "not_listed",
+      "country_code": "AI",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Anguilla"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "AI",
+          "office": "Statistics Department",
+          "source_name": "Anguilla",
+          "url": "http://www.gov.ai/statistics/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [],
+      "calendar_status": "not_listed",
+      "country_code": "AL",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Albania"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "AL",
+          "office": "Institute of Statistics (INSTAT)",
+          "source_name": "Albania",
+          "url": "http://www.instat.gov.al/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "AM",
+          "latest_observed": "13 October 2022",
+          "next_announced": null,
+          "source_name": "Armenia"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "AM",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Armenia"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "AM",
+          "office": "NationalStatistical Service of the Republic of Armenia",
+          "source_name": "Armenia",
+          "url": "http://www.armstat.am"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "AN",
+          "latest_observed": "29 January 2001",
+          "next_announced": null,
+          "source_name": "Netherlands Antilles"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "AN",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Netherlands Antilles"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "AO",
+          "latest_observed": "19 September 2024",
+          "next_announced": null,
+          "source_name": "Angola"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "AO",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Angola"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "AO",
+          "office": "Instituto Nacional de Estatistica",
+          "source_name": "Angola",
+          "url": "https://www.ine.gov.ao/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [],
+      "calendar_status": "not_listed",
+      "country_code": "AQ",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Antarctica"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [],
+      "calendar_status": "not_listed",
+      "country_code": "AR",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Argentina"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [],
+      "calendar_status": "not_listed",
+      "country_code": "AS",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "American Samoa"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "AT",
+          "latest_observed": "15 May 1991",
+          "next_announced": "3) (2031",
+          "source_name": "Austria"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "AT",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Austria"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "AT",
+          "office": "Statistics Austria",
+          "source_name": "Austria",
+          "url": "http://www.statistik.at"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "AU",
+          "latest_observed": "9 August 2016",
+          "next_announced": "11 August 2026",
+          "source_name": "Australia"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "AU",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Australia"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "AU",
+          "office": "Australian Bureau of Statistics",
+          "source_name": "Australia",
+          "url": "http://www.abs.gov.au/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "AW",
+          "latest_observed": "1 October 2020",
+          "next_announced": null,
+          "source_name": "Aruba"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "AW",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Aruba"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "AW",
+          "office": "Central Bureau of Statistics",
+          "source_name": "Aruba",
+          "url": "http://www.cbs.aw/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [],
+      "calendar_status": "not_listed",
+      "country_code": "AX",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Aland Islands"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "AX",
+          "office": "Statistics &Aring;land",
+          "source_name": "&Aring;land Islands",
+          "url": "http://www.asub.ax"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "AZ",
+          "latest_observed": "1-10 October 2019",
+          "next_announced": "2029",
+          "source_name": "Azerbaijan"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "AZ",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Azerbaijan"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "AZ",
+          "office": "State Statistical Committee of Azerbaijan Republic",
+          "source_name": "Azerbaijan",
+          "url": "https://www.stat.gov.az/?lang=en"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "BA",
+          "latest_observed": "1-15 October 2013",
+          "next_announced": null,
+          "source_name": "Bosnia and Herzegovina"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "BA",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Bosnia and Herzegovina"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "BB",
+          "latest_observed": "1 August 2021",
+          "next_announced": null,
+          "source_name": "Barbados"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "BB",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Barbados"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "BB",
+          "office": "Barbados Statistical Service",
+          "source_name": "Barbados",
+          "url": "http://www.barstats.gov.bb/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "BD",
+          "latest_observed": "15 June 2022",
+          "next_announced": null,
+          "source_name": "Bangladesh"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "BD",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Bangladesh"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "BD",
+          "office": "Bureau of Statistics",
+          "source_name": "Bangladesh",
+          "url": "http://www.bbs.gov.bd/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "BE",
+          "latest_observed": "1 January 2021",
+          "next_announced": "1 January 2031",
+          "source_name": "Belgium (4)"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "BE",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Belgium"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "BE",
+          "office": "Statistics Belgium",
+          "source_name": "Belgium",
+          "url": "http://www.statbel.fgov.be/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "BF",
+          "latest_observed": "6 Nov.-15 Dec. 2019",
+          "next_announced": "31 December 2029",
+          "source_name": "Burkina Faso"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "BF",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Burkina Faso"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "BF",
+          "office": "Institut National de la Statistique des et de la Démographie",
+          "source_name": "Burkina Faso",
+          "url": "http://www.insd.bf/n/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "BG",
+          "latest_observed": "7 September 2021",
+          "next_announced": "2031",
+          "source_name": "Bulgaria"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "BG",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Bulgaria"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "BG",
+          "office": "National Statistical Institute of the Republic of Bulgaria",
+          "source_name": "Bulgaria",
+          "url": "http://www.nsi.bg/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "BH",
+          "latest_observed": "17 March 2020",
+          "next_announced": "2030",
+          "source_name": "Bahrain (3)"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "BH",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Bahrain"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "BH",
+          "office": "Central Informatics Organisation - Statistics",
+          "source_name": "Bahrain",
+          "url": "http://www.cio.gov.bh/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "BI",
+          "latest_observed": "15 August 2024",
+          "next_announced": null,
+          "source_name": "Burundi"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "BI",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Burundi"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "BI",
+          "office": "Institut de Statistiques et d'etudes Economuques",
+          "source_name": "Burundi",
+          "url": "http://www.isteebu.bi/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "BJ",
+          "latest_observed": "11-25 May 2013",
+          "next_announced": null,
+          "source_name": "Benin"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "BJ",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Benin"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "BJ",
+          "office": "Institut national de la statistique et de l'analyse economique",
+          "source_name": "Benin",
+          "url": "http://www.insae-bj.org/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "BL",
+          "latest_observed": "16 January 2025",
+          "next_announced": null,
+          "source_name": "Saint-Barthélemy"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "BL",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Saint Barthelemy"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "BM",
+          "latest_observed": "20 May 2016",
+          "next_announced": null,
+          "source_name": "Bermuda"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "BM",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Bermuda"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "BM",
+          "office": "Department of Statistics",
+          "source_name": "Bermuda",
+          "url": "http://www.seaexpress.bm/portal/server.pt?open=512&objID=227&mode=2&in_hi_userid=2&cached=true"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "BN",
+          "latest_observed": "20 January 2021",
+          "next_announced": "2031",
+          "source_name": "Brunei Darussalam"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "BN",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Brunei"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "BN",
+          "office": "Statistics- Department of Economic Planning and Development",
+          "source_name": "Brunei Darussalam",
+          "url": "http://www.depd.gov.bn/dept_dos.html"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "BO",
+          "latest_observed": "23 March 2024",
+          "next_announced": null,
+          "source_name": "Bolivia"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "BO",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Bolivia"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "BO",
+          "office": "Instituto Nacional de Estad&iacute;stica",
+          "source_name": "Bolivia",
+          "url": "http://www.ine.gob.bo/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "BQ",
+          "latest_observed": "1 January 2021",
+          "next_announced": null,
+          "source_name": "Bonaire, Sint Eustatius and Saba"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "BQ",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Bonaire, Saint Eustatius and Saba "
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "BR",
+          "latest_observed": "1 August 2022",
+          "next_announced": "31 July 2030",
+          "source_name": "Brazil"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "BR",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Brazil"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "BR",
+          "office": "Instituto Brasileiro de Geografia e Estat&iacute;stica (IBGE)",
+          "source_name": "Brazil",
+          "url": "http://www.ibge.gov.br/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "BS",
+          "latest_observed": "4 April 2022",
+          "next_announced": null,
+          "source_name": "Bahamas"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "BS",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Bahamas"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "BS",
+          "office": "Department of Statistics",
+          "source_name": "Bahamas",
+          "url": "http://statistics.bahamas.gov.bs/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "BT",
+          "latest_observed": "30 May-1 Jun. 2017",
+          "next_announced": "31 May 2027",
+          "source_name": "Bhutan"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "BT",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Bhutan"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "BT",
+          "office": "National Statistics Bureau",
+          "source_name": "Bhutan",
+          "url": "http://www.nsb.gov.bt"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [],
+      "calendar_status": "not_listed",
+      "country_code": "BV",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Bouvet Island"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "BW",
+          "latest_observed": "18 March 2022",
+          "next_announced": "11 August 2031",
+          "source_name": "Botswana"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "BW",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Botswana"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "BW",
+          "office": "Central Statistical Office",
+          "source_name": "Botswana",
+          "url": "http://www.cso.gov.bw/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "BY",
+          "latest_observed": "4-30 October 2019",
+          "next_announced": "2029",
+          "source_name": "Belarus"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "BY",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Belarus"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "BY",
+          "office": "National Statistical Committee of the Republic of Belarus",
+          "source_name": "Belarus",
+          "url": "http://belstat.gov.by"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "BZ",
+          "latest_observed": "12 May 2022",
+          "next_announced": "12 May 2030",
+          "source_name": "Belize"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "BZ",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Belize"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "BZ",
+          "office": "Statistical Institute of Belize",
+          "source_name": "Belize",
+          "url": "http://sib.org.bz/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "CA",
+          "latest_observed": "10 May 2016",
+          "next_announced": "12 May 2026",
+          "source_name": "Canada"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "CA",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Canada"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "CA",
+          "office": "Statistics Canada",
+          "source_name": "Canada",
+          "url": "http://www.statcan.gc.ca/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [],
+      "calendar_status": "not_listed",
+      "country_code": "CC",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Cocos Islands"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "CD",
+          "latest_observed": null,
+          "next_announced": "2026",
+          "source_name": "Democratic Republic of the Congo"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "CD",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Democratic Republic of the Congo"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "CF",
+          "latest_observed": "8 December 2003",
+          "next_announced": "2026",
+          "source_name": "Central African Republic"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "CF",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Central African Republic"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "CF",
+          "office": "Direction Générale de la Statistiques, des Etudes Economiques et Sociales",
+          "source_name": "Central African Republic",
+          "url": "http://www.stat-centrafrique.com/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "CG",
+          "latest_observed": "25 April - 5 June 2023",
+          "next_announced": "17 May 2033",
+          "source_name": "Congo"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "CG",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Republic of the Congo"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "CG",
+          "office": "Centre National de la Statistique et des Etudes Economiques",
+          "source_name": "Congo",
+          "url": "http://www.cnsee.org/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "CH",
+          "latest_observed": "31 December 2021",
+          "next_announced": "31 December 2031",
+          "source_name": "Switzerland (4)"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "CH",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Switzerland"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "CH",
+          "office": "Swiss Federal Statistical Office",
+          "source_name": "Switzerland",
+          "url": "http://www.bfs.admin.ch"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "CI",
+          "latest_observed": "8 November 2021",
+          "next_announced": null,
+          "source_name": "Côte d'Ivoire"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "CI",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Ivory Coast"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "CI",
+          "office": "Institut National de la Statistique",
+          "source_name": "Cote d&rsquo;Ivoire",
+          "url": "http://www.ins.ci/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "CK",
+          "latest_observed": "1 December 2016",
+          "next_announced": "2025",
+          "source_name": "Cook Islands"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "CK",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Cook Islands"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "CK",
+          "office": "Cook Islands Statistics Office",
+          "source_name": "Cook Islands",
+          "url": "http://www.stats.gov.ck/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "CL",
+          "latest_observed": "19 April 2017",
+          "next_announced": null,
+          "source_name": "Chile"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "CL",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Chile"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "CL",
+          "office": "Instituto Nacional de Estad&iacute;sticas",
+          "source_name": "Chile",
+          "url": "http://www.ine.cl/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "CM",
+          "latest_observed": "11-30 November 2005",
+          "next_announced": "2026",
+          "source_name": "Cameroon"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "CM",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Cameroon"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "CM",
+          "office": "Institut Nationalde la Statistique",
+          "source_name": "Cameroon",
+          "url": "http://www.statistics-cameroon.org/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "CN",
+          "latest_observed": "1 November 2020",
+          "next_announced": "1 November 2030",
+          "source_name": "China"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "CN",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "China"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "CN",
+          "office": "National Bureau of Statistics of China",
+          "source_name": "China",
+          "url": "http://www.stats.gov.cn"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "CO",
+          "latest_observed": "18 April 2018",
+          "next_announced": "30 June 2030",
+          "source_name": "Colombia"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "CO",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Colombia"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "CO",
+          "office": "Departamento Administrativo Nacional de Estad&iacute;stica (DANE)",
+          "source_name": "Colombia",
+          "url": "http://www.dane.gov.co/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "CR",
+          "latest_observed": "8 June 2022",
+          "next_announced": null,
+          "source_name": "Costa Rica"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "CR",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Costa Rica"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "CR",
+          "office": "Instituto Nacional de Estad&iacute;stica y Censos",
+          "source_name": "Costa Rica",
+          "url": "http://www.inec.go.cr/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [],
+      "calendar_status": "not_listed",
+      "country_code": "CS",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Serbia and Montenegro"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "CU",
+          "latest_observed": "14-24 September 2012",
+          "next_announced": "2026",
+          "source_name": "Cuba"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "CU",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Cuba"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "CU",
+          "office": "Oficina Nacional de Estad&iacute;sticas",
+          "source_name": "Cuba",
+          "url": "http://www.one.cu/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "CV",
+          "latest_observed": "15 June 2021",
+          "next_announced": "16 June 2030",
+          "source_name": "Cape Verde"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "CV",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Cabo Verde"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "CV",
+          "office": "Instituto Nacional de Estatistica",
+          "source_name": "Cabo Verde",
+          "url": "http://www.ine.cv"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "CW",
+          "latest_observed": "2 September 2023",
+          "next_announced": null,
+          "source_name": "Curaçao"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "CW",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Curacao"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "CW",
+          "office": "Central Bureau of Statistics",
+          "source_name": "Curaçao",
+          "url": "http://www.cbs.cw/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [],
+      "calendar_status": "not_listed",
+      "country_code": "CX",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Christmas Island"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "CY",
+          "latest_observed": "1 October 2021",
+          "next_announced": "2031",
+          "source_name": "Cyprus"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "CY",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Cyprus"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "CY",
+          "office": "Statistical Service of the Republica of Cyprus",
+          "source_name": "Cyprus",
+          "url": "http://www.mof.gov.cy/mof/cystat/statistics.nsf"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "CZ",
+          "latest_observed": "26 March 2021",
+          "next_announced": "2031",
+          "source_name": "Czechia (4)"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "CZ",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Czechia"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "CZ",
+          "office": "Czech Statistical Office",
+          "source_name": "Czech Republic",
+          "url": "http://www.czso.cz"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "DE",
+          "latest_observed": "15 May 2022",
+          "next_announced": "2031",
+          "source_name": "Germany (8) (18)"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "DE",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Germany"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "DE",
+          "office": "Federal Statistical Office",
+          "source_name": "Germany",
+          "url": "http://www.destatis.de"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "DJ",
+          "latest_observed": "20 May 2024",
+          "next_announced": null,
+          "source_name": "Djibouti"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "DJ",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Djibouti"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "DJ",
+          "office": "Ministère de l'Economie, des Finances et de la Planification, chargé de la Privatisation",
+          "source_name": "Djibouti",
+          "url": "http://www.ministere-finances.dj/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "DK",
+          "latest_observed": "1 January 2021",
+          "next_announced": "2031",
+          "source_name": "Denmark (3)"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "DK",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Denmark"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "DK",
+          "office": "Statistics Denmark",
+          "source_name": "Denmark",
+          "url": "http://www.dst.dk/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "DM",
+          "latest_observed": "25 June 2022",
+          "next_announced": null,
+          "source_name": "Dominica"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "DM",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Dominica"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "DO",
+          "latest_observed": "10 November 2022",
+          "next_announced": null,
+          "source_name": "Dominican Republic"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "DO",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Dominican Republic"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "DO",
+          "office": "Oficina Nacional de Estad&iacute;stica",
+          "source_name": "Dominican Republic",
+          "url": "http://www.one.gob.do/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [],
+      "calendar_status": "not_listed",
+      "country_code": "DZ",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Algeria"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "DZ",
+          "office": "Office national des statistiques",
+          "source_name": "Algeria",
+          "url": "http://www.ons.dz"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "EC",
+          "latest_observed": "7 November 2022",
+          "next_announced": null,
+          "source_name": "Ecuador"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "EC",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Ecuador"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "EC",
+          "office": "Instituto Nacional de Estadisticas y Censos",
+          "source_name": "Ecuador",
+          "url": "http://www.ecuadorencifras.gob.ec/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "EE",
+          "latest_observed": "31 December 2021",
+          "next_announced": "2031",
+          "source_name": "Estonia (4)"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "EE",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Estonia"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "EE",
+          "office": "Statistics Estonia",
+          "source_name": "Estonia",
+          "url": "http://www.stat.ee/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "EG",
+          "latest_observed": "28 Mar.-26 Apr. 2017",
+          "next_announced": "28 April 2027",
+          "source_name": "Egypt"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "EG",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Egypt"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "EG",
+          "office": "Central Agency for Public Mobilization and Statistics",
+          "source_name": "Egypt",
+          "url": "http://www.capmas.gov.eg/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "EH",
+          "latest_observed": null,
+          "next_announced": null,
+          "source_name": "Western Sahara"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "EH",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Western Sahara"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "ER",
+          "latest_observed": null,
+          "next_announced": null,
+          "source_name": "Eritrea"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "ER",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Eritrea"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "ES",
+          "latest_observed": "1 January 2021",
+          "next_announced": "2031",
+          "source_name": "Spain (4)"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "ES",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Spain"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "ES",
+          "office": "Instituto Nacional de Estad&iacute;stica",
+          "source_name": "Spain",
+          "url": "http://www.ine.es/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "ET",
+          "latest_observed": "29 May-7 Jun. 2007",
+          "next_announced": null,
+          "source_name": "Ethiopia"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "ET",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Ethiopia"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "ET",
+          "office": "Central Statistical Agency of Ethiopia",
+          "source_name": "Ethiopia",
+          "url": "http://www.csa.gov.et/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "FI",
+          "latest_observed": "31 December 1995",
+          "next_announced": "2031",
+          "source_name": "Finland (3)"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "FI",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Finland"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "FI",
+          "office": "Statistics Finland",
+          "source_name": "Finland",
+          "url": "http://www.stat.fi/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "FJ",
+          "latest_observed": "17 September 2017",
+          "next_announced": "2027",
+          "source_name": "Fiji"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "FJ",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Fiji"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "FJ",
+          "office": "Fiji Islands Bureau of Statistics",
+          "source_name": "Fiji",
+          "url": "http://www.statsfiji.gov.fj"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "FK",
+          "latest_observed": "9 October 2016",
+          "next_announced": null,
+          "source_name": "Falkland Islands (Malvinas)"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "FK",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Falkland Islands"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "FM",
+          "latest_observed": "[2023]",
+          "next_announced": null,
+          "source_name": "Micronesia, Federated States of"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "FM",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Micronesia"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "FM",
+          "office": "Government of the Federated States of Micronesia (FSM)",
+          "source_name": "Micronesia, Federated States of",
+          "url": "http://www.fsmgov.org/info/people.html"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "FO",
+          "latest_observed": "11 November 2011",
+          "next_announced": "2031",
+          "source_name": "Faroe Islands"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "FO",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Faroe Islands"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "FO",
+          "office": "Statistics Faroe Islands",
+          "source_name": "Faroe Islands",
+          "url": "http://www.hagstova.fo/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "FR",
+          "latest_observed": "1 January 2016",
+          "next_announced": "2026",
+          "source_name": "France"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "FR",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "France"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "GA",
+          "latest_observed": "22 May 2013",
+          "next_announced": "2026",
+          "source_name": "Gabon"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "GA",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Gabon"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "GA",
+          "office": "Direction Générale des Statistiques",
+          "source_name": "Gabon",
+          "url": "http://www.stat-gabon.org/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "GB",
+          "latest_observed": "21 March 2021",
+          "next_announced": "2031",
+          "source_name": "- England and Wales"
+        },
+        {
+          "country_code": "GB",
+          "latest_observed": "21 March 2021",
+          "next_announced": "2031",
+          "source_name": "- Scotland"
+        },
+        {
+          "country_code": "GB",
+          "latest_observed": "21 March 2021",
+          "next_announced": "2031",
+          "source_name": "- Northern Ireland"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "GB",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "United Kingdom"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "GD",
+          "latest_observed": "10 November 2021",
+          "next_announced": null,
+          "source_name": "Grenada"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "GD",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Grenada"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "GE",
+          "latest_observed": "14 November 2024",
+          "next_announced": null,
+          "source_name": "Georgia"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "GE",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Georgia"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "GE",
+          "office": "National Statistics Office of Georgia",
+          "source_name": "Georgia",
+          "url": "http://www.geostat.ge/index.php?lang=eng"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "GF",
+          "latest_observed": "1 January 2016",
+          "next_announced": null,
+          "source_name": "French Guiana"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "GF",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "French Guiana"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "GG",
+          "latest_observed": "31 March 2015",
+          "next_announced": null,
+          "source_name": "Guernsey"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "GG",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Guernsey"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "GH",
+          "latest_observed": "27 June 2021",
+          "next_announced": null,
+          "source_name": "Ghana"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "GH",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Ghana"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "GH",
+          "office": "Ghana Statistical Services",
+          "source_name": "Ghana",
+          "url": "http://www.statsghana.gov.gh/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "GI",
+          "latest_observed": "14 November 2022",
+          "next_announced": "2032",
+          "source_name": "Gibraltar"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "GI",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Gibraltar"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "GL",
+          "latest_observed": "1 January 2021",
+          "next_announced": null,
+          "source_name": "Greenland (3)"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "GL",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Greenland"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "GL",
+          "office": "Statistics Greenland",
+          "source_name": "Greenland",
+          "url": "http://www.stat.gl"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "GM",
+          "latest_observed": "31 May - 14 June 2024",
+          "next_announced": null,
+          "source_name": "Gambia"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "GM",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Gambia"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "GM",
+          "office": "Gambia Bureau of Statistics",
+          "source_name": "Gambia",
+          "url": "http://www.gbos.gm/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "GN",
+          "latest_observed": "1 July 2025",
+          "next_announced": null,
+          "source_name": "Guinea"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "GN",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Guinea"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "GN",
+          "office": "Direction Nationale de la Statistique",
+          "source_name": "Guinea",
+          "url": "http://www.stat-guinee.org/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "GP",
+          "latest_observed": "1 January 2016",
+          "next_announced": "2025",
+          "source_name": "Guadeloupe"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "GP",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Guadeloupe"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "GQ",
+          "latest_observed": "20 June 2015",
+          "next_announced": "2026",
+          "source_name": "Equatorial Guinea"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "GQ",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Equatorial Guinea"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "GQ",
+          "office": "Direcci&oacute;n Général de Estad&iacute;stica y Cuentas Nacionales",
+          "source_name": "Equatorial Guinea",
+          "url": "http://www.inege.gq/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "GR",
+          "latest_observed": "22 October 2021",
+          "next_announced": "2031",
+          "source_name": "Greece"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "GR",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Greece"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "GR",
+          "office": "National Statistical Service of Greece",
+          "source_name": "Greece",
+          "url": "http://www.statistics.gr/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [],
+      "calendar_status": "not_listed",
+      "country_code": "GS",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "South Georgia and the South Sandwich Islands"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "GT",
+          "latest_observed": "23 Jul.-16 Aug. 2018",
+          "next_announced": null,
+          "source_name": "Guatemala"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "GT",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Guatemala"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "GT",
+          "office": "Instituto Nacional de Estad&iacute;stica",
+          "source_name": "Guatemala",
+          "url": "http://www.ine.gob.gt/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "GU",
+          "latest_observed": "1 April 2020",
+          "next_announced": "1 April 2030",
+          "source_name": "Guam"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "GU",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Guam"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "GU",
+          "office": "Bureau of Statistics and Plans",
+          "source_name": "Guam",
+          "url": "http://www.bsp.guam.gov/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "GW",
+          "latest_observed": "15-29 March 2009",
+          "next_announced": "2026",
+          "source_name": "Guinea Bissau"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "GW",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Guinea-Bissau"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "GW",
+          "office": "Instituto Nacional de Estat&iacute;stica e Censos",
+          "source_name": "Guinea-Bissau",
+          "url": "http://www.stat-guinebissau.com/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "GY",
+          "latest_observed": "15 September 2022",
+          "next_announced": null,
+          "source_name": "Guyana"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "GY",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Guyana"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "GY",
+          "office": "Bureau of Statistics",
+          "source_name": "Guyana",
+          "url": "http://www.statisticsguyana.gov.gy/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "HK",
+          "latest_observed": null,
+          "next_announced": "30 June 2026",
+          "source_name": "China - Hong Kong SAR"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "HK",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Hong Kong"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "HK",
+          "office": "Census and Statistics Department",
+          "source_name": "China, Hong Kong SAR",
+          "url": "http://www.censtatd.gov.hk"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [],
+      "calendar_status": "not_listed",
+      "country_code": "HM",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Heard Island and McDonald Islands"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "HN",
+          "latest_observed": "10-25 August 2013",
+          "next_announced": null,
+          "source_name": "Honduras"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "HN",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Honduras"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "HN",
+          "office": "Instituto Nacional de Estadisticas",
+          "source_name": "Honduras",
+          "url": "https://www.ine.gob.hn/V3/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "HR",
+          "latest_observed": "13 September 2021",
+          "next_announced": "2031",
+          "source_name": "Croatia"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "HR",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Croatia"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "HR",
+          "office": "Croatian Bureau of Statistics",
+          "source_name": "Croatia",
+          "url": "http://www.dzs.hr/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "HT",
+          "latest_observed": "11 January 2003",
+          "next_announced": null,
+          "source_name": "Haiti"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "HT",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Haiti"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "HT",
+          "office": "Institut Ha&iuml;tien de Statistique et d&rsquo;Informatique",
+          "source_name": "Haiti",
+          "url": "http://www.ihsi.ht/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "HU",
+          "latest_observed": "1 October 2022",
+          "next_announced": "2031",
+          "source_name": "Hungary"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "HU",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Hungary"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "HU",
+          "office": "Hungarian Central Statistical Office",
+          "source_name": "Hungary",
+          "url": "http://www.ksh.hu/?lang=en"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "ID",
+          "latest_observed": "15 September 2020",
+          "next_announced": "1 June 2030",
+          "source_name": "Indonesia"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "ID",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Indonesia"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "ID",
+          "office": "BPS- Statistics Indonesia",
+          "source_name": "Indonesia",
+          "url": "http://www.bps.go.id"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "IE",
+          "latest_observed": "24 Apr.-23 May 2016",
+          "next_announced": "9 May 2027",
+          "source_name": "Ireland"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "IE",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Ireland"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "IE",
+          "office": "Central Statistics Office Ireland",
+          "source_name": "Ireland",
+          "url": "http://www.cso.ie"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "IL",
+          "latest_observed": "3 April 2022",
+          "next_announced": null,
+          "source_name": "Israel (4)"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "IL",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Israel"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "IL",
+          "office": "Central Bureau of Statistics",
+          "source_name": "Israel",
+          "url": "http://www.cbs.gov.il"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "IM",
+          "latest_observed": "24 April 2016",
+          "next_announced": "2026",
+          "source_name": "Isle of Man"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "IM",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Isle of Man"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "IN",
+          "latest_observed": "9-28 February 2011",
+          "next_announced": "H)(1 April 2026",
+          "source_name": "India"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "IN",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "India"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "IN",
+          "office": "Ministry of Statistcs and Programme Implementation",
+          "source_name": "India",
+          "url": "http://www.mospi.gov.in"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [],
+      "calendar_status": "not_listed",
+      "country_code": "IO",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "British Indian Ocean Territory"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "IQ",
+          "latest_observed": "20 November 2024",
+          "next_announced": null,
+          "source_name": "Iraq"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "IQ",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Iraq"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "IQ",
+          "office": "Central Organization for Statistics and Information Technology (COSIT)",
+          "source_name": "Iraq",
+          "url": "http://cosit.gov.iq/english/index.php"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "IR",
+          "latest_observed": "24 Sep.-20 Nov. 2016",
+          "next_announced": "2026",
+          "source_name": "Iran, Islamic Republic of"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "IR",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Iran"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "IR",
+          "office": "Statistical Centre of Iran",
+          "source_name": "Iran",
+          "url": "http://www.amar.org.ir/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "IS",
+          "latest_observed": "1 January 2021",
+          "next_announced": "2031",
+          "source_name": "Iceland (4)"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "IS",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Iceland"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "IS",
+          "office": "Statistics Iceland",
+          "source_name": "Iceland",
+          "url": "http://www.hagstofa.is/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "IT",
+          "latest_observed": "1 January 2021",
+          "next_announced": "2031",
+          "source_name": "Italy (4)"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "IT",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Italy"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "IT",
+          "office": "National Institut of Statistics",
+          "source_name": "Italy",
+          "url": "http://www.istat.it/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [],
+      "calendar_status": "not_listed",
+      "country_code": "JE",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Jersey"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "JM",
+          "latest_observed": "12 September 2022",
+          "next_announced": null,
+          "source_name": "Jamaica"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "JM",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Jamaica"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "JM",
+          "office": "Statistical Institute of Jamaica",
+          "source_name": "Jamaica",
+          "url": "http://www.statinja.gov.jm/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "JO",
+          "latest_observed": "30 Nov.-10 Dec. 2015",
+          "next_announced": "2026",
+          "source_name": "Jordan"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "JO",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Jordan"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "JO",
+          "office": "Department of Statistics",
+          "source_name": "Jordan",
+          "url": "http://www.dos.gov.jo"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "JP",
+          "latest_observed": "1 October 2015",
+          "next_announced": "1 October 2025",
+          "source_name": "Japan"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "JP",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Japan"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "KE",
+          "latest_observed": "24 August 2019",
+          "next_announced": "24 August 2029",
+          "source_name": "Kenya"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "KE",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Kenya"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "KE",
+          "office": "National Bureau of Statistics",
+          "source_name": "Kenya",
+          "url": "http://www.knbs.or.ke/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "KG",
+          "latest_observed": "25 March 2022",
+          "next_announced": null,
+          "source_name": "Kyrgyzstan"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "KG",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Kyrgyzstan"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "KG",
+          "office": "National Statistical Committee of Kyrgyz Republic",
+          "source_name": "Kyrgyzstan",
+          "url": "http://www.stat.kg"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "KH",
+          "latest_observed": "3 March 2019",
+          "next_announced": null,
+          "source_name": "Cambodia"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "KH",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Cambodia"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "KH",
+          "office": "National Institute of Statistics",
+          "source_name": "Cambodia",
+          "url": "http://www.nis.gov.kh"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "KI",
+          "latest_observed": "7 November 2015",
+          "next_announced": "7 November 2025",
+          "source_name": "Kiribati"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "KI",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Kiribati"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "KI",
+          "office": "National Statistics Office",
+          "source_name": "Kiribati",
+          "url": "http://www.spc.int/prism/Country/KI/Stats/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "KM",
+          "latest_observed": "15 December 2017",
+          "next_announced": "15 December 2027",
+          "source_name": "Comoros"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "KM",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Comoros"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "KN",
+          "latest_observed": "17 March 2022",
+          "next_announced": null,
+          "source_name": "St. Kitts and Nevis"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "KN",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Saint Kitts and Nevis"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "KP",
+          "latest_observed": "1 October 2019",
+          "next_announced": null,
+          "source_name": "Korea, Democratic People's Republic of"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "KP",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "North Korea"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "KR",
+          "latest_observed": "1-15 November 2015",
+          "next_announced": "1 November 2025",
+          "source_name": "Korea, Republic of"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "KR",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "South Korea"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "KR",
+          "office": "Statistcs Korea",
+          "source_name": "Korea, Republic of",
+          "url": "http://kostat.go.kr"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "KW",
+          "latest_observed": "31 December 2021",
+          "next_announced": null,
+          "source_name": "Kuwait"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "KW",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Kuwait"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "KW",
+          "office": "Central Statistical Office",
+          "source_name": "Kuwait",
+          "url": "http://www.csb.gov.kw/Default_EN.aspx"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "KY",
+          "latest_observed": "10 October 2021",
+          "next_announced": null,
+          "source_name": "Cayman Islands"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "KY",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Cayman Islands"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "KY",
+          "office": "Economics and Statistics Office",
+          "source_name": "Cayman Islands",
+          "url": "http://www.eso.ky/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "KZ",
+          "latest_observed": "1 September 2021",
+          "next_announced": null,
+          "source_name": "Kazakhstan"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "KZ",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Kazakhstan"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "KZ",
+          "office": "Statistical Office",
+          "source_name": "Kazakhstan",
+          "url": "http://www.stat.gov.kz/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "LA",
+          "latest_observed": "1-7 March 2015",
+          "next_announced": "1 March 2025",
+          "source_name": "Lao People's Democratic Republic"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "LA",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Laos"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "LA",
+          "office": "Lao Statistics Bureau",
+          "source_name": "Lao People's Democratic Republic",
+          "url": "http://www.lsb.gov.la/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "LB",
+          "latest_observed": null,
+          "next_announced": null,
+          "source_name": "Lebanon"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "LB",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Lebanon"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "LB",
+          "office": "Central Administration for Statistics",
+          "source_name": "Lebanon",
+          "url": "http://www.cas.gov.lb/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "LC",
+          "latest_observed": "17 May 2022",
+          "next_announced": null,
+          "source_name": "St. Lucia"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "LC",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Saint Lucia"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "LC",
+          "office": "Saint Lucian Government Statistics Department",
+          "source_name": "Saint Lucia",
+          "url": "http://www.stats.gov.lc/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "LI",
+          "latest_observed": "31 December 2015",
+          "next_announced": "31 December 2025",
+          "source_name": "Liechtenstein (4)"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "LI",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Liechtenstein"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "LI",
+          "office": "Bureau of Statistics",
+          "source_name": "Liechtenstein",
+          "url": "http://www.as.llv.li/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "LK",
+          "latest_observed": "7 october 2024",
+          "next_announced": null,
+          "source_name": "Sri Lanka"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "LK",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Sri Lanka"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "LK",
+          "office": "Department of Census and Statistics",
+          "source_name": "Sri Lanka",
+          "url": "http://www.statistics.gov.lk/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "LR",
+          "latest_observed": "10 November 2022",
+          "next_announced": null,
+          "source_name": "Liberia"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "LR",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Liberia"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "LR",
+          "office": "Liberia Institute of Statistics & Geo-Information Services",
+          "source_name": "Liberia",
+          "url": "http://www.tlcafrica.com/lisgis/lisgis.htm"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "LS",
+          "latest_observed": "10-24 April 2016",
+          "next_announced": null,
+          "source_name": "Lesotho"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "LS",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Lesotho"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "LS",
+          "office": "Lesotho Bureau of Statistics",
+          "source_name": "Lesotho",
+          "url": "http://www.bos.gov.ls/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "LT",
+          "latest_observed": "1 January 2021",
+          "next_announced": "2031",
+          "source_name": "Lithuania (4)"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "LT",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Lithuania"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "LT",
+          "office": "Statistics Lithuania",
+          "source_name": "Lithuania",
+          "url": "http://www.stat.gov.lt"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "LU",
+          "latest_observed": "1 January 2021",
+          "next_announced": "2031",
+          "source_name": "Luxembourg"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "LU",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Luxembourg"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "LU",
+          "office": "STATEC",
+          "source_name": "Luxembourg",
+          "url": "http://www.statec.lu/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "LV",
+          "latest_observed": "1 January 2021",
+          "next_announced": "1 January 2031",
+          "source_name": "Latvia (4)"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "LV",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Latvia"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "LV",
+          "office": "Central Statistical Bureau of Latvia",
+          "source_name": "Latvia",
+          "url": "http://www.csb.lv/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "LY",
+          "latest_observed": "15 Apr.-7 May 2006",
+          "next_announced": null,
+          "source_name": "Libya Arab Jamahiriya"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "LY",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Libya"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "LY",
+          "office": "Bureau of Statistics and Census Libya",
+          "source_name": "Libya",
+          "url": "http://www.bsc.ly/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "MA",
+          "latest_observed": "1 September 2024",
+          "next_announced": "2034",
+          "source_name": "Morocco"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "MA",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Morocco"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "MA",
+          "office": "Direction de la Statistique",
+          "source_name": "Morocco",
+          "url": "http://www.hcp.ma/"
+        }
+      ],
+      "official_releases": [
+        {
+          "country_code": "MA",
+          "metric": "legal_population",
+          "next_announced": null,
+          "population": 36828330,
+          "published_on": "2024-11-07",
+          "reference_date": "2024-09-01",
+          "source_id": "hcp-rgph"
+        }
+      ]
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "MC",
+          "latest_observed": "8 Jun.-29 Jul. 2016",
+          "next_announced": null,
+          "source_name": "Monaco (3)"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "MC",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Monaco"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "MC",
+          "office": "Official Government Portal",
+          "source_name": "Monaco",
+          "url": "http://www.gouv.mc"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "MD",
+          "latest_observed": "8 April - 7 July 2024",
+          "next_announced": "2034",
+          "source_name": "Republic of Moldova"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "MD",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Moldova"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "MD",
+          "office": "National Bureau of Statistics",
+          "source_name": "Moldova",
+          "url": "http://www.statistica.md/?lang=en"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "ME",
+          "latest_observed": "31 October 2023",
+          "next_announced": null,
+          "source_name": "Montenegro"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "ME",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Montenegro"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "ME",
+          "office": "Statistical Office of Montenegro",
+          "source_name": "Montenegro",
+          "url": "http://www.monstat.org/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "MF",
+          "latest_observed": "16 January 2025",
+          "next_announced": null,
+          "source_name": "Saint-Martin"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "MF",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Saint Martin"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "MF",
+          "office": "Department of Statistics",
+          "source_name": "Saint Martin",
+          "url": "http://www.sintmaartengov.org/Government/Ministry of Tourism Economic Affairs Transport and Telecommunication/stat/Pages/Statistics.aspx"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "MG",
+          "latest_observed": "18 May-20 Jun. 2018",
+          "next_announced": "1 May 2028",
+          "source_name": "Madagascar"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "MG",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Madagascar"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "MG",
+          "office": "Institut National de la Statistique",
+          "source_name": "Madagascar",
+          "url": "http://www.instat.mg/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "MH",
+          "latest_observed": "23 August 2021",
+          "next_announced": "25 August 2031",
+          "source_name": "Marshall Islands"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "MH",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Marshall Islands"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "MK",
+          "latest_observed": "31 March 2021",
+          "next_announced": null,
+          "source_name": "North Macedonia"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "MK",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "North Macedonia"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "MK",
+          "office": "State Statistical Office",
+          "source_name": "North Macedonia",
+          "url": "http://www.stat.gov.mk"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "ML",
+          "latest_observed": "15 June 2022",
+          "next_announced": null,
+          "source_name": "Mali"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "ML",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Mali"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "ML",
+          "office": "l&#8217;Institut National de la Statistique",
+          "source_name": "Mali",
+          "url": "http://www.instat-mali.org/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "MM",
+          "latest_observed": "30 September 2024",
+          "next_announced": "2034",
+          "source_name": "Myanmar"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "MM",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Myanmar"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "MM",
+          "office": "Central Statistical Organization",
+          "source_name": "Myanmar",
+          "url": "http://www.csostat.gov.mm/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "MN",
+          "latest_observed": "9-15 January 2020",
+          "next_announced": "17 December 2025",
+          "source_name": "Mongolia"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "MN",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Mongolia"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "MN",
+          "office": "National Statistical Office",
+          "source_name": "Mongolia",
+          "url": "http://www.nso.mn"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "MO",
+          "latest_observed": "7-21 August 2016",
+          "next_announced": "2026",
+          "source_name": "China - Macao SAR"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "MO",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Macao"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "MO",
+          "office": "Statistics and Census Service",
+          "source_name": "China, Macao SAR",
+          "url": "http://www.dsec.gov.mo"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "MP",
+          "latest_observed": "1 April 2020",
+          "next_announced": "2030",
+          "source_name": "Northern Mariana Islands"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "MP",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Northern Mariana Islands"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "MP",
+          "office": "Department of Commerce: Central Statistics Division",
+          "source_name": "Northern Mariana Islands",
+          "url": "http://commerce.gov.mp/divisions/central-statistics/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "MQ",
+          "latest_observed": "16 January 2025",
+          "next_announced": null,
+          "source_name": "Martinique"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "MQ",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Martinique"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "MR",
+          "latest_observed": "25 December 2023 - 9 January 2024",
+          "next_announced": "25 March 2033",
+          "source_name": "Mauritania"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "MR",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Mauritania"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "MR",
+          "office": "Office National de la Statistique",
+          "source_name": "Mauritania",
+          "url": "http://www.ons.mr"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "MS",
+          "latest_observed": "12 September 2023",
+          "next_announced": "12 May 2031",
+          "source_name": "Montserrat"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "MS",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Montserrat"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [],
+      "calendar_status": "not_listed",
+      "country_code": "MT",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Malta"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "MT",
+          "office": "National Statistics Office",
+          "source_name": "Malta",
+          "url": "http://www.nso.gov.mt"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "MU",
+          "latest_observed": "4 July 2022",
+          "next_announced": null,
+          "source_name": "Mauritius"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "MU",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Mauritius"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "MU",
+          "office": "Statistics Mauritius Office",
+          "source_name": "Mauritius",
+          "url": "http://statsmauritius.govmu.org/English/Pages/default.aspx"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "MV",
+          "latest_observed": "13 September 2022",
+          "next_announced": null,
+          "source_name": "Maldives"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "MV",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Maldives"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "MV",
+          "office": "Department of National Planning",
+          "source_name": "Maldives",
+          "url": "http://www.planning.gov.mv/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "MW",
+          "latest_observed": "3-23 September 2018",
+          "next_announced": null,
+          "source_name": "Malawi"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "MW",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Malawi"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "MW",
+          "office": "National Statistical Office of Malawi",
+          "source_name": "Malawi",
+          "url": "http://www.nsomalawi.mw/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "MX",
+          "latest_observed": "2-27 March 2020",
+          "next_announced": "15 March 2030",
+          "source_name": "Mexico"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "MX",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Mexico"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "MX",
+          "office": "Instituto Nacional de Estad&iacute;stica, Geograf&iacute;a (INEGI)",
+          "source_name": "Mexico",
+          "url": "http://www.inegi.org.mx/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "MY",
+          "latest_observed": "7 July 2020",
+          "next_announced": "3 July 2030",
+          "source_name": "Malaysia"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "MY",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Malaysia"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "MY",
+          "office": "Department of Statistics Malaysia",
+          "source_name": "Malaysia",
+          "url": "https://www.dosm.gov.my/v1/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "MZ",
+          "latest_observed": "1-15 August 2017",
+          "next_announced": null,
+          "source_name": "Mozambique"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "MZ",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Mozambique"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "MZ",
+          "office": "Instituto Nacional de Estatistica",
+          "source_name": "Mozambique",
+          "url": "http://www.ine.gov.mz/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "NA",
+          "latest_observed": "18 September 2023",
+          "next_announced": null,
+          "source_name": "Namibia"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "NA",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Namibia"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "NA",
+          "office": "Central Bureau of Statistics",
+          "source_name": "Namibia",
+          "url": "http://www.npc.gov.na/cbs/index.htm"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "NC",
+          "latest_observed": "22 April 2025",
+          "next_announced": null,
+          "source_name": "New Caledonia"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "NC",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "New Caledonia"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "NE",
+          "latest_observed": "10-24 December 2012",
+          "next_announced": "2026",
+          "source_name": "Niger"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "NE",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Niger"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "NE",
+          "office": "Institut National de la Statistique",
+          "source_name": "Niger",
+          "url": "http://www.stat-niger.org/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "NF",
+          "latest_observed": "9 August 2016",
+          "next_announced": "2026",
+          "source_name": "Norfolk Island"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "NF",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Norfolk Island"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "NG",
+          "latest_observed": "21-27 March 2006",
+          "next_announced": "2026",
+          "source_name": "Nigeria"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "NG",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Nigeria"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "NG",
+          "office": "National Bureau of Statistics",
+          "source_name": "Nigeria",
+          "url": "http://www.nigerianstat.gov.ng"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "NI",
+          "latest_observed": "30 April 2024",
+          "next_announced": null,
+          "source_name": "Nicaragua"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "NI",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Nicaragua"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "NI",
+          "office": "Instituto Nacional de InformaciÃ³n de Desarrollo (INIDE)",
+          "source_name": "Nicaragua",
+          "url": "http://www.inide.gob.ni/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "NL",
+          "latest_observed": "1 January 2021",
+          "next_announced": "1 January 2031",
+          "source_name": "Netherlands (4)"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "NL",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "The Netherlands"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "NO",
+          "latest_observed": "1 January 2021",
+          "next_announced": "2031",
+          "source_name": "Norway (3)"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "NO",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Norway"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "NO",
+          "office": "Statistics Norway",
+          "source_name": "Norway",
+          "url": "http://www.ssb.no"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "NP",
+          "latest_observed": "11 November 2021",
+          "next_announced": "22 May 2031",
+          "source_name": "Nepal"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "NP",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Nepal"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "NP",
+          "office": "Central Bureau of Statistics",
+          "source_name": "Nepal",
+          "url": "http://www.cbs.gov.np/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "NR",
+          "latest_observed": "30 October 2021",
+          "next_announced": "2031",
+          "source_name": "Nauru"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "NR",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Nauru"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "NR",
+          "office": "Nauru Bureau of Statistics",
+          "source_name": "Nauru",
+          "url": "http://www.spc.int/prism/country/nr/stats/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "NU",
+          "latest_observed": "9 March 2017",
+          "next_announced": "2027",
+          "source_name": "Niue"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "NU",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Niue"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "NU",
+          "office": "Niue Statistics",
+          "source_name": "Niue",
+          "url": "http://www.spc.int/prism/Country/NU/stats/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "NZ",
+          "latest_observed": "7 March 2023",
+          "next_announced": "2030",
+          "source_name": "New Zealand"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "NZ",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "New Zealand"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "NZ",
+          "office": "Statistics New Zealand",
+          "source_name": "New Zealand",
+          "url": "http://www.stats.govt.nz/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "OM",
+          "latest_observed": "12 December 2020",
+          "next_announced": "1 January 2030",
+          "source_name": "Oman"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "OM",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Oman"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "OM",
+          "office": "National Center for Statistics & Information",
+          "source_name": "Oman",
+          "url": "http://www.ncsi.gov.om/NCSI_website/NCSI_EN.aspx"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "PA",
+          "latest_observed": "8 January 2023",
+          "next_announced": "1 January 2030",
+          "source_name": "Panama"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "PA",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Panama"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "PA",
+          "office": "Direcci&oacute;n Nacional de Estad&iacute;stica y Censo",
+          "source_name": "Panama",
+          "url": "http://www.contraloria.gob.pa/inec/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "PE",
+          "latest_observed": "4 August 2025",
+          "next_announced": null,
+          "source_name": "Peru"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "PE",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Peru"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "PE",
+          "office": "Instituto Nacional de Estad&iacute;stica e Inform&aacute;tica (INEI)",
+          "source_name": "Peru",
+          "url": "http://www.inei.gob.pe/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "PF",
+          "latest_observed": "17 Aug.-13 Sep. 2017",
+          "next_announced": "2027",
+          "source_name": "French Polynesia"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "PF",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "French Polynesia"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "PG",
+          "latest_observed": "16 June 2024",
+          "next_announced": null,
+          "source_name": "Papua New Guinea"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "PG",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Papua New Guinea"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "PG",
+          "office": "National Statistical Office of Papua New Guinea",
+          "source_name": "Papua New Guinea",
+          "url": "http://www.nso.gov.pg/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "PH",
+          "latest_observed": "1-31 August 2015",
+          "next_announced": "1 May 2030",
+          "source_name": "Philippines"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "PH",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Philippines"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "PH",
+          "office": "Philippine Statistics Authority",
+          "source_name": "Philippines",
+          "url": "http://www.psa.gov.ph/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "PK",
+          "latest_observed": "15 March - 25 May 2017",
+          "next_announced": null,
+          "source_name": "Pakistan"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "PK",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Pakistan"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "PL",
+          "latest_observed": "1 Apr.-30 Jun. 2021",
+          "next_announced": "2031",
+          "source_name": "Poland (4)"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "PL",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Poland"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "PL",
+          "office": "Statistics Poland",
+          "source_name": "Poland",
+          "url": "http://www.stat.gov.pl/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "PM",
+          "latest_observed": "1 January 2015",
+          "next_announced": null,
+          "source_name": "St. Pierre and Miquelon"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "PM",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Saint Pierre and Miquelon"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "PN",
+          "latest_observed": "31 December 2015",
+          "next_announced": null,
+          "source_name": "Pitcairn (11)"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "PN",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Pitcairn"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "PR",
+          "latest_observed": "1 April 2020",
+          "next_announced": "1 April 2030",
+          "source_name": "Puerto Rico"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "PR",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Puerto Rico"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "PS",
+          "latest_observed": "1-24 December 2017",
+          "next_announced": "1 December 2027",
+          "source_name": "Palestine, State of"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "PS",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Palestinian Territory"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "PS",
+          "office": "Palestinian Central Bureau of Statistics",
+          "source_name": "State of Palestine",
+          "url": "http://www.pcbs.gov.ps"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "PT",
+          "latest_observed": "19 April 2021",
+          "next_announced": "2031",
+          "source_name": "Portugal"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "PT",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Portugal"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "PT",
+          "office": "Instituto Nacional de Estat&iacute;stica",
+          "source_name": "Portugal",
+          "url": "http://www.ine.pt/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "PW",
+          "latest_observed": "13 April 2015",
+          "next_announced": "2025",
+          "source_name": "Palau"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "PW",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Palau"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "PW",
+          "office": "Palau Statistics",
+          "source_name": "Palau",
+          "url": "http://www.palaugov.net/stats/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "PY",
+          "latest_observed": "9 November 2022",
+          "next_announced": null,
+          "source_name": "Paraguay"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "PY",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Paraguay"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "PY",
+          "office": "Direcci&oacute;n General de Estad&igrave;stica, Encuestas y Censos",
+          "source_name": "Paraguay",
+          "url": "http://www.dgeec.gov.py/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "QA",
+          "latest_observed": "20 April 2015",
+          "next_announced": "31 December 2025",
+          "source_name": "Qatar"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "QA",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Qatar"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "QA",
+          "office": "Statistics Authority",
+          "source_name": "Qatar",
+          "url": "http://www.qsa.gov.qa/eng/index.htm"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "RE",
+          "latest_observed": "29 January 2026",
+          "next_announced": null,
+          "source_name": "Réunion"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "RE",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Reunion"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "RO",
+          "latest_observed": "1 December 2021",
+          "next_announced": null,
+          "source_name": "Romania"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "RO",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Romania"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "RO",
+          "office": "National Institute of Statistics",
+          "source_name": "Romania",
+          "url": "http://www.insse.ro/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "RS",
+          "latest_observed": "30 September 2022",
+          "next_announced": "30 September 2031",
+          "source_name": "Serbia"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "RS",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Serbia"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "RS",
+          "office": "Statistical Office of the Republic of Serbia",
+          "source_name": "Serbia",
+          "url": "http://webrzs.stat.gov.rs/WebSite/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "RU",
+          "latest_observed": "1 October 2021",
+          "next_announced": null,
+          "source_name": "Russian Federation"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "RU",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Russia"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "RU",
+          "office": "Federal State Statistics Service",
+          "source_name": "Russian Federation",
+          "url": "http://www.gks.ru"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "RW",
+          "latest_observed": "16 August 2022",
+          "next_announced": "15 August 2032",
+          "source_name": "Rwanda"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "RW",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Rwanda"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "RW",
+          "office": "National Institute of Statistics of Rwanda",
+          "source_name": "Rwanda",
+          "url": "http://www.statistics.gov.rw/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "SA",
+          "latest_observed": "10 May 2022",
+          "next_announced": null,
+          "source_name": "Saudi Arabia"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "SA",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Saudi Arabia"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "SA",
+          "office": "General Authority for Statistcs",
+          "source_name": "Saudi Arabia",
+          "url": "https://www.stats.gov.sa/en"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "SB",
+          "latest_observed": "24 November 2019",
+          "next_announced": "2029",
+          "source_name": "Solomon Islands"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "SB",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Solomon Islands"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "SB",
+          "office": "Solomon Islands National Statistics Office",
+          "source_name": "Solomon Islands",
+          "url": "http://www.spc.int/prism/country/sb/stats/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "SC",
+          "latest_observed": "22 April 2022",
+          "next_announced": null,
+          "source_name": "Seychelles"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "SC",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Seychelles"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "SC",
+          "office": "National Bureau of Statistics",
+          "source_name": "Seychelles",
+          "url": "http://www.nsb.gov.sc/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "SD",
+          "latest_observed": "21 Apr.-6 May 2008",
+          "next_announced": null,
+          "source_name": "Sudan"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "SD",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Sudan"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "SD",
+          "office": "Central Bureau of Statistics",
+          "source_name": "Sudan",
+          "url": "http://www.cbs.gov.sd"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "SE",
+          "latest_observed": "31 December 2021",
+          "next_announced": "31 December 2031",
+          "source_name": "Sweden (3)"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "SE",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Sweden"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "SE",
+          "office": "Statistics Sweden",
+          "source_name": "Sweden",
+          "url": "http://www.scb.se/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "SG",
+          "latest_observed": "30 June 2020",
+          "next_announced": "30 June 2030",
+          "source_name": "Singapore (3)"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "SG",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Singapore"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "SG",
+          "office": "Singapore Department of Statistics",
+          "source_name": "Singapore",
+          "url": "http://www.singstat.gov.sg/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "SH",
+          "latest_observed": "7 February 2016",
+          "next_announced": null,
+          "source_name": "Saint Helena ex. dep."
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "SH",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Saint Helena"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "SH",
+          "office": "Statisitics",
+          "source_name": "Saint Helena",
+          "url": "http://www.sainthelena.gov.sh/statistics/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "SI",
+          "latest_observed": "31 March 2002",
+          "next_announced": "3) (2026",
+          "source_name": "Slovenia"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "SI",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Slovenia"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "SI",
+          "office": "Statistical Office of the Republic of Slovenia",
+          "source_name": "Slovenia",
+          "url": "http://www.stat.si"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "SJ",
+          "latest_observed": "1 January 2021",
+          "next_announced": "2031",
+          "source_name": "Svalbard and Jan Mayen Islands (3)"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "SJ",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Svalbard and Jan Mayen"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "SK",
+          "latest_observed": "15 February 2021",
+          "next_announced": "2031",
+          "source_name": "Slovakia"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "SK",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Slovakia"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "SK",
+          "office": "Statistical Office of the Slovak Republic",
+          "source_name": "Slovakia",
+          "url": "http://www.statistics.sk"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "SL",
+          "latest_observed": "5-18 December 2015",
+          "next_announced": null,
+          "source_name": "Sierra Leone"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "SL",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Sierra Leone"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "SL",
+          "office": "Statistics Sierra Leone",
+          "source_name": "Sierra Leone",
+          "url": "http://www.statistics.sl/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "SM",
+          "latest_observed": "1 January 2021",
+          "next_announced": null,
+          "source_name": "San Marino"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "SM",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "San Marino"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "SM",
+          "office": "Office of Economic Planning Data Processing and Statistics",
+          "source_name": "San Marino",
+          "url": "http://www.upeceds.sm/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "SN",
+          "latest_observed": "15 May 2023",
+          "next_announced": null,
+          "source_name": "Senegal"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "SN",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Senegal"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "SN",
+          "office": "Agence Nationale de la Statistique de la Demographie",
+          "source_name": "Senegal",
+          "url": "http://www.ansd.sn/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "SO",
+          "latest_observed": null,
+          "next_announced": null,
+          "source_name": "Somalia"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "SO",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Somalia"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "SR",
+          "latest_observed": "7 August 2024",
+          "next_announced": null,
+          "source_name": "Suriname"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "SR",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Suriname"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "SR",
+          "office": "General Bureau of Statistics",
+          "source_name": "Suriname",
+          "url": "http://www.statistics-suriname.org"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "SS",
+          "latest_observed": "21 Apr.-5 Jun. 2008",
+          "next_announced": null,
+          "source_name": "South Sudan"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "SS",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "South Sudan"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "SS",
+          "office": "National Bureau of Statistics",
+          "source_name": "South Sudan",
+          "url": "http://ssnbs.org/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "ST",
+          "latest_observed": "15 November 2024",
+          "next_announced": null,
+          "source_name": "Sao Tomé and Principé"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "ST",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Sao Tome and Principe"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "ST",
+          "office": "Instituto Nacional de Estatisticas",
+          "source_name": "Sao Tome and Principe",
+          "url": "http://www.ine.st/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "SV",
+          "latest_observed": "2 May - 26 June 2024",
+          "next_announced": null,
+          "source_name": "El Salvador"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "SV",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "El Salvador"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "SV",
+          "office": "Direcci&oacute;n General de Estad&iacute;stica y Censos",
+          "source_name": "El Salvador",
+          "url": "http://www.digestyc.gob.sv/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "SX",
+          "latest_observed": "16 September 2022",
+          "next_announced": null,
+          "source_name": "Sint Maarten"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "SX",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Sint Maarten"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "SY",
+          "latest_observed": "22 September 2004",
+          "next_announced": null,
+          "source_name": "Syrian Arab Republic"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "SY",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Syria"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "SY",
+          "office": "Central Bureau of Statistics",
+          "source_name": "Syrian Arab Repblic",
+          "url": "http://www.cbssyr.org"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "SZ",
+          "latest_observed": "29 April 2017",
+          "next_announced": null,
+          "source_name": "Eswatini"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "SZ",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Eswatini"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "SZ",
+          "office": "Central Statistical Office",
+          "source_name": "Swaziland",
+          "url": "http://www.swazistats.org.sz/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "TC",
+          "latest_observed": "13 April 2023",
+          "next_announced": null,
+          "source_name": "Turks and Caicos Islands"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "TC",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Turks and Caicos Islands"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "TC",
+          "office": "Department of Economic Planning and Statistics",
+          "source_name": "Turks and Caicos Islands",
+          "url": "http://www.depstc.org"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "TD",
+          "latest_observed": "20 May-20 June 2009",
+          "next_announced": "2026",
+          "source_name": "Chad"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "TD",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Chad"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "TD",
+          "office": "Institut National de la Statistique des Etudes Economiques et Demographiques",
+          "source_name": "Chad",
+          "url": "http://www.inseed-tchad.org/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [],
+      "calendar_status": "not_listed",
+      "country_code": "TF",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "French Southern Territories"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "TG",
+          "latest_observed": "23 October 2022",
+          "next_announced": "16 November 2032",
+          "source_name": "Togo"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "TG",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Togo"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "TG",
+          "office": "Direction Generale de la Statistique et de la Comptabilite Nationale",
+          "source_name": "Togo",
+          "url": "http://www.stat-togo.org/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "TH",
+          "latest_observed": "1 Sep.-31 Oct. 2010",
+          "next_announced": "1 April 2025",
+          "source_name": "Thailand"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "TH",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Thailand"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "TH",
+          "office": "National Statistical Office",
+          "source_name": "Thailand",
+          "url": "http://www.nso.go.th"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "TJ",
+          "latest_observed": "1 October 2020",
+          "next_announced": "2030",
+          "source_name": "Tajikistan"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "TJ",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Tajikistan"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "TJ",
+          "office": "State Statistical Committee of Tajikistan",
+          "source_name": "Tajikistan",
+          "url": "http://www.stat.tj/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "TK",
+          "latest_observed": "18 October 2016",
+          "next_announced": "2027",
+          "source_name": "Tokelau"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "TK",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Tokelau"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "TK",
+          "office": "Tokelau: Statistics Unit",
+          "source_name": "Tokelau",
+          "url": "http://www.spc.int/prism/country/tk/stats/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "TL",
+          "latest_observed": "11-25 July 2015",
+          "next_announced": null,
+          "source_name": "Timor-Leste"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "TL",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Timor Leste"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "TL",
+          "office": "Direcç&aacute;o Nacional de Estatistica",
+          "source_name": "Timor Leste",
+          "url": "http://dne.mof.gov.tl/index.htm"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "TM",
+          "latest_observed": "17 December 2022",
+          "next_announced": null,
+          "source_name": "Turkmenistan"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "TM",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Turkmenistan"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "TN",
+          "latest_observed": "1 November 2024",
+          "next_announced": "2034",
+          "source_name": "Tunisia"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "TN",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Tunisia"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "TN",
+          "office": "Institut national de la statistique",
+          "source_name": "Tunisia",
+          "url": "http://www.ins.nat.tn"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "TO",
+          "latest_observed": "30 November 2016",
+          "next_announced": "2026",
+          "source_name": "Tonga"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "TO",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Tonga"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "TO",
+          "office": "Tonga Department of Statistics",
+          "source_name": "Tonga",
+          "url": "http://www.spc.int/prism/Country/TO/stats/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "TR",
+          "latest_observed": "31 December 2021",
+          "next_announced": "31 December 2031",
+          "source_name": "Turkey (4)"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "TR",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Turkey"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "TR",
+          "office": "Turkish Statistical Institute",
+          "source_name": "Turkey",
+          "url": "http://www.turkstat.gov.tr/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "TT",
+          "latest_observed": "9 Jan. - 20 Feb. 2011",
+          "next_announced": null,
+          "source_name": "Trinidad and Tobago"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "TT",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Trinidad and Tobago"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "TT",
+          "office": "Central Statistical Office",
+          "source_name": "Trinidad and Tobago",
+          "url": "http://www.cso.gov.tt/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "TV",
+          "latest_observed": "12 November 2017",
+          "next_announced": "2026",
+          "source_name": "Tuvalu"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "TV",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Tuvalu"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "TV",
+          "office": "Central Statistics Department",
+          "source_name": "Tuvalu",
+          "url": "http://www.spc.int/prism/country/tv/stats/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [],
+      "calendar_status": "not_listed",
+      "country_code": "TW",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Taiwan"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "TZ",
+          "latest_observed": "23 August 2022",
+          "next_announced": "23 August 2032",
+          "source_name": "United Republic of Tanzania"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "TZ",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Tanzania"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "TZ",
+          "office": "National Bureau of Statistics",
+          "source_name": "United Republic of Tanzania",
+          "url": "http://www.nbs.go.tz/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "UA",
+          "latest_observed": "5 December 2001",
+          "next_announced": null,
+          "source_name": "Ukraine"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "UA",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Ukraine"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "UA",
+          "office": "The State Committee of Statistics of Ukraine",
+          "source_name": "Ukraine",
+          "url": "http://www.ukrstat.gov.ua/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "UG",
+          "latest_observed": "10 May 2024",
+          "next_announced": null,
+          "source_name": "Uganda"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "UG",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Uganda"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "UG",
+          "office": "Uganda Bureau of Statistics",
+          "source_name": "Uganda",
+          "url": "http://www.ubos.org/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [],
+      "calendar_status": "not_listed",
+      "country_code": "UM",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "United States Minor Outlying Islands"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "US",
+          "latest_observed": null,
+          "next_announced": "17) (1 April 2030",
+          "source_name": "United States of America"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "US",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "United States"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "US",
+          "office": "Fedstats",
+          "source_name": "United States",
+          "url": "https://fedstats.sites.usa.gov/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "UY",
+          "latest_observed": "30 April 2023",
+          "next_announced": null,
+          "source_name": "Uruguay"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "UY",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Uruguay"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "UY",
+          "office": "Instituto Nacional de Estad&iacute;stica",
+          "source_name": "Uruguay",
+          "url": "http://www.ine.gub.uy/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "UZ",
+          "latest_observed": "15 January 2026",
+          "next_announced": null,
+          "source_name": "Uzbekistan"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "UZ",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Uzbekistan"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "UZ",
+          "office": "State Committee of the Republic of Uzbekistan on Statistics",
+          "source_name": "Uzbekistan",
+          "url": "http://www.stat.uz"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "VA",
+          "latest_observed": "1 January 2021",
+          "next_announced": null,
+          "source_name": "Holy See"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "VA",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Vatican"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "VC",
+          "latest_observed": "16 June 2023",
+          "next_announced": null,
+          "source_name": "St. Vincent and the Grenadines"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "VC",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Saint Vincent and the Grenadines"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "VE",
+          "latest_observed": "22 March 2021",
+          "next_announced": null,
+          "source_name": "Venezuela"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "VE",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Venezuela"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "VE",
+          "office": "Instituto Nacional de Estad&iacute;stica",
+          "source_name": "Venezuela",
+          "url": "http://www.ine.gov.ve/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "VG",
+          "latest_observed": "15 June 2023",
+          "next_announced": null,
+          "source_name": "British Virgin Islands"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "VG",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "British Virgin Islands"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "VI",
+          "latest_observed": "1 April 2020",
+          "next_announced": "1 April 2030",
+          "source_name": "United States Virgin Islands"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "VI",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "U.S. Virgin Islands"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "VN",
+          "latest_observed": "1 April 2019",
+          "next_announced": "2029",
+          "source_name": "Viet Nam"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "VN",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Vietnam"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "VN",
+          "office": "General Statistics Office",
+          "source_name": "Viet Nam",
+          "url": "http://www.gso.gov.vn"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "VU",
+          "latest_observed": "7 November 2016",
+          "next_announced": null,
+          "source_name": "Vanuatu"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "VU",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Vanuatu"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "VU",
+          "office": "Vanuatu National Statistics Office",
+          "source_name": "Vanuatu",
+          "url": "http://www.spc.int/prism/Country/VU/stats/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "WF",
+          "latest_observed": "23 July 2018",
+          "next_announced": null,
+          "source_name": "Wallis and Futuna Islands"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "WF",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Wallis and Futuna"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "WS",
+          "latest_observed": "7 November 2016",
+          "next_announced": "2026",
+          "source_name": "Samoa"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "WS",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Samoa"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "WS",
+          "office": "Samoa Bureau of Statistics",
+          "source_name": "Samoa",
+          "url": "http://www.sbs.gov.ws/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [],
+      "calendar_status": "not_listed",
+      "country_code": "XK",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Kosovo"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "YE",
+          "latest_observed": "16-19 December 2004",
+          "next_announced": null,
+          "source_name": "Yemen"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "YE",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Yemen"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "YT",
+          "latest_observed": "5 Sep.-2 Oct. 2017",
+          "next_announced": null,
+          "source_name": "Mayotte"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "YT",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Mayotte"
+      },
+      "national_statistical_offices": [],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "ZA",
+          "latest_observed": "2 February 2022",
+          "next_announced": "10 October 2031",
+          "source_name": "South Africa"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "ZA",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "South Africa"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "ZA",
+          "office": "Statistics South Africa",
+          "source_name": "South Africa",
+          "url": "http://www.statssa.gov.za"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "ZM",
+          "latest_observed": "18 August 2022",
+          "next_announced": "18 August 2030",
+          "source_name": "Zambia"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "ZM",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Zambia"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "ZM",
+          "office": "Central Statistical Office of Zambia",
+          "source_name": "Zambia",
+          "url": "http://www.zamstats.gov.zm/"
+        }
+      ],
+      "official_releases": []
+    },
+    {
+      "calendar": [
+        {
+          "country_code": "ZW",
+          "latest_observed": "20 April 2022",
+          "next_announced": "2032",
+          "source_name": "Zimbabwe"
+        }
+      ],
+      "calendar_status": "listed",
+      "country_code": "ZW",
+      "global_source": "unsd-census",
+      "label": {
+        "en": "Zimbabwe"
+      },
+      "national_statistical_offices": [
+        {
+          "country_code": "ZW",
+          "office": "ZIMSTAT",
+          "source_name": "Zimbabwe",
+          "url": "http://www.zimstat.co.zw/"
+        }
+      ],
+      "official_releases": []
+    }
+  ],
+  "schema_version": 1,
+  "sources": {
+    "aliases": "census-country-aliases.json",
+    "country_codes": "https://download.geonames.org/export/dump/countryInfo.txt",
+    "unsd-census": "https://unstats.un.org/unsd/demographic-social/census/censusdates/",
+    "unsd-offices": "https://unstats.un.org/home/nso_sites/"
+  },
+  "unmatched_calendar_rows": [],
+  "unmatched_national_offices": []
+}

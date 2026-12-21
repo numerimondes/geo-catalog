@@ -1,0 +1,36 @@
+{
+  "sources": [
+    {
+      "id": "hcp-rgph",
+      "publisher": "Haut-Commissariat au Plan",
+      "url": "https://www.hcp.ma/Population-legale-du-Royaume-du-Maroc-repartie-par-regions-provinces-et-prefectures-et-communes-selon-les-resultats-du_a3974.html",
+      "country_code": "MA",
+      "mirrors": [
+        "https://m.hcp.ma/Population-legale-du-Royaume-du-Maroc-repartie-par-regions-provinces-et-prefectures-et-communes-selon-les-resultats-du_a3974.html"
+      ]
+    },
+    {
+      "id": "unsd-census",
+      "publisher": "UN Statistics Division",
+      "url": "https://unstats.un.org/unsd/demographic-social/census/censusdates/",
+      "country_code": null
+    },
+    {
+      "id": "unsd-offices",
+      "publisher": "UN National Statistical Offices directory",
+      "url": "https://unstats.un.org/home/nso_sites/",
+      "country_code": null
+    }
+  ],
+  "official_releases": [
+    {
+      "country_code": "MA",
+      "metric": "legal_population",
+      "source_id": "hcp-rgph",
+      "reference_date": "2024-09-01",
+      "published_on": "2024-11-07",
+      "population": 36828330,
+      "next_announced": null
+    }
+  ]
+}
