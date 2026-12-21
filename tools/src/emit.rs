@@ -58,6 +58,7 @@ pub fn export(
     locales: &[String],
     snapshot: &str,
     tag: &str,
+    census_reference: Option<&Path>,
 ) -> Result<()> {
     let mut locale_codes = BTreeSet::new();
     let languages: BTreeSet<_> = catalog
@@ -206,10 +207,18 @@ pub fn export(
                 json!({"source":CLDR,"license":"Unicode-3.0","file":metadata(&source.join(name))?}),
             );
         }
+        // Keep the calendar separate from place populations: the figures and
+        // dates belong to a different statistical source and reference period.
+        let mut references = Vec::new();
+        if let Some(path) = census_reference {
+            let target = stage.join("census-countries.json");
+            fs::copy(path, &target)?;
+            references.push(json!({"key":"census-countries","file":metadata(&target)?}));
+        }
         let mut file = BufWriter::new(File::create(stage.join("manifest.json"))?);
         serde_json::to_writer_pretty(
             &mut file,
-            &json!({"schema_version":1,"tag":tag,"snapshot":snapshot,"locales":locales,"datasets":datasets,"sql":sql,"sources":sources,
+            &json!({"schema_version":1,"tag":tag,"snapshot":snapshot,"locales":locales,"datasets":datasets,"sql":sql,"references":references,"sources":sources,
                 "relationships":{
                     "continents.world_id":"worlds.id","countries.continent_code":"continents.code",
                     "regions.country_code":"countries.code","cities.country_code":"countries.code",
@@ -394,16 +403,24 @@ fn hex(data: &[u8]) -> String {
     out
 }
 
-/// Select only manifest-listed artifacts, never arbitrary files in the repository.
+/// Select only manifest-listed artifacts and verify their export-time identity.
+/// This catches stale/modified assets before preview or upload; it does not sign them.
 pub fn release_files(dir: &Path) -> Result<(String, Vec<PathBuf>)> {
     let manifest = dir.join("manifest.json");
     let data: Value = serde_json::from_reader(File::open(&manifest)?)?;
+    if data["schema_version"] != 1 {
+        return Err(io::Error::other("Unsupported release manifest schema").into());
+    }
     let tag = data["tag"]
         .as_str()
         .ok_or_else(|| io::Error::other("Missing tag"))?
         .to_owned();
     let mut files = vec![manifest];
-    for list in ["datasets", "sql"] {
+    let mut seen = BTreeSet::from(["manifest.json"]);
+    for list in ["datasets", "sql", "references"] {
+        if list == "references" && data[list].is_null() {
+            continue;
+        }
         for asset in data[list]
             .as_array()
             .ok_or_else(|| io::Error::other("Missing exports"))?
@@ -414,9 +431,18 @@ pub fn release_files(dir: &Path) -> Result<(String, Vec<PathBuf>)> {
             if Path::new(name).file_name().and_then(|v| v.to_str()) != Some(name) {
                 return Err(io::Error::other("Invalid artifact path").into());
             }
+            if !seen.insert(name) {
+                return Err(io::Error::other(format!("Duplicate artifact {name}")).into());
+            }
             let file = dir.join(name);
-            if !file.is_file() {
-                return Err(io::Error::other(format!("Missing {}", file.display())).into());
+            let actual = metadata(&file)?;
+            if actual["bytes"] != asset["file"]["bytes"]
+                || actual["sha256"] != asset["file"]["sha256"]
+            {
+                return Err(io::Error::other(format!(
+                    "Artifact no longer matches the manifest: {name}"
+                ))
+                .into());
             }
             files.push(file);
         }

@@ -189,3 +189,90 @@ fn finish(audit: Audit) -> Result<()> {
         Err(io::Error::other("Strict mode blocked this operation: required data is missing").into())
     }
 }
+
+#[derive(serde::Deserialize)]
+struct Place {
+    #[serde(default)]
+    id: Option<i64>,
+    #[serde(default)]
+    code: Option<String>,
+    #[serde(default)]
+    country_code: Option<String>,
+    #[serde(default)]
+    region_id: Option<i64>,
+    label: std::collections::BTreeMap<String, String>,
+}
+
+/// The TBR location-selector contract is narrower than complete demographic
+/// publication: it requires a real display label and stable parent keys, not
+/// translations in every language or a population figure. A null region means
+/// the source did not link that city to an admin-1 subdivision.
+pub fn recruitment(path: &Path) -> Result<()> {
+    use std::collections::{BTreeMap, BTreeSet};
+    let manifest: Value = serde_json::from_reader(File::open(path.join("manifest.json"))?)?;
+    let mut audit = Audit::default();
+    let mut countries = BTreeSet::new();
+    let mut regions = BTreeMap::new();
+    let mut cities = BTreeSet::new();
+    for name in ["countries", "regions", "cities"] {
+        let rows: Vec<Place> = serde_json::from_reader(io::BufReader::new(File::open(
+            path.join(format!("{name}.json")),
+        )?))?;
+        let declared = manifest["datasets"]
+            .as_array()
+            .and_then(|assets| assets.iter().find(|asset| asset["key"] == name))
+            .and_then(|asset| asset["rows"].as_u64());
+        if rows.is_empty() || declared != Some(rows.len() as u64) {
+            audit.blocking.push(Gap {
+                dataset: name,
+                key: "*".into(),
+                fields: vec!["manifest.rows".into()],
+            });
+        }
+        for row in &rows {
+            let mut fields = Vec::new();
+            if !row.label.values().any(|s| !s.trim().is_empty()) {
+                fields.push("source_label".into());
+            }
+            let mut key = row.id.map_or_else(|| "null".into(), |id| id.to_string());
+            if name == "countries" {
+                key = row.code.as_deref().unwrap_or("null").to_owned();
+                if key.len() != 2
+                    || !key.bytes().all(|b| b.is_ascii_uppercase())
+                    || !countries.insert(key.clone())
+                {
+                    fields.push("code".into());
+                }
+            } else {
+                let cc = row.country_code.as_deref().unwrap_or_default();
+                if !countries.contains(cc) {
+                    fields.push("country_code".into());
+                }
+                let id = row.id.unwrap_or_default();
+                let unique = if name == "regions" {
+                    regions.insert(id, cc.to_owned()).is_none()
+                } else {
+                    cities.insert(id)
+                };
+                if id <= 0 || !unique {
+                    fields.push("id".into());
+                }
+                if name == "cities"
+                    && row
+                        .region_id
+                        .is_some_and(|id| regions.get(&id).map(String::as_str) != Some(cc))
+                {
+                    fields.push("region_id".into());
+                }
+            }
+            if !fields.is_empty() {
+                audit.blocking.push(Gap {
+                    dataset: name,
+                    key,
+                    fields,
+                });
+            }
+        }
+    }
+    finish(audit)
+}

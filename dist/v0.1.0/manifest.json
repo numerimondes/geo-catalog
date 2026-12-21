@@ -1,0 +1,324 @@
+{
+  "datasets": [
+    {
+      "file": {
+        "bytes": 98,
+        "path": "worlds.json",
+        "sha256": "0d69748206b7ea31246fbe10f6825192d3c60a9a21e96d69757542b17011c943"
+      },
+      "key": "worlds",
+      "label": {
+        "ar": "العوالم",
+        "en": "Worlds",
+        "es": "Mundos",
+        "fr": "Mondes",
+        "he": "עולמות"
+      },
+      "label_coverage": {
+        "ar": 1,
+        "en": 1,
+        "fr": 1,
+        "he": 1
+      },
+      "rows": 1
+    },
+    {
+      "file": {
+        "bytes": 941,
+        "path": "continents.json",
+        "sha256": "ae14df153394223d945b5791ebabc4ac888d2c7a8eee5f7b5002bfa9cee724cf"
+      },
+      "key": "continents",
+      "label": {
+        "ar": "القارات",
+        "en": "Continents",
+        "es": "Continentes",
+        "fr": "Continents",
+        "he": "יבשות"
+      },
+      "label_coverage": {
+        "ar": 7,
+        "en": 7,
+        "fr": 7,
+        "he": 7
+      },
+      "rows": 7
+    },
+    {
+      "file": {
+        "bytes": 47340,
+        "path": "countries.json",
+        "sha256": "b318847a01568bb7dac93a658467b53ac5257179f8b7e689a6f1b9f499c9407c"
+      },
+      "key": "countries",
+      "label": {
+        "ar": "البلدان والأقاليم",
+        "en": "Countries and territories",
+        "es": "Países y territorios",
+        "fr": "Pays et territoires",
+        "he": "מדינות וטריטוריות"
+      },
+      "label_coverage": {
+        "ar": 252,
+        "en": 252,
+        "es": 252,
+        "fr": 252,
+        "he": 250
+      },
+      "rows": 252
+    },
+    {
+      "file": {
+        "bytes": 625909,
+        "path": "regions.json",
+        "sha256": "01c6898b4eab15e1ae563e985267cf795e3a2c1b1baae4216d0e9327b14df1e1"
+      },
+      "key": "regions",
+      "label": {
+        "ar": "المناطق",
+        "en": "Regions",
+        "es": "Regiones",
+        "fr": "Régions",
+        "he": "אזורים"
+      },
+      "label_coverage": {
+        "ar": 2250,
+        "en": 3373,
+        "es": 3216,
+        "fr": 3215,
+        "he": 1297,
+        "und": 3803
+      },
+      "rows": 3803
+    },
+    {
+      "file": {
+        "bytes": 36658091,
+        "path": "cities.json",
+        "sha256": "2abbc10bb64b5653b3211c3df4490a49a6aaa88d429fe854bad4bcb686ddec3b"
+      },
+      "key": "cities",
+      "label": {
+        "ar": "المدن",
+        "en": "Cities",
+        "es": "Ciudades",
+        "fr": "Villes",
+        "he": "ערים"
+      },
+      "label_coverage": {
+        "ar": 22851,
+        "en": 48134,
+        "es": 27781,
+        "fr": 30323,
+        "he": 5678,
+        "und": 237864
+      },
+      "rows": 237864
+    },
+    {
+      "file": {
+        "bytes": 963965,
+        "path": "languages.json",
+        "sha256": "05caf17ee93bec368a4fb86c5722b983d7491eb6a20119b3a5d30ed81e37c0be"
+      },
+      "key": "languages",
+      "label": {
+        "ar": "اللغات",
+        "en": "Languages",
+        "es": "Idiomas",
+        "fr": "Langues",
+        "he": "שפות"
+      },
+      "label_coverage": {
+        "ar": 550,
+        "en": 7859,
+        "es": 550,
+        "fr": 627,
+        "he": 553
+      },
+      "rows": 7859
+    },
+    {
+      "file": {
+        "bytes": 220,
+        "path": "label_locales.json",
+        "sha256": "044cc32da799e200687972db3ccd3b3fd6f582cf805c08c23187cd3050d6e0ed"
+      },
+      "key": "label_locales",
+      "label": {
+        "ar": "لغات التسميات",
+        "en": "Label locales",
+        "es": "Idiomas de etiquetas",
+        "fr": "Langues des libellés",
+        "he": "שפות תוויות"
+      },
+      "label_coverage": {},
+      "rows": 6
+    }
+  ],
+  "locales": [
+    "ar",
+    "en",
+    "es",
+    "fr",
+    "he"
+  ],
+  "references": [
+    {
+      "file": {
+        "bytes": 147816,
+        "path": "census-countries.json",
+        "sha256": "20b46745f122cff6d97796a6b14e0b6caecaabb358b1cf68e399c6ccb28d4651"
+      },
+      "key": "census-countries"
+    }
+  ],
+  "relationships": {
+    "*.label.*": "label_locales.code",
+    "cities.country_code": "countries.code",
+    "cities.region_id": "regions.id",
+    "continents.world_id": "worlds.id",
+    "countries.continent_code": "continents.code",
+    "label_locales.language_code": "languages.code",
+    "regions.country_code": "countries.code"
+  },
+  "schema_version": 1,
+  "snapshot": "2026-12-20",
+  "sources": [
+    {
+      "file": {
+        "bytes": 32112,
+        "path": "countryInfo.txt",
+        "sha256": "79f8f59ea01cbb40438bf1856dd6c2ff201f03f8fc72d0530b2646aaf603ef04"
+      },
+      "license": "CC-BY-4.0",
+      "source": "https://download.geonames.org/export/dump/countryInfo.txt"
+    },
+    {
+      "file": {
+        "bytes": 149456,
+        "path": "admin1CodesASCII.txt",
+        "sha256": "f8f097f17c62ce2d751a235be3cae5ca5d099c5794d8eab3afb0385f08f05813"
+      },
+      "license": "CC-BY-4.0",
+      "source": "https://download.geonames.org/export/dump/admin1CodesASCII.txt"
+    },
+    {
+      "file": {
+        "bytes": 13960320,
+        "path": "cities500.zip",
+        "sha256": "6f1e2ca9bcf9a060af8343b43cd241f7a8c509aa11d4509d286e4f6daee1e4e0"
+      },
+      "license": "CC-BY-4.0",
+      "source": "https://download.geonames.org/export/dump/cities500.zip"
+    },
+    {
+      "file": {
+        "bytes": 205228269,
+        "path": "alternateNamesV2.zip",
+        "sha256": "422d29177f74702b4089f6a74b243da1649e394d0a849ad139ddbb21a2c4810d"
+      },
+      "license": "CC-BY-4.0",
+      "source": "https://download.geonames.org/export/dump/alternateNamesV2.zip"
+    },
+    {
+      "file": {
+        "bytes": 2486351,
+        "path": "glottolog-languages.csv",
+        "sha256": "ecadbfd440f3d0c28182f676b7e49c6e38fd3d40774c7ae3d90bf28ca137fe90"
+      },
+      "license": "CC-BY-4.0",
+      "source": "https://github.com/glottolog/glottolog-cldf/tree/master/cldf"
+    },
+    {
+      "file": {
+        "bytes": 23387449,
+        "path": "glottolog-values.csv",
+        "sha256": "f7f39813ed2ff80f71172a1f962b7ac19fb5306ac8aea55af168ad1219e330d7"
+      },
+      "license": "CC-BY-4.0",
+      "source": "https://github.com/glottolog/glottolog-cldf/tree/master/cldf"
+    },
+    {
+      "file": {
+        "bytes": 394861,
+        "path": "cldr-supplementalData.xml",
+        "sha256": "90f77206670e9a2d8819fbe5d97e0b0a803560d4ba6ed810d52d44d8c462fe18"
+      },
+      "license": "Unicode-3.0",
+      "source": "https://github.com/unicode-org/cldr/tree/main/common"
+    },
+    {
+      "file": {
+        "bytes": 731318,
+        "path": "cldr-ar.xml",
+        "sha256": "68258620324e96ce3c219598c7676db3f1e97cd45a8dbf21250c8df8822be94c"
+      },
+      "license": "Unicode-3.0",
+      "source": "https://github.com/unicode-org/cldr/tree/main/common"
+    },
+    {
+      "file": {
+        "bytes": 486208,
+        "path": "cldr-en.xml",
+        "sha256": "c9285193492b40640de4a895f58c714ec89f3102000938976f1c942ebf9f195f"
+      },
+      "license": "Unicode-3.0",
+      "source": "https://github.com/unicode-org/cldr/tree/main/common"
+    },
+    {
+      "file": {
+        "bytes": 499185,
+        "path": "cldr-es.xml",
+        "sha256": "85eb95dea0f020b13f7f615b09c86ebe568d71fd71f59c3720e23a65b9cddf50"
+      },
+      "license": "Unicode-3.0",
+      "source": "https://github.com/unicode-org/cldr/tree/main/common"
+    },
+    {
+      "file": {
+        "bytes": 587773,
+        "path": "cldr-fr.xml",
+        "sha256": "7aa6b2f783d3223fb7e8fd1b4e0f3782d9731f2f91f829e93747e20ac7b3c268"
+      },
+      "license": "Unicode-3.0",
+      "source": "https://github.com/unicode-org/cldr/tree/main/common"
+    },
+    {
+      "file": {
+        "bytes": 656335,
+        "path": "cldr-he.xml",
+        "sha256": "751c06b1d548f2f12db869efb96a8c01feadf9961740f8c2e1922240ca52bfad"
+      },
+      "license": "Unicode-3.0",
+      "source": "https://github.com/unicode-org/cldr/tree/main/common"
+    }
+  ],
+  "sql": [
+    {
+      "engine": "postgresql",
+      "file": {
+        "bytes": 48714898,
+        "path": "postgresql.sql",
+        "sha256": "d60980db6eec7b87ea8583780a21fc7a1f203e974c7a48d1e5a630c04d060118"
+      }
+    },
+    {
+      "engine": "sqlite",
+      "file": {
+        "bytes": 36518886,
+        "path": "sqlite.sql",
+        "sha256": "7c2f15af7c06647c191374f14b745f22e8f9202844bcb5380f9114381d7f2ac5"
+      }
+    },
+    {
+      "engine": "mysql",
+      "file": {
+        "bytes": 41196530,
+        "path": "mysql.sql",
+        "sha256": "1f5c24e32a2f1607b53175880f4650759e143feb9a36cb0d64303bf4e2910bb3"
+      }
+    }
+  ],
+  "tag": "v0.1.0"
+}

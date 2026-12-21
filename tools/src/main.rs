@@ -16,7 +16,7 @@ use std::{
 
 const HELP: &str = "Geo Catalog\n\
   ./platform.sh export --source sources --snapshot YYYY-MM-DD --tag v0.1.0 [--langs en,fr,ar,es,he] [--strict]\n\
-  ./platform.sh release --tag v0.1.0 [--strict] [--publish [--yes | -i]]\n\
+  ./platform.sh release --tag v0.1.0 [--strict [--profile tbr]] [--publish [--yes | -i]]\n\
 Release previews by default; --publish requires an existing remote tag. Both accept --out.";
 
 fn main() -> ExitCode {
@@ -69,7 +69,7 @@ fn run() -> Result<()> {
         }
         if !matches!(
             flag.as_str(),
-            "--tag" | "--out" | "--source" | "--snapshot" | "--langs"
+            "--tag" | "--out" | "--source" | "--snapshot" | "--langs" | "--profile"
         ) {
             return Err(io::Error::other(format!("Unknown option {flag}")).into());
         }
@@ -87,6 +87,10 @@ fn run() -> Result<()> {
             .map(String::as_str)
             .ok_or_else(|| io::Error::other(format!("Expected {key}")))
     };
+    let profile = options.get("--profile").map(String::as_str);
+    if profile.is_some() && (profile != Some("tbr") || !strict || op != "release") {
+        return Err(io::Error::other("Use --profile tbr only with release --strict").into());
+    }
     let tag = need("--tag")?;
     terminal::validate_tag(tag)?;
     let out = PathBuf::from(options.get("--out").map(String::as_str).unwrap_or("dist"));
@@ -122,7 +126,15 @@ fn run() -> Result<()> {
             if strict {
                 quality::export(&catalog, &locales)?;
             }
-            emit::export(catalog, &source, &out, &locales, stamp, tag)?;
+            emit::export(
+                catalog,
+                &source,
+                &out,
+                &locales,
+                stamp,
+                tag,
+                Some(&census_index::data_file("census-countries.json")),
+            )?;
             println!("[OK]  Export complete");
         }
         "release" => {
@@ -131,7 +143,11 @@ fn run() -> Result<()> {
                 return Err(io::Error::other("Manifest and requested tag differ").into());
             }
             if strict {
-                quality::release(&out.join(tag))?;
+                if profile == Some("tbr") {
+                    quality::recruitment(&out.join(tag))?;
+                } else {
+                    quality::release(&out.join(tag))?;
+                }
             }
             terminal::heading("Release assets");
             println!("  Version  {tag}");
