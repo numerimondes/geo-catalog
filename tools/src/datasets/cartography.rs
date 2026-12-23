@@ -7,30 +7,36 @@ use sha2::{Digest, Sha256};
 use std::{collections::BTreeSet, fs, io, path::Path};
 
 pub const VERSION: &str = "5.1.1";
-pub const SCALE: u64 = 110_000_000;
+pub const SCALE: u64 = 10_000_000;
+pub const MARINE_SCALE: u64 = 50_000_000;
 pub const BASE: &str =
     "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.1/geojson/";
 pub const LICENSE: &str = "https://www.naturalearthdata.com/about/terms-of-use/";
-pub const SOURCES: [(&str, &str, &str); 4] = [
+pub const SOURCES: [(&str, &str, &str); 5] = [
     (
-        "ne_110m_coastline.geojson",
-        "851f581ff5ffb844deed8ae1a9ce22e3c4bb3d74fa342cadb5d8e39b41ae7c3c",
+        "ne_10m_coastline.geojson",
+        "6f75ae0e0de157b14946e2255eb1f5486d9a13819032e26d4610852d296788f6",
         "coastline",
     ),
     (
-        "ne_110m_admin_0_boundary_lines_land.geojson",
-        "d42479fd79552cca4eec7f85fcdca717a790d29ff06be7676f1af0568c6d3f7c",
+        "ne_10m_admin_0_boundary_lines_land.geojson",
+        "74d9c16229c095fde65943a9919e337682f044bcebccb120764f38edf3b70f4a",
         "boundary",
     ),
     (
-        "ne_110m_admin_0_countries.geojson",
-        "6866c877d39cba9c357620878839b336d569f8c662d3cfab4cb1dbe2d39c977f",
+        "ne_10m_admin_0_countries.geojson",
+        "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
         "territory",
     ),
     (
-        "ne_110m_geography_marine_polys.geojson",
-        "b9c3f7f557d0ff5217906adc82b66ecdac14aa7438df7e518cf6675d037bceb8",
+        "ne_50m_geography_marine_polys.geojson",
+        "6fe58083e0cc5c7fad9e396970e28a8580bbd8770cfa4d1d7b5a34423e912f97",
         "marine",
+    ),
+    (
+        "ne_10m_geography_regions_polys.geojson",
+        "b7b26e50ea917d3696aec87f932def2bf5f890f5770e441d59c162c6f4c92a77",
+        "island",
     ),
 ];
 
@@ -83,12 +89,22 @@ pub fn valid_row(row: &Value, marine: bool) -> bool {
     let kind = row["kind"].as_str().unwrap_or_default();
     let shape = row["geometry"]["type"].as_str().unwrap_or_default();
     row["source_version"] == VERSION
-        && row["scale_denominator"] == SCALE
+        && row["scale_denominator"] == if marine { MARINE_SCALE } else { SCALE }
         && row["source"].as_str().is_some_and(|s| s.starts_with(BASE))
         && valid_geometry(&row["geometry"])
         && if marine {
-            matches!(kind, "ocean" | "sea" | "bay" | "gulf")
-                && matches!(shape, "Polygon" | "MultiPolygon")
+            matches!(
+                kind,
+                "ocean"
+                    | "sea"
+                    | "bay"
+                    | "gulf"
+                    | "strait"
+                    | "channel"
+                    | "reef"
+                    | "sound"
+                    | "river"
+            ) && matches!(shape, "Polygon" | "MultiPolygon")
                 && row["name"].as_str().is_some_and(|s| !s.is_empty())
         } else if kind == "territory" {
             matches!(shape, "Polygon" | "MultiPolygon")
@@ -100,15 +116,30 @@ pub fn valid_row(row: &Value, marine: bool) -> bool {
         }
 }
 
+pub fn valid_island_row(row: &Value) -> bool {
+    matches!(row["kind"].as_str(), Some("island" | "island_group"))
+        && row["source_version"] == VERSION
+        && row["scale_denominator"] == SCALE
+        && row["source"].as_str().is_some_and(|s| s.starts_with(BASE))
+        && row["name"].as_str().is_some_and(|s| !s.is_empty())
+        && matches!(
+            row["geometry"]["type"].as_str(),
+            Some("Polygon" | "MultiPolygon")
+        )
+        && valid_geometry(&row["geometry"])
+}
+
 pub struct Cartography {
     pub boundaries: Vec<Value>,
     pub marine: Vec<Value>,
+    pub islands: Vec<Value>,
 }
 pub fn read(source: &Path, countries: &[Country]) -> Result<Cartography> {
     let codes: BTreeSet<_> = countries.iter().map(|r| r.code.as_str()).collect();
     let mut result = Cartography {
         boundaries: Vec::new(),
         marine: Vec::new(),
+        islands: Vec::new(),
     };
     for (file, expected, kind) in SOURCES {
         let bytes = fs::read(source.join(file))?;
@@ -128,6 +159,9 @@ pub fn read(source: &Path, countries: &[Country]) -> Result<Cartography> {
                 .as_str()
                 .or_else(|| props["featurecla"].as_str())
                 .unwrap_or(kind);
+            if kind == "island" && !matches!(classification, "Island" | "Island group") {
+                continue;
+            }
             let source_id = props["NE_ID"].as_u64().or_else(|| props["ne_id"].as_u64());
             // Natural Earth can reuse a feature ID across segments. The geometry
             // digest disambiguates those segments without relying on row order.
@@ -139,11 +173,29 @@ pub fn read(source: &Path, countries: &[Country]) -> Result<Cartography> {
                 digest
             );
             let url = format!("{BASE}{file}");
-            if kind == "marine" {
-                let name = props["name"]
+            if kind == "island" {
+                let name = props["NAME_EN"]
                     .as_str()
+                    .filter(|s| !s.trim().is_empty())
+                    .or_else(|| props["NAME"].as_str())
+                    .ok_or_else(|| io::Error::other("Island missing name"))?;
+                let kind = if classification == "Island" {
+                    "island"
+                } else {
+                    "island_group"
+                };
+                let row = json!({"id":id,"kind":kind,"name":name,"source_feature_id":source_id,"source_version":VERSION,"scale_denominator":SCALE,"source":url,"geometry":geometry});
+                if !valid_island_row(&row) {
+                    return Err(io::Error::other(format!("Invalid island: {id}")).into());
+                }
+                result.islands.push(row);
+            } else if kind == "marine" {
+                let name = props["name_en"]
+                    .as_str()
+                    .filter(|name| !name.trim().is_empty())
+                    .or_else(|| props["name"].as_str())
                     .ok_or_else(|| io::Error::other("Marine feature missing name"))?;
-                let row = json!({"id":id,"kind":classification,"name":name,"source_feature_id":source_id,"source_version":VERSION,"scale_denominator":SCALE,"source":url,"geometry":geometry});
+                let row = json!({"id":id,"kind":classification,"name":name,"source_feature_id":source_id,"source_version":VERSION,"scale_denominator":MARINE_SCALE,"source":url,"geometry":geometry});
                 if !valid_row(&row, true) {
                     return Err(io::Error::other(format!("Invalid marine feature: {id}")).into());
                 }

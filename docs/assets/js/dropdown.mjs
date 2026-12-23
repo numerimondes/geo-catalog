@@ -47,13 +47,22 @@ export function createDropdown(root, { label, placeholder, onChange, multiple = 
   }
   const search=document.createElement("input");
   search.type="search";search.className="control dropdown-search";search.placeholder="Search "+label.toLowerCase();search.setAttribute("aria-label",search.placeholder);
+  // Keep the search field mounted while filtering options: replacing it
+  // during keystrokes breaks composition and focus in some browsers.
+  const optionList=document.createElement("div");
+  optionList.className="dropdown-options";
   search.addEventListener("input",renderOptions);
+  if(searchable)menu.append(search);
+  if(multiple){
+    const clear=document.createElement("button");clear.type="button";
+    clear.className="dropdown-option";clear.textContent="Clear selection";
+    clear.addEventListener("click",()=>{setValue([]);onChange([]);});
+    menu.append(clear);
+  }
+  menu.append(optionList);
   function setOptions(next){ options=next;renderOptions(); }
   function renderOptions() {
-    const hadFocus=document.activeElement===search;
-    menu.replaceChildren();
-    if(searchable) menu.append(search);
-    if(multiple){const clear=document.createElement("button");clear.type="button";clear.className="dropdown-option";clear.textContent="Clear selection";clear.addEventListener("click",()=>{setValue([]);onChange([]);});menu.append(clear);}
+    optionList.replaceChildren();
     let group;
     const text=search.value.trim().toLowerCase();
     let matches=options.filter(o=>!text||o.label.toLowerCase().includes(text)||String(o.value).toLowerCase().includes(text));
@@ -63,7 +72,7 @@ export function createDropdown(root, { label, placeholder, onChange, multiple = 
         const title = document.createElement("div");
         title.className = "dropdown-group";
         title.textContent = option.group;
-        menu.append(title);
+        optionList.append(title);
       }
       group = option.group;
       const item = document.createElement("button");
@@ -71,16 +80,21 @@ export function createDropdown(root, { label, placeholder, onChange, multiple = 
       item.className = "dropdown-option";
       item.dataset.value = option.value;
       item.setAttribute("role", "option");
-      item.textContent = option.label;
-      if(multiple)item.classList.add("dropdown-multiple-option");
+      if(multiple){
+        item.classList.add("dropdown-multiple-option");
+        const text=document.createElement("span");text.textContent=option.label;
+        const check=document.createElement("span");check.className="dropdown-check";
+        check.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8 3 3 6-6"/></svg>';
+        item.append(text,check);
+      }else item.textContent=option.label;
       item.addEventListener("click", () => {
         if(multiple){setValue(value.includes(option.value)?value.filter(v=>v!==option.value):[...value,option.value]);onChange([...value]);}
         else {setValue(option.value);close(true);onChange(option.value);}
       });
-      menu.append(item);
+      optionList.append(item);
     }
     setValue(value);
-    if(hadFocus)search.focus({preventScroll:true});
+
   }
   function setDisabled(next) {
     disabled = next;

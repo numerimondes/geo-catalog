@@ -9,8 +9,11 @@ import {
   formatCollapsibles,
   scrollToSection,
 } from "{{asset:assets/js/collapsible.mjs}}";
+import { configureMath, renderMath } from "{{asset:assets/js/math.mjs}}";
 import { expandTabs, formatTabs } from "{{asset:assets/js/tabs.mjs}}";
 import { resolveSiteRoot, routeFromAddress, pageAddress } from "{{asset:assets/js/router.mjs}}";
+
+configureMath(marked);
 
 const payload = JSON.parse(
   document.querySelector("#documentation-data").textContent,
@@ -497,6 +500,7 @@ function decorate(doc) {
   formatCollapsibles(article);
   formatTabs(article);
   formatCallouts(article);
+  void renderMath(article).catch(error=>console.warn("Math rendering:",error.message));
   if (doc.id === "awesome") showAwesome();
   buildToc(doc.id);
   wrapTables();

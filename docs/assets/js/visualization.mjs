@@ -1,5 +1,5 @@
 import {heatField,heatPixels} from "{{asset:assets/js/map-heatmap.mjs}}";
-import {coastlines as fallbackCoastlines,boundaries as fallbackBoundaries,disputedBoundaries as fallbackDisputed,territoryPolygons as fallbackTerritories,marinePolygons,buildTerritoryIndex} from "{{asset:assets/js/map-boundaries.mjs}}";
+import {loadCartographyFallback,buildTerritoryIndex} from "{{asset:assets/js/map-boundaries.mjs}}";
 import {buildSpatialIndex} from "{{asset:assets/js/map-index.mjs}}";
 // Interactive geographic and dataset explorer. A deliberate preparation step
 // fetches the release bundle only once; IndexedDB keeps it by version and digest.
@@ -360,13 +360,17 @@ function createMap(root, data, createDropdown, mapOptions = {}) {
     langsByCode = new Map(languages.map((row) => [row.code, row]));
   // Prefer the verified versioned release data. Older snapshots retain the pinned fallback.
   const cartography=data.geographic_boundaries;
+  const fallback=mapOptions.fallback||{};
   const lines=kind=>cartography.filter(r=>r.kind===kind).flatMap(r=>r.geometry.type==="MultiLineString"?r.geometry.coordinates:[r.geometry.coordinates]);
-  const coastlines=cartography?lines("coastline"):fallbackCoastlines;
-  const boundaries=cartography?lines("boundary"):fallbackBoundaries;
-  const disputedBoundaries=cartography?lines("disputed_boundary"):fallbackDisputed;
-  const territoryPolygons=cartography?cartography.filter(r=>r.kind==="territory"):fallbackTerritories;
-  const waters=data.marine_areas||marinePolygons;
+  const coastlines=cartography?lines("coastline"):fallback.coastlines;
+  const boundaries=cartography?lines("boundary"):fallback.boundaries;
+  const disputedBoundaries=cartography?lines("disputed_boundary"):fallback.disputedBoundaries;
+  const territoryPolygons=cartography?cartography.filter(r=>r.kind==="territory"):fallback.territories;
+  const waters=data.marine_areas||fallback.marineAreas;
   const marineById=new Map(waters.map(r=>[r.id,r]));
+  const islandRows=data.islands||fallback.islands||[];
+  const islandById=new Map(islandRows.map(r=>[r.id,r]));
+  const islandIndex=buildTerritoryIndex(islandRows.map(r=>({country_code:r.id,geometry:r.geometry})));
   const marineIndex=buildTerritoryIndex(waters.map(r=>({country_code:r.id,geometry:r.geometry})));
   const territoryIndex=buildTerritoryIndex(territoryPolygons);
   const citiesByCountry = group(cities, "country_code"),
@@ -589,7 +593,7 @@ function createMap(root, data, createDropdown, mapOptions = {}) {
       const item = el("span", key, "viz-layer-key");
       const swatch = el("i"); swatch.style.background = color; item.prepend(swatch); legend.append(item);
     }
-    legend.append(el("span", " Low-zoom points are grouped; symbol sizes are relative to the visible cities. Language, currency and domain overlays indicate territory-level associations only, not city-level usage. Basemap: Natural Earth v5.1.1, 1:110m (public domain; dashed disputed boundaries)."));
+    legend.append(el("span", " Low-zoom points are grouped; symbol sizes are relative to the visible cities. Language, currency and domain overlays indicate territory-level associations only, not city-level usage. Basemap: Natural Earth v5.1.1; land 1:10m, marine areas 1:50m (public domain; dashed disputed boundaries)."));
     stats.textContent = number(visible.length) + " cities · " + number(new Set(visible.map(e=>e.city.country_code)).size) + " territories";
     inspect();
     schedule();
@@ -641,9 +645,9 @@ function createMap(root, data, createDropdown, mapOptions = {}) {
     const style = getComputedStyle(document.documentElement);
     // Ocean background and land polygons make the geographical surface explicit.
     ctx.fillStyle=style.getPropertyValue("--map-ocean");ctx.fillRect(0,0,d.w,d.h);
-    ctx.fillStyle=style.getPropertyValue("--map-land");ctx.beginPath();
-    for(const feature of territoryPolygons){const polygons=feature.geometry.type==="Polygon"?[feature.geometry.coordinates]:feature.geometry.coordinates;for(const rings of polygons)for(const ring of rings){let first=true;for(const [lon,lat] of ring){const x=d.w/2+panX+lon*d.k,y=d.h/2+panY-lat*d.k;if(first)ctx.moveTo(x,y);else ctx.lineTo(x,y);first=false;}ctx.closePath();}}
-    ctx.fill("evenodd");
+    ctx.fillStyle=style.getPropertyValue("--map-land");const landPath=new Path2D();
+    for(const feature of territoryPolygons){const polygons=feature.geometry.type==="Polygon"?[feature.geometry.coordinates]:feature.geometry.coordinates;for(const rings of polygons)for(const ring of rings){let first=true;for(const [lon,lat] of ring){const x=d.w/2+panX+lon*d.k,y=d.h/2+panY-lat*d.k;if(first)landPath.moveTo(x,y);else landPath.lineTo(x,y);first=false;}landPath.closePath();}}
+    ctx.fill(landPath,"evenodd");
     ctx.strokeStyle = style.getPropertyValue("--line");
     ctx.lineWidth = 0.7;
     ctx.beginPath();
@@ -700,7 +704,7 @@ function createMap(root, data, createDropdown, mapOptions = {}) {
         populationLegend.append(el("strong","City population:"));
         for(let i=0;i<populationBounds.length;i++){const from=populationBounds[i],to=populationBounds[i+1];const text=to?number(from)+"–<"+number(to):number(from)+"+";const item=el("span",text,"viz-layer-key");const swatch=el("i");swatch.style.background=populationColors[i];item.prepend(swatch);populationLegend.append(item);}
       }else{
-        populationLegend.append(el("strong",mode==="city-heat"?"City record density:":"Recorded city population intensity:"),el("span","Low"),el("span",undefined,"viz-heat-gradient"),el("span","High"),el("small","Relative to current viewport; not a population-per-area estimate."));
+        populationLegend.append(el("strong",mode==="city-heat"?"City record density:":"Recorded city population intensity:"),el("span","Low"),el("span",undefined,"viz-heat-gradient "+(mode==="population-heat"?"heat-population":"heat-density")),el("span","High"),el("small","Relative to current viewport; clipped to generalized land. Not a population-per-area estimate."));
       }
     }
     function populationColor(pop){let i=populationBounds.length-1;while(i>0&&pop<populationBounds[i])i--;return populationColors[i];}
@@ -711,8 +715,11 @@ function createMap(root, data, createDropdown, mapOptions = {}) {
     if(layers.has("cities")&&mode!=="points"){
       const field=heatField(points,mode,{...d,panX,panY});
       heatCanvas.width=field.width;heatCanvas.height=field.height;
-      const heat=heatCanvas.getContext("2d");heat.putImageData(new ImageData(heatPixels(field),field.width,field.height),0,0);
-      ctx.imageSmoothingEnabled=true;ctx.drawImage(heatCanvas,0,0,d.w,d.h);
+      const heat=heatCanvas.getContext("2d");heat.putImageData(new ImageData(heatPixels(field,mode),field.width,field.height),0,0);
+      // The land path is the actual Natural Earth geometry. Never smear
+      // a land-based city intensity surface into the surrounding ocean.
+      ctx.save();ctx.clip(landPath,"evenodd");ctx.imageSmoothingEnabled=true;ctx.drawImage(heatCanvas,0,0,d.w,d.h);ctx.restore();
+      ctx.strokeStyle=style.getPropertyValue("--muted");ctx.globalAlpha=.65;ctx.lineWidth=.8;drawLines(coastlines,false);drawLines(boundaries,false);drawLines(disputedBoundaries,true);ctx.globalAlpha=1;
     }else if(layers.has("cities")){
       const groups=populationColors.map(()=>[]);
       for(const point of points){
@@ -856,7 +863,7 @@ function createMap(root, data, createDropdown, mapOptions = {}) {
     inspector.replaceChildren();
     sourceTooltip.hidden=true;
     const water=marineById.get(selectedMarine);
-    if(!code&&water){inspector.append(el("h3",water.name),el("p",water.kind+" · Natural Earth v5.1.1"),el("p","Named marine geographic area, not an authoritative maritime jurisdiction.","viz-legend"));return;}
+    if(!code&&water){inspector.append(el("h3",water.name),el("p",water.kind+" · Natural Earth v5.1.1 · 1:50m"),el("p","Named marine geographic area, not an authoritative maritime jurisdiction.","viz-legend"));return;}
     const record = countriesByCode.get(code);
     if (!record) {
       inspector.append(
@@ -873,6 +880,8 @@ function createMap(root, data, createDropdown, mapOptions = {}) {
       inspector.append(el("h3",label(selectedCity,String(selectedCity.id))));
       const cityData=el("dl",undefined,"viz-details viz-city-details");
       for(const [key,value] of [["Population (source city)",selectedCity.population==null?"Unavailable":number(selectedCity.population)],["Coordinates",selectedCity.latitude+", "+selectedCity.longitude]])cityData.append(el("dt",key),el("dd",value));
+      const island=islandById.get(islandIndex.at(selectedCity.longitude,selectedCity.latitude));
+      if(island)cityData.append(el("dt",island.kind==="island_group"?"Island group":"Island"),el("dd",island.name));
       inspector.append(cityData);
     }
     const territory=el("section",undefined,"viz-territory-card");
@@ -1010,7 +1019,9 @@ export function mountVisualization(
           ? "Verified data saved in browser storage."
           : "Verified data loaded; browser storage unavailable.";
       loader.replaceWith(title,status);
-      cleanup = createMap(root, data, createDropdown,{...mapOptions,version:descriptor.version+":"+descriptor.digest});
+      const fallback=data.geographic_boundaries&&data.marine_areas&&data.islands?null:await loadCartographyFallback();
+      if(disposed)return;
+      cleanup = createMap(root, data, createDropdown,{...mapOptions,fallback,version:descriptor.version+":"+descriptor.digest});
       if(!mapOptions.expanded)createExplorer(root, data, createDropdown);
       onReady();
     } catch (error) {

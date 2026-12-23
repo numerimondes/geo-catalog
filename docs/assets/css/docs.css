@@ -39,7 +39,7 @@ article .awesome-card p{margin:0;font-size:14px;line-height:1.7;color:var(--copy
 @media(max-width:680px){:root{--header:48px}.brand img{height:18px;max-width:115px}.brand{font-size:14px}.copy-markdown.mobile-copy{font-size:12px}}
 
 @font-face{font-family:"Geist";src:url("{{asset:assets/fonts/Geist-Variable.woff2}}") format("woff2");font-weight:100 900;font-style:normal;font-display:block}
-.brand>span:last-child{font-family:"Geist","Timeless Sans",sans-serif;font-weight:600;letter-spacing:-.035em}
+.brand-product,.brand-section{font-family:"Geist","Timeless Sans",sans-serif;font-weight:600;letter-spacing:-.035em}
 
 /* Custom selectors share Halogen controls without native-platform styling. */
 .dropdown{position:relative;min-width:0}.mobile-picker{display:none}.dropdown-trigger{width:100%;justify-content:space-between;min-width:0;text-align:left}.dropdown-trigger>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dropdown-trigger>span:last-child{display:flex;flex:none}.dropdown-menu{position:absolute;inset:calc(100% + 5px) 0 auto;z-index:20;padding:4px;max-height:min(320px,45dvh);overflow:auto;background:var(--h-popover);color:var(--h-foreground);border:1px solid var(--h-border);border-radius:var(--h-radius);box-shadow:0 8px 24px #0002}.dropdown-group{padding:8px 9px 4px;font-size:11px;color:var(--muted);font-weight:600}.dropdown-option{display:block;width:100%;min-height:36px;padding:8px 10px;text-align:left;border:0;border-radius:var(--radius);background:none;color:inherit;font-size:14px;line-height:1.4}.dropdown-option:hover,.dropdown-option:focus-visible,.dropdown-option[aria-selected=true]{background:var(--h-accent);color:var(--h-foreground)}.dropdown-option[aria-selected=true]{font-weight:650}.release-picker{min-width:140px}.search-result-title{line-height:1.45;overflow-wrap:anywhere}.search-dialog-header,.search-field,.search-status,.search-dialog-footer{flex-shrink:0}.search-result{padding:9px 10px}.search-results{overscroll-behavior:contain}.table-scroll{max-width:100%;overscroll-behavior-x:contain}article table{min-width:max-content}article th,article td{overflow-wrap:normal}article td code{white-space:nowrap;overflow-wrap:normal;word-break:normal}article td:not(:first-child){max-width:440px;white-space:normal}article td:first-child{white-space:nowrap}
@@ -212,3 +212,24 @@ article .doc-collapsible{--collapsible-padding:18px}article .collapsible-body{pa
 .viz-info-icon:hover,.viz-info-icon:focus-visible{color:var(--ink);outline:1px solid var(--h-ring)}
 .viz-info-icon svg{width:15px;height:15px}
 .viz-source-tooltip{position:fixed;z-index:100;width:min(280px,calc(100vw - 16px));padding:10px 12px;border:1px solid var(--line);border-radius:var(--radius);color:var(--ink);background:var(--surface);font-size:12px;line-height:1.5;box-shadow:0 4px 18px #0002}
+.dropdown-multiple-option::after{display:none;content:none}
+.dropdown-multiple-option .dropdown-check{width:16px;height:16px;box-sizing:border-box;flex:0 0 16px;display:grid;place-items:center;border:1px solid var(--line);border-radius:4px;color:transparent}
+.dropdown-multiple-option .dropdown-check svg{width:12px;height:12px;display:block}
+.dropdown-multiple-option[aria-selected=true] .dropdown-check{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.dropdown-multiple-option>span:first-child{min-width:0;overflow-wrap:anywhere}
+.viz-heat-gradient.heat-density{background:linear-gradient(90deg,#e8e1f6,#aa95d1,#7053a8,#3f2376)}
+.viz-heat-gradient.heat-population{background:linear-gradient(90deg,#ffe6bc,#f1ac5b,#d75f32,#962b23)}
+.math-display{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:10px 0;margin:16px 0;text-align:center;scrollbar-width:thin}
+.math-inline{display:inline-block;max-width:100%;vertical-align:baseline}
+article .katex{font-size:1.05em}
+
+/* Use the native control style for document category tabs, with wrapping or
+   natural horizontal scrolling instead of an undersized underline strip. */
+.doc-tab-list{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 16px;overflow:visible}
+.doc-tab-list .doc-tab-button{flex:0 0 auto;cursor:pointer}
+:root .doc-tab-list .doc-tab-button[aria-selected=true]{background:var(--h-primary);color:var(--h-primary-foreground);border-color:var(--h-primary);font-weight:600}
+@media(max-width:680px){.doc-tab-list{flex-wrap:nowrap;overflow-x:auto;padding-block:4px;scroll-snap-type:x proximity}.doc-tab-button{scroll-snap-align:start}}
+.map-page .brand{gap:5px}
+.map-page .brand .separator{font-size:inherit;color:var(--muted);opacity:.72;margin:0}
+.map-page .brand-product{color:color-mix(in srgb,var(--ink) 82%,var(--muted))}
+.map-page .brand-section{color:var(--muted);font-weight:600;letter-spacing:-.035em}

@@ -16,6 +16,8 @@ Documentation version: {{documentation_version}}.
 
 ## Use the data
 
+Geo Catalog is not independently certified as an institutional source of truth. Consult the Production readiness documentation and upstream evidence before consequential production use.
+
 JSON datasets contain arrays of objects. Join territories using country codes, languages using language codes, currencies using currency codes, and geographic records using their documented identifiers. Labels are keyed by language. A null value indicates missing or unknown information; do not invent data to fill gaps.
 
 The compressed SQL files are sqlite.sql.gz, postgresql.sql.gz and mysql.sql.gz. Import the appropriate file into a dedicated database.

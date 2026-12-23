@@ -46,7 +46,7 @@ export function formatTabs(container) {
     if (marker.textContent.includes("NO-TOC")) wrapper.dataset.omitToc = "";
     if (marker.textContent.includes("TITLES-ONLY")) wrapper.dataset.tocTitlesOnly = "";
     const list = document.createElement("div");
-    list.className = "artifact-tabs doc-tab-list";
+    list.className = "doc-tab-list";
     list.setAttribute("role", "tablist");
     list.setAttribute("aria-label", "Categories");
     wrapper.append(list);
@@ -57,7 +57,7 @@ export function formatTabs(container) {
         const tab = document.createElement("button");
         tab.type = "button";
         tab.id = key;
-        tab.className = "artifact-tab";
+        tab.className = "control doc-tab-button";
         tab.textContent = element.textContent;
         tab.setAttribute("role", "tab");
         tab.setAttribute("aria-controls", key + "-panel");

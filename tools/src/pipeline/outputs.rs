@@ -88,6 +88,7 @@ pub(crate) const SCHEMA: &[(&str, &str, &str)] = &[
         "id",
         "id,kind,name,source_feature_id,source_version,scale_denominator,source,geometry",
     ),
+    ("islands","id","id,kind,name,source_feature_id,source_version,scale_denominator,source,geometry"),
 ];
 
 /// One version-aware schema governs completeness of both JSON and the bundle.
@@ -95,7 +96,7 @@ fn schema_for_version(tag: &str) -> &'static [(&'static str, &'static str, &'sta
     let count = if crate::datasets::domains::required(tag) {
         SCHEMA.len()
             - 5 * usize::from(!crate::datasets::territory_languages::required(tag))
-            - 2 * usize::from(!crate::datasets::cartography::required(tag))
+            - 3 * usize::from(!crate::datasets::cartography::required(tag))
     } else if !tag.starts_with("v0.0.") && !tag.starts_with("v0.1.") {
         9
     } else {
@@ -117,6 +118,9 @@ fn expected_assets(tag: &str) -> BTreeSet<String> {
     }
     if crate::datasets::territory_languages::required(tag) {
         files.extend(["providers.json", "providers.schema.json", "SHA256SUMS"].map(str::to_owned));
+    }
+    if crate::datasets::cartography::required(tag) {
+        files.insert("quality.json".to_owned());
     }
     files
 }
@@ -201,6 +205,7 @@ pub(crate) fn verify(path: &Path, run: &Path, tag: &str) -> Result<()> {
             }
             match name {
                 "territory_currencies" => currency_period(row)?,
+                "islands" => {if !crate::datasets::cartography::valid_island_row(row){return Err(invalid(format!("Invalid island: {id}")).into());}}
                 "geographic_boundaries" | "marine_areas" => {
                     if !crate::datasets::cartography::valid_row(row, name == "marine_areas") {
                         return Err(invalid(format!("Invalid cartographic record: {id}")).into());

@@ -37,3 +37,7 @@ separate facts. An announced census is not an announced publication date.
 ### What the census index records
 
 The reference index is separate from place populations. It records announced dates where available; gaps stay unknown rather than being filled from a previous census cycle.
+
+## Assessing source quality
+
+Every registered upstream source has a documented quality and non-contestability assessment. See [Source assessment](../15-maintenance/01-source-assessment.en.md) for the scoring rubric, scope and limitations.

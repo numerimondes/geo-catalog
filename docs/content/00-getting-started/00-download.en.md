@@ -2,6 +2,8 @@
 
 Geo Catalog is distributed as JSON datasets and compressed SQL files. You can use it in any programming language or database supported by the exports. No SDK is required.
 
+Before relying on a release in production, read [Production readiness](03-production-readiness.en.md).
+
 ## Choose a version
 
 Open [GitHub Releases](https://github.com/numerimondes/geo-catalog/releases), select a published version and download the files your application needs.
@@ -17,6 +19,7 @@ Open [GitHub Releases](https://github.com/numerimondes/geo-catalog/releases), se
 | `postgresql.sql.gz` | Import all datasets into PostgreSQL |
 | `mysql.sql.gz` | Import all datasets into MySQL or MariaDB |
 | `manifest.json` | Dataset metadata, provenance and hashes |
+| `quality.json` | Source assessment, data-quality checks and unresolved exceptions (where available) |
 | `SHA256SUMS` | File checksums |
 
 ## Download from the command line

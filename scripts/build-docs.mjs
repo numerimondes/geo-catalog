@@ -131,6 +131,49 @@ if (visualData)
       " datasets, " +
       visualData.version,
   );
+// Source assessment is bound to the actual exported manifest, not the current
+// registry or a different release. An unqualified release stays a warning.
+const readinessLink = "[Production readiness](docs/content/00-getting-started/03-production-readiness.en.md)";
+let assessmentText = "No release-specific source assessment is available.";
+if (visualData) {
+  const manifest = JSON.parse(await readFile(resolve(dataDir, "manifest.json"), "utf8"));
+  const sources = Array.isArray(manifest.sources) ? manifest.sources : [];
+  const scored = sources.filter(source =>
+    Number.isFinite(source.assessment?.quality?.score) &&
+    Number.isFinite(source.assessment?.non_contestability?.score)
+  );
+  const label = "Dataset snapshot " + visualData.version + ": ";
+  if (scored.length) {
+    const qualities = scored.map(source => source.assessment.quality.score);
+    const contestability = scored.map(source => source.assessment.non_contestability.score);
+    assessmentText = label + scored.length + "/" + sources.length +
+      " source artifacts assessed. Quality " + Math.min(...qualities) + "–" +
+      Math.max(...qualities) + "/100; non-contestability " +
+      Math.min(...contestability) + "–" + Math.max(...contestability) +
+      "/100 across assessed artifacts.";
+  } else {
+    assessmentText = label + "no source assessment recorded in its manifest.";
+  }
+  if (version && version !== visualData.version)
+    assessmentText += " This local dataset snapshot differs from the documentation version " + version + ".";
+}
+const warning = [
+  "> [!WARNING]",
+  "> **Not qualified as an institutional source of truth.**",
+  ">",
+  "> " + assessmentText,
+  ">",
+  "> Check suitability for your intended production use. " + readinessLink + ".",
+].join("\n");
+documents[0].markdown = documents[0].markdown.replace(
+  /^(# Geo Catalog\n)/, match => match + "\n" + warning + "\n"
+);
+const readiness = documents.find(doc => doc.id === "production-readiness");
+if (readiness) readiness.markdown = readiness.markdown.replace(
+  "<!-- release-readiness -->",
+  "> [!WARNING]\n> **Current release evidence**\n>\n> " + assessmentText
+);
+
 const visualDescriptor = visualData
   ? (({ encoded, ...metadata }) => ({
       ...metadata,
@@ -158,6 +201,7 @@ const mimeTypes = {
   ".jpeg": "image/jpeg",
   ".webp": "image/webp",
   ".svg": "image/svg+xml",
+  ".gz": "application/gzip",
 };
 async function dataUrl(file) {
   const mime = mimeTypes[file.slice(file.lastIndexOf("."))];

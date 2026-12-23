@@ -2,112 +2,1165 @@
   {
     "file": "countryInfo.txt",
     "kind": "input",
-    "url": "https://download.geonames.org/export/dump/countryInfo.txt"
+    "url": "https://download.geonames.org/export/dump/countryInfo.txt",
+    "assessment": {
+      "rubric_version": 1,
+      "reviewed_on": "2026-12-23",
+      "publisher": "GeoNames",
+      "authority_type": "aggregated gazetteer",
+      "scope": "Country identifiers, names and contextual country data.",
+      "limitations": "Not a primary authority for sovereignty, borders or official census counts.",
+      "evidence": [
+        "https://www.geonames.org/about.html",
+        "https://www.geonames.org/export/"
+      ],
+      "quality": {
+        "authority": {
+          "score": 2,
+          "reason": "Identifiable aggregator or cartographic compiler; not the competent authority."
+        },
+        "methodology": {
+          "score": 2,
+          "reason": "Documented heterogeneous aggregation or curation."
+        },
+        "traceability": {
+          "score": 2,
+          "reason": "Upstream aggregate sources documented, but individual evidence may vary."
+        },
+        "reproducibility": {
+          "score": 2,
+          "reason": "Rolling source; Geo Catalog records exact retrieved bytes and SHA-256."
+        },
+        "score": 50
+      },
+      "non_contestability": {
+        "technical": {
+          "score": null,
+          "reason": "Not applicable to the stated claim; no determination of this dimension is made."
+        },
+        "scientific": {
+          "score": 2,
+          "reason": "Generalized, curated, estimated or scientifically revisable information. Not a primary authority for sovereignty, borders or official census counts."
+        },
+        "political": {
+          "score": 1,
+          "reason": "Known dependence on contested classifications, estimates, naming or policy. Not a primary authority for sovereignty, borders or official census counts."
+        },
+        "geopolitical": {
+          "score": 1,
+          "reason": "Known dependence on contested classifications, estimates, naming or policy. Not a primary authority for sovereignty, borders or official census counts."
+        },
+        "score": 25
+      }
+    }
   },
   {
     "file": "admin1CodesASCII.txt",
     "kind": "input",
-    "url": "https://download.geonames.org/export/dump/admin1CodesASCII.txt"
+    "url": "https://download.geonames.org/export/dump/admin1CodesASCII.txt",
+    "assessment": {
+      "rubric_version": 1,
+      "reviewed_on": "2026-12-23",
+      "publisher": "GeoNames",
+      "authority_type": "aggregated gazetteer",
+      "scope": "First-level administrative coding and names.",
+      "limitations": "Administrative structures and territorial claims may differ across governments; verify official local registers.",
+      "evidence": [
+        "https://www.geonames.org/about.html",
+        "https://www.geonames.org/data-sources.html"
+      ],
+      "quality": {
+        "authority": {
+          "score": 2,
+          "reason": "Identifiable aggregator or cartographic compiler; not the competent authority."
+        },
+        "methodology": {
+          "score": 2,
+          "reason": "Documented heterogeneous aggregation or curation."
+        },
+        "traceability": {
+          "score": 2,
+          "reason": "Upstream aggregate sources documented, but individual evidence may vary."
+        },
+        "reproducibility": {
+          "score": 2,
+          "reason": "Rolling source; Geo Catalog records exact retrieved bytes and SHA-256."
+        },
+        "score": 50
+      },
+      "non_contestability": {
+        "technical": {
+          "score": null,
+          "reason": "Not applicable to the stated claim; no determination of this dimension is made."
+        },
+        "scientific": {
+          "score": 2,
+          "reason": "Generalized, curated, estimated or scientifically revisable information. Administrative structures and territorial claims may differ across governments; verify official local registers."
+        },
+        "political": {
+          "score": 1,
+          "reason": "Known dependence on contested classifications, estimates, naming or policy. Administrative structures and territorial claims may differ across governments; verify official local registers."
+        },
+        "geopolitical": {
+          "score": 1,
+          "reason": "Known dependence on contested classifications, estimates, naming or policy. Administrative structures and territorial claims may differ across governments; verify official local registers."
+        },
+        "score": 25
+      }
+    }
   },
   {
     "file": "cities500.zip",
     "kind": "input",
-    "url": "https://download.geonames.org/export/dump/cities500.zip"
+    "url": "https://download.geonames.org/export/dump/cities500.zip",
+    "assessment": {
+      "rubric_version": 1,
+      "reviewed_on": "2026-12-23",
+      "publisher": "GeoNames",
+      "authority_type": "aggregated gazetteer",
+      "scope": "Settlement locations and recorded populations.",
+      "limitations": "Source city definitions, date, completeness and populations vary; not census or population-density data.",
+      "evidence": [
+        "https://www.geonames.org/export/",
+        "https://www.geonames.org/data-sources.html"
+      ],
+      "quality": {
+        "authority": {
+          "score": 2,
+          "reason": "Identifiable aggregator or cartographic compiler; not the competent authority."
+        },
+        "methodology": {
+          "score": 2,
+          "reason": "Documented heterogeneous aggregation or curation."
+        },
+        "traceability": {
+          "score": 2,
+          "reason": "Upstream aggregate sources documented, but individual evidence may vary."
+        },
+        "reproducibility": {
+          "score": 2,
+          "reason": "Rolling source; Geo Catalog records exact retrieved bytes and SHA-256."
+        },
+        "score": 50
+      },
+      "non_contestability": {
+        "technical": {
+          "score": null,
+          "reason": "Not applicable to the stated claim; no determination of this dimension is made."
+        },
+        "scientific": {
+          "score": 2,
+          "reason": "Generalized, curated, estimated or scientifically revisable information. Source city definitions, date, completeness and populations vary; not census or population-density data."
+        },
+        "political": {
+          "score": null,
+          "reason": "Not applicable to the stated claim; no determination of this dimension is made."
+        },
+        "geopolitical": {
+          "score": 1,
+          "reason": "Known dependence on contested classifications, estimates, naming or policy. Source city definitions, date, completeness and populations vary; not census or population-density data."
+        },
+        "score": 25
+      }
+    }
   },
   {
     "file": "alternateNamesV2.zip",
     "kind": "input",
-    "url": "https://download.geonames.org/export/dump/alternateNamesV2.zip"
+    "url": "https://download.geonames.org/export/dump/alternateNamesV2.zip",
+    "assessment": {
+      "rubric_version": 1,
+      "reviewed_on": "2026-12-23",
+      "publisher": "GeoNames",
+      "authority_type": "aggregated gazetteer",
+      "scope": "Multilingual place-name variants.",
+      "limitations": "Community-editable; variants do not establish official naming or territorial recognition.",
+      "evidence": [
+        "https://www.geonames.org/about.html",
+        "https://www.geonames.org/export/"
+      ],
+      "quality": {
+        "authority": {
+          "score": 2,
+          "reason": "Identifiable aggregator or cartographic compiler; not the competent authority."
+        },
+        "methodology": {
+          "score": 2,
+          "reason": "Documented heterogeneous aggregation or curation."
+        },
+        "traceability": {
+          "score": 2,
+          "reason": "Upstream aggregate sources documented, but individual evidence may vary."
+        },
+        "reproducibility": {
+          "score": 2,
+          "reason": "Rolling source; Geo Catalog records exact retrieved bytes and SHA-256."
+        },
+        "score": 50
+      },
+      "non_contestability": {
+        "technical": {
+          "score": null,
+          "reason": "Not applicable to the stated claim; no determination of this dimension is made."
+        },
+        "scientific": {
+          "score": 2,
+          "reason": "Generalized, curated, estimated or scientifically revisable information. Community-editable; variants do not establish official naming or territorial recognition."
+        },
+        "political": {
+          "score": 1,
+          "reason": "Known dependence on contested classifications, estimates, naming or policy. Community-editable; variants do not establish official naming or territorial recognition."
+        },
+        "geopolitical": {
+          "score": 1,
+          "reason": "Known dependence on contested classifications, estimates, naming or policy. Community-editable; variants do not establish official naming or territorial recognition."
+        },
+        "score": 25
+      }
+    }
   },
   {
     "file": "glottolog-languages.csv",
     "kind": "input",
-    "url": "https://raw.githubusercontent.com/glottolog/glottolog-cldf/master/cldf/languages.csv"
+    "url": "https://raw.githubusercontent.com/glottolog/glottolog-cldf/master/cldf/languages.csv",
+    "assessment": {
+      "rubric_version": 1,
+      "reviewed_on": "2026-12-23",
+      "publisher": "Glottolog",
+      "authority_type": "scholarly reference catalogue",
+      "scope": "Language families, language varieties and reference identifiers.",
+      "limitations": "Genealogical classifications are scientific hypotheses subject to revision; not legal or population evidence.",
+      "evidence": [
+        "https://glottolog.org/",
+        "https://glottolog.org/glottolog/glottologinformation"
+      ],
+      "quality": {
+        "authority": {
+          "score": 3,
+          "reason": "Recognized expert or standard-setting project within scope."
+        },
+        "methodology": {
+          "score": 3,
+          "reason": "Published standards, expert review or defined cartographic methodology."
+        },
+        "traceability": {
+          "score": 3,
+          "reason": "Source documentation and defined record identifiers/method are available."
+        },
+        "reproducibility": {
+          "score": 2,
+          "reason": "Rolling source; Geo Catalog records exact retrieved bytes and SHA-256."
+        },
+        "score": 69
+      },
+      "non_contestability": {
+        "technical": {
+          "score": 3,
+          "reason": "Documented specialist evidence within a defined scope; exceptions or revision remain possible."
+        },
+        "scientific": {
+          "score": 2,
+          "reason": "Generalized, curated, estimated or scientifically revisable information. Genealogical classifications are scientific hypotheses subject to revision; not legal or population evidence."
+        },
+        "political": {
+          "score": null,
+          "reason": "Not applicable to the stated claim; no determination of this dimension is made."
+        },
+        "geopolitical": {
+          "score": null,
+          "reason": "Not applicable to the stated claim; no determination of this dimension is made."
+        },
+        "score": 50
+      }
+    }
   },
   {
     "file": "glottolog-values.csv",
     "kind": "input",
-    "url": "https://raw.githubusercontent.com/glottolog/glottolog-cldf/master/cldf/values.csv"
+    "url": "https://raw.githubusercontent.com/glottolog/glottolog-cldf/master/cldf/values.csv",
+    "assessment": {
+      "rubric_version": 1,
+      "reviewed_on": "2026-12-23",
+      "publisher": "Glottolog",
+      "authority_type": "scholarly reference catalogue",
+      "scope": "Documented geographic associations, classifications and values.",
+      "limitations": "Geographic associations do not establish local use, official status or counts of speakers; classifications can be revised.",
+      "evidence": [
+        "https://glottolog.org/about",
+        "https://glottolog.org/langdoc/langdocinformation"
+      ],
+      "quality": {
+        "authority": {
+          "score": 3,
+          "reason": "Recognized expert or standard-setting project within scope."
+        },
+        "methodology": {
+          "score": 3,
+          "reason": "Published standards, expert review or defined cartographic methodology."
+        },
+        "traceability": {
+          "score": 3,
+          "reason": "Source documentation and defined record identifiers/method are available."
+        },
+        "reproducibility": {
+          "score": 2,
+          "reason": "Rolling source; Geo Catalog records exact retrieved bytes and SHA-256."
+        },
+        "score": 69
+      },
+      "non_contestability": {
+        "technical": {
+          "score": null,
+          "reason": "Not applicable to the stated claim; no determination of this dimension is made."
+        },
+        "scientific": {
+          "score": 2,
+          "reason": "Generalized, curated, estimated or scientifically revisable information. Geographic associations do not establish local use, official status or counts of speakers; classifications can be revised."
+        },
+        "political": {
+          "score": null,
+          "reason": "Not applicable to the stated claim; no determination of this dimension is made."
+        },
+        "geopolitical": {
+          "score": 1,
+          "reason": "Known dependence on contested classifications, estimates, naming or policy. Geographic associations do not establish local use, official status or counts of speakers; classifications can be revised."
+        },
+        "score": 25
+      }
+    }
   },
   {
     "file": "cldr-supplementalData.xml",
     "kind": "input",
-    "url": "https://raw.githubusercontent.com/unicode-org/cldr/main/common/supplemental/supplementalData.xml"
+    "url": "https://raw.githubusercontent.com/unicode-org/cldr/main/common/supplemental/supplementalData.xml",
+    "assessment": {
+      "rubric_version": 1,
+      "reviewed_on": "2026-12-23",
+      "publisher": "Unicode Consortium",
+      "authority_type": "international technical standard and curated estimates",
+      "scope": "Supplemental localization data, currency usage and functional language-population estimates.",
+      "limitations": "CLDR population estimates combine sources; official-status labels are localization categories, not necessarily legal status; not an authoritative sovereignty dataset.",
+      "evidence": [
+        "https://cldr.unicode.org/index/cldr-spec/definitions",
+        "https://cldr.unicode.org/index/requesting-additionsupdates-to-cldr-languagepopulation-data"
+      ],
+      "quality": {
+        "authority": {
+          "score": 3,
+          "reason": "Recognized expert or standard-setting project within scope."
+        },
+        "methodology": {
+          "score": 3,
+          "reason": "Published standards, expert review or defined cartographic methodology."
+        },
+        "traceability": {
+          "score": 3,
+          "reason": "Source documentation and defined record identifiers/method are available."
+        },
+        "reproducibility": {
+          "score": 2,
+          "reason": "Rolling source; Geo Catalog records exact retrieved bytes and SHA-256."
+        },
+        "score": 69
+      },
+      "non_contestability": {
+        "technical": {
+          "score": 3,
+          "reason": "Documented specialist evidence within a defined scope; exceptions or revision remain possible."
+        },
+        "scientific": {
+          "score": 1,
+          "reason": "Known dependence on contested classifications, estimates, naming or policy. CLDR population estimates combine sources; official-status labels are localization categories, not necessarily legal status; not an authoritative sovereignty dataset."
+        },
+        "political": {
+          "score": 1,
+          "reason": "Known dependence on contested classifications, estimates, naming or policy. CLDR population estimates combine sources; official-status labels are localization categories, not necessarily legal status; not an authoritative sovereignty dataset."
+        },
+        "geopolitical": {
+          "score": 1,
+          "reason": "Known dependence on contested classifications, estimates, naming or policy. CLDR population estimates combine sources; official-status labels are localization categories, not necessarily legal status; not an authoritative sovereignty dataset."
+        },
+        "score": 25
+      }
+    }
   },
   {
     "file": "cldr-{locale}.xml",
     "kind": "input",
     "url": "https://raw.githubusercontent.com/unicode-org/cldr/main/common/main/{locale}.xml",
-    "per_locale": true
+    "per_locale": true,
+    "assessment": {
+      "rubric_version": 1,
+      "reviewed_on": "2026-12-23",
+      "publisher": "Unicode Consortium",
+      "authority_type": "international technical standard and curated locale data",
+      "scope": "Localization names and display conventions for the selected locale.",
+      "limitations": "Locale conventions are not statements of legal status or sovereignty and may vary by locale.",
+      "evidence": [
+        "https://cldr.unicode.org/index/cldr-spec",
+        "https://cldr.unicode.org/index/process"
+      ],
+      "quality": {
+        "authority": {
+          "score": 3,
+          "reason": "Recognized expert or standard-setting project within scope."
+        },
+        "methodology": {
+          "score": 3,
+          "reason": "Published standards, expert review or defined cartographic methodology."
+        },
+        "traceability": {
+          "score": 3,
+          "reason": "Source documentation and defined record identifiers/method are available."
+        },
+        "reproducibility": {
+          "score": 2,
+          "reason": "Rolling source; Geo Catalog records exact retrieved bytes and SHA-256."
+        },
+        "score": 69
+      },
+      "non_contestability": {
+        "technical": {
+          "score": 3,
+          "reason": "Documented specialist evidence within a defined scope; exceptions or revision remain possible."
+        },
+        "scientific": {
+          "score": 2,
+          "reason": "Generalized, curated, estimated or scientifically revisable information. Locale conventions are not statements of legal status or sovereignty and may vary by locale."
+        },
+        "political": {
+          "score": 1,
+          "reason": "Known dependence on contested classifications, estimates, naming or policy. Locale conventions are not statements of legal status or sovereignty and may vary by locale."
+        },
+        "geopolitical": {
+          "score": 1,
+          "reason": "Known dependence on contested classifications, estimates, naming or policy. Locale conventions are not statements of legal status or sovereignty and may vary by locale."
+        },
+        "score": 25
+      }
+    }
   },
   {
     "file": "PhoneNumberMetadata.xml",
     "kind": "telephony",
-    "url": "https://raw.githubusercontent.com/google/libphonenumber/refs/tags/{version}/resources/PhoneNumberMetadata.xml"
+    "url": "https://raw.githubusercontent.com/google/libphonenumber/refs/tags/{version}/resources/PhoneNumberMetadata.xml",
+    "assessment": {
+      "rubric_version": 1,
+      "reviewed_on": "2026-12-23",
+      "publisher": "Google libphonenumber",
+      "authority_type": "derived technical reference",
+      "scope": "Geographic calling codes from versioned telephony metadata.",
+      "limitations": "Not the competent E.164 assignment authority; cross-check with ITU for official allocations. A calling code does not determine sovereignty.",
+      "evidence": [
+        "https://github.com/google/libphonenumber/blob/master/FAQ.md",
+        "https://www.itu.int/pub/T-SP-E.164D"
+      ],
+      "quality": {
+        "authority": {
+          "score": 3,
+          "reason": "Recognized expert or standard-setting project within scope."
+        },
+        "methodology": {
+          "score": 3,
+          "reason": "Published standards, expert review or defined cartographic methodology."
+        },
+        "traceability": {
+          "score": 3,
+          "reason": "Source documentation and defined record identifiers/method are available."
+        },
+        "reproducibility": {
+          "score": 4,
+          "reason": "Pinned upstream version and verified source digest."
+        },
+        "score": 81
+      },
+      "non_contestability": {
+        "technical": {
+          "score": 3,
+          "reason": "Documented specialist evidence within a defined scope; exceptions or revision remain possible."
+        },
+        "scientific": {
+          "score": null,
+          "reason": "Not applicable to the stated claim; no determination of this dimension is made."
+        },
+        "political": {
+          "score": null,
+          "reason": "Not applicable to the stated claim; no determination of this dimension is made."
+        },
+        "geopolitical": {
+          "score": null,
+          "reason": "Not applicable to the stated claim; no determination of this dimension is made."
+        },
+        "score": 75
+      }
+    }
   },
   {
     "file": "iana-tlds.json",
     "kind": "input",
     "url": "https://data.iana.org/TLD/v1/tlds.json",
-    "since": "v0.2.1"
+    "since": "v0.2.1",
+    "assessment": {
+      "rubric_version": 1,
+      "reviewed_on": "2026-12-23",
+      "publisher": "Internet Assigned Numbers Authority",
+      "authority_type": "competent operational registry",
+      "scope": "Active DNS root delegations and their technical classification.",
+      "limitations": "Authoritative for what IANA records at the snapshot, not for country sovereignty or registration eligibility.",
+      "evidence": [
+        "https://www.iana.org/domains/root",
+        "https://www.iana.org/domains/root/db"
+      ],
+      "quality": {
+        "authority": {
+          "score": 4,
+          "reason": "Competent or delegated operational registry for the stated claim."
+        },
+        "methodology": {
+          "score": 4,
+          "reason": "Operational registry of recorded official assignments."
+        },
+        "traceability": {
+          "score": 4,
+          "reason": "Official registry or delegated code assignment directly traceable."
+        },
+        "reproducibility": {
+          "score": 2,
+          "reason": "Rolling source; Geo Catalog records exact retrieved bytes and SHA-256."
+        },
+        "score": 88
+      },
+      "non_contestability": {
+        "technical": {
+          "score": 4,
+          "reason": "Authoritative, directly verifiable operational or normative record within the stated scope; this is not a guarantee outside that scope."
+        },
+        "scientific": {
+          "score": null,
+          "reason": "Not applicable to the stated claim; no determination of this dimension is made."
+        },
+        "political": {
+          "score": null,
+          "reason": "Not applicable to the stated claim; no determination of this dimension is made."
+        },
+        "geopolitical": {
+          "score": null,
+          "reason": "Not applicable to the stated claim; no determination of this dimension is made."
+        },
+        "score": 100
+      }
+    }
   },
   {
     "file": "iana-registrar-ids.csv",
     "kind": "input",
     "url": "https://www.iana.org/assignments/registrar-ids/registrar-ids-1.csv",
-    "since": "v0.2.1"
+    "since": "v0.2.1",
+    "assessment": {
+      "rubric_version": 1,
+      "reviewed_on": "2026-12-23",
+      "publisher": "Internet Assigned Numbers Authority",
+      "authority_type": "competent operational registry",
+      "scope": "Assigned registrar identifiers and recorded accreditation status.",
+      "limitations": "Does not establish the extensions a specific registrar can sell; status can change.",
+      "evidence": [
+        "https://www.iana.org/assignments/registrar-ids"
+      ],
+      "quality": {
+        "authority": {
+          "score": 4,
+          "reason": "Competent or delegated operational registry for the stated claim."
+        },
+        "methodology": {
+          "score": 4,
+          "reason": "Operational registry of recorded official assignments."
+        },
+        "traceability": {
+          "score": 4,
+          "reason": "Official registry or delegated code assignment directly traceable."
+        },
+        "reproducibility": {
+          "score": 2,
+          "reason": "Rolling source; Geo Catalog records exact retrieved bytes and SHA-256."
+        },
+        "score": 88
+      },
+      "non_contestability": {
+        "technical": {
+          "score": 4,
+          "reason": "Authoritative, directly verifiable operational or normative record within the stated scope; this is not a guarantee outside that scope."
+        },
+        "scientific": {
+          "score": null,
+          "reason": "Not applicable to the stated claim; no determination of this dimension is made."
+        },
+        "political": {
+          "score": null,
+          "reason": "Not applicable to the stated claim; no determination of this dimension is made."
+        },
+        "geopolitical": {
+          "score": null,
+          "reason": "Not applicable to the stated claim; no determination of this dimension is made."
+        },
+        "score": 100
+      }
+    }
   },
   {
     "file": "domain-provider-directories.json",
     "kind": "curated",
-    "since": "v0.2.1"
+    "since": "v0.2.1",
+    "assessment": {
+      "rubric_version": 1,
+      "reviewed_on": "2026-12-23",
+      "publisher": "Geo Catalog maintainers",
+      "authority_type": "curated reference links",
+      "scope": "Links to provider-owned official directory pages.",
+      "limitations": "Repository-curated links, not an assertion of current eligibility, completeness or upstream directory contents.",
+      "evidence": [
+        "https://github.com/numerimondes/geo-catalog/blob/main/data/domains/domain-provider-directories.json"
+      ],
+      "quality": {
+        "authority": {
+          "score": 2,
+          "reason": "Identifiable aggregator or cartographic compiler; not the competent authority."
+        },
+        "methodology": {
+          "score": 2,
+          "reason": "Documented heterogeneous aggregation or curation."
+        },
+        "traceability": {
+          "score": 3,
+          "reason": "Source documentation and defined record identifiers/method are available."
+        },
+        "reproducibility": {
+          "score": 3,
+          "reason": "Versioned repository-maintained artefact."
+        },
+        "score": 63
+      },
+      "non_contestability": {
+        "technical": {
+          "score": 2,
+          "reason": "Generalized, curated, estimated or scientifically revisable information. Repository-curated links, not an assertion of current eligibility, completeness or upstream directory contents."
+        },
+        "scientific": {
+          "score": null,
+          "reason": "Not applicable to the stated claim; no determination of this dimension is made."
+        },
+        "political": {
+          "score": null,
+          "reason": "Not applicable to the stated claim; no determination of this dimension is made."
+        },
+        "geopolitical": {
+          "score": null,
+          "reason": "Not applicable to the stated claim; no determination of this dimension is made."
+        },
+        "score": 50
+      }
+    }
   },
   {
     "file": "cldr-plurals.xml",
     "kind": "input",
     "url": "https://raw.githubusercontent.com/unicode-org/cldr/main/common/supplemental/plurals.xml",
-    "since": "v0.2.2"
+    "since": "v0.2.2",
+    "assessment": {
+      "rubric_version": 1,
+      "reviewed_on": "2026-12-23",
+      "publisher": "Unicode Consortium",
+      "authority_type": "international technical standard",
+      "scope": "Cardinal rules and categories for localization.",
+      "limitations": "Specifies CLDR implementation behavior; not an exhaustive linguistic classification.",
+      "evidence": [
+        "https://cldr.unicode.org/index/cldr-spec/plural-rules",
+        "https://cldr.unicode.org/index/process"
+      ],
+      "quality": {
+        "authority": {
+          "score": 3,
+          "reason": "Recognized expert or standard-setting project within scope."
+        },
+        "methodology": {
+          "score": 3,
+          "reason": "Published standards, expert review or defined cartographic methodology."
+        },
+        "traceability": {
+          "score": 3,
+          "reason": "Source documentation and defined record identifiers/method are available."
+        },
+        "reproducibility": {
+          "score": 2,
+          "reason": "Rolling source; Geo Catalog records exact retrieved bytes and SHA-256."
+        },
+        "score": 69
+      },
+      "non_contestability": {
+        "technical": {
+          "score": 4,
+          "reason": "Authoritative, directly verifiable operational or normative record within the stated scope; this is not a guarantee outside that scope."
+        },
+        "scientific": {
+          "score": 2,
+          "reason": "Generalized, curated, estimated or scientifically revisable information. Specifies CLDR implementation behavior; not an exhaustive linguistic classification."
+        },
+        "political": {
+          "score": null,
+          "reason": "Not applicable to the stated claim; no determination of this dimension is made."
+        },
+        "geopolitical": {
+          "score": null,
+          "reason": "Not applicable to the stated claim; no determination of this dimension is made."
+        },
+        "score": 50
+      }
+    }
   },
   {
     "file": "cldr-ordinals.xml",
     "kind": "input",
     "url": "https://raw.githubusercontent.com/unicode-org/cldr/main/common/supplemental/ordinals.xml",
-    "since": "v0.2.2"
+    "since": "v0.2.2",
+    "assessment": {
+      "rubric_version": 1,
+      "reviewed_on": "2026-12-23",
+      "publisher": "Unicode Consortium",
+      "authority_type": "international technical standard",
+      "scope": "Ordinal rules and categories for localization.",
+      "limitations": "Specifies CLDR implementation behavior within its supported locales.",
+      "evidence": [
+        "https://cldr.unicode.org/index/cldr-spec/plural-rules"
+      ],
+      "quality": {
+        "authority": {
+          "score": 3,
+          "reason": "Recognized expert or standard-setting project within scope."
+        },
+        "methodology": {
+          "score": 3,
+          "reason": "Published standards, expert review or defined cartographic methodology."
+        },
+        "traceability": {
+          "score": 3,
+          "reason": "Source documentation and defined record identifiers/method are available."
+        },
+        "reproducibility": {
+          "score": 2,
+          "reason": "Rolling source; Geo Catalog records exact retrieved bytes and SHA-256."
+        },
+        "score": 69
+      },
+      "non_contestability": {
+        "technical": {
+          "score": 4,
+          "reason": "Authoritative, directly verifiable operational or normative record within the stated scope; this is not a guarantee outside that scope."
+        },
+        "scientific": {
+          "score": 2,
+          "reason": "Generalized, curated, estimated or scientifically revisable information. Specifies CLDR implementation behavior within its supported locales."
+        },
+        "political": {
+          "score": null,
+          "reason": "Not applicable to the stated claim; no determination of this dimension is made."
+        },
+        "geopolitical": {
+          "score": null,
+          "reason": "Not applicable to the stated claim; no determination of this dimension is made."
+        },
+        "score": 50
+      }
+    }
   },
   {
     "file": "cldr-grammaticalFeatures.xml",
     "kind": "input",
     "url": "https://raw.githubusercontent.com/unicode-org/cldr/main/common/supplemental/grammaticalFeatures.xml",
-    "since": "v0.2.2"
+    "since": "v0.2.2",
+    "assessment": {
+      "rubric_version": 1,
+      "reviewed_on": "2026-12-23",
+      "publisher": "Unicode Consortium",
+      "authority_type": "international technical standard",
+      "scope": "Specified grammatical features for supported localization targets.",
+      "limitations": "Coverage varies by locale and target; not a full grammar or sociolinguistic description.",
+      "evidence": [
+        "https://cldr.unicode.org/index/cldr-spec/coverage-levels",
+        "https://cldr.unicode.org/downloads/cldr-49"
+      ],
+      "quality": {
+        "authority": {
+          "score": 3,
+          "reason": "Recognized expert or standard-setting project within scope."
+        },
+        "methodology": {
+          "score": 3,
+          "reason": "Published standards, expert review or defined cartographic methodology."
+        },
+        "traceability": {
+          "score": 3,
+          "reason": "Source documentation and defined record identifiers/method are available."
+        },
+        "reproducibility": {
+          "score": 2,
+          "reason": "Rolling source; Geo Catalog records exact retrieved bytes and SHA-256."
+        },
+        "score": 69
+      },
+      "non_contestability": {
+        "technical": {
+          "score": 3,
+          "reason": "Documented specialist evidence within a defined scope; exceptions or revision remain possible."
+        },
+        "scientific": {
+          "score": 2,
+          "reason": "Generalized, curated, estimated or scientifically revisable information. Coverage varies by locale and target; not a full grammar or sociolinguistic description."
+        },
+        "political": {
+          "score": null,
+          "reason": "Not applicable to the stated claim; no determination of this dimension is made."
+        },
+        "geopolitical": {
+          "score": null,
+          "reason": "Not applicable to the stated claim; no determination of this dimension is made."
+        },
+        "score": 50
+      }
+    }
   },
   {
     "file": "iso-639-3.tab",
     "kind": "input",
     "url": "https://iso639-3.sil.org/sites/iso639-3/files/downloads/iso-639-3.tab",
-    "since": "v0.2.2"
+    "since": "v0.2.2",
+    "assessment": {
+      "rubric_version": 1,
+      "reviewed_on": "2026-12-23",
+      "publisher": "SIL International (ISO 639 language coding agency)",
+      "authority_type": "delegated standards registry",
+      "scope": "Assigned ISO 639 set 3 identifiers, scope and type.",
+      "limitations": "Authoritative for the registered code and its classification as recorded, not conclusive evidence of language use or scientific consensus on all distinctions.",
+      "evidence": [
+        "https://www.iso.org/iso-639-language-code",
+        "https://www.loc.gov/standards/iso639-2/faq.html"
+      ],
+      "quality": {
+        "authority": {
+          "score": 4,
+          "reason": "Competent or delegated operational registry for the stated claim."
+        },
+        "methodology": {
+          "score": 3,
+          "reason": "Published standards, expert review or defined cartographic methodology."
+        },
+        "traceability": {
+          "score": 4,
+          "reason": "Official registry or delegated code assignment directly traceable."
+        },
+        "reproducibility": {
+          "score": 2,
+          "reason": "Rolling source; Geo Catalog records exact retrieved bytes and SHA-256."
+        },
+        "score": 81
+      },
+      "non_contestability": {
+        "technical": {
+          "score": 4,
+          "reason": "Authoritative, directly verifiable operational or normative record within the stated scope; this is not a guarantee outside that scope."
+        },
+        "scientific": {
+          "score": 2,
+          "reason": "Generalized, curated, estimated or scientifically revisable information. Authoritative for the registered code and its classification as recorded, not conclusive evidence of language use or scientific consensus on all distinctions."
+        },
+        "political": {
+          "score": null,
+          "reason": "Not applicable to the stated claim; no determination of this dimension is made."
+        },
+        "geopolitical": {
+          "score": null,
+          "reason": "Not applicable to the stated claim; no determination of this dimension is made."
+        },
+        "score": 50
+      }
+    }
   },
   {
-    "file": "ne_110m_coastline.geojson",
+    "file": "ne_10m_coastline.geojson",
     "kind": "input",
-    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.1/geojson/ne_110m_coastline.geojson",
-    "since": "v0.4.1"
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.1/geojson/ne_10m_coastline.geojson",
+    "since": "v0.4.1",
+    "assessment": {
+      "rubric_version": 1,
+      "reviewed_on": "2026-12-23",
+      "publisher": "Natural Earth",
+      "authority_type": "generalized cartographic compilation",
+      "scope": "Generalized land-water outlines at 1:10 million.",
+      "limitations": "Not survey-grade or suitable for legal coastline determination, navigation or exact local delineation.",
+      "evidence": [
+        "https://www.naturalearthdata.com/about/",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "quality": {
+        "authority": {
+          "score": 2,
+          "reason": "Identifiable aggregator or cartographic compiler; not the competent authority."
+        },
+        "methodology": {
+          "score": 3,
+          "reason": "Published standards, expert review or defined cartographic methodology."
+        },
+        "traceability": {
+          "score": 3,
+          "reason": "Source documentation and defined record identifiers/method are available."
+        },
+        "reproducibility": {
+          "score": 4,
+          "reason": "Pinned upstream version and verified source digest."
+        },
+        "score": 75
+      },
+      "non_contestability": {
+        "technical": {
+          "score": null,
+          "reason": "Not applicable to the stated claim; no determination of this dimension is made."
+        },
+        "scientific": {
+          "score": 2,
+          "reason": "Generalized, curated, estimated or scientifically revisable information. Not survey-grade or suitable for legal coastline determination, navigation or exact local delineation."
+        },
+        "political": {
+          "score": null,
+          "reason": "Not applicable to the stated claim; no determination of this dimension is made."
+        },
+        "geopolitical": {
+          "score": null,
+          "reason": "Not applicable to the stated claim; no determination of this dimension is made."
+        },
+        "score": 50
+      }
+    }
   },
   {
-    "file": "ne_110m_admin_0_boundary_lines_land.geojson",
+    "file": "ne_10m_admin_0_boundary_lines_land.geojson",
     "kind": "input",
-    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.1/geojson/ne_110m_admin_0_boundary_lines_land.geojson",
-    "since": "v0.4.1"
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.1/geojson/ne_10m_admin_0_boundary_lines_land.geojson",
+    "since": "v0.4.1",
+    "assessment": {
+      "rubric_version": 1,
+      "reviewed_on": "2026-12-23",
+      "publisher": "Natural Earth",
+      "authority_type": "generalized cartographic compilation",
+      "scope": "Land-boundary lines and upstream dispute classification at 1:10 million.",
+      "limitations": "Natural Earth defaults to de facto representations; disputed and claimed boundaries are not legal adjudications.",
+      "evidence": [
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-boundary-lines/",
+        "https://www.naturalearthdata.com/about/"
+      ],
+      "quality": {
+        "authority": {
+          "score": 2,
+          "reason": "Identifiable aggregator or cartographic compiler; not the competent authority."
+        },
+        "methodology": {
+          "score": 3,
+          "reason": "Published standards, expert review or defined cartographic methodology."
+        },
+        "traceability": {
+          "score": 3,
+          "reason": "Source documentation and defined record identifiers/method are available."
+        },
+        "reproducibility": {
+          "score": 4,
+          "reason": "Pinned upstream version and verified source digest."
+        },
+        "score": 75
+      },
+      "non_contestability": {
+        "technical": {
+          "score": null,
+          "reason": "Not applicable to the stated claim; no determination of this dimension is made."
+        },
+        "scientific": {
+          "score": 2,
+          "reason": "Generalized, curated, estimated or scientifically revisable information. Natural Earth defaults to de facto representations; disputed and claimed boundaries are not legal adjudications."
+        },
+        "political": {
+          "score": 1,
+          "reason": "Known dependence on contested classifications, estimates, naming or policy. Natural Earth defaults to de facto representations; disputed and claimed boundaries are not legal adjudications."
+        },
+        "geopolitical": {
+          "score": 1,
+          "reason": "Known dependence on contested classifications, estimates, naming or policy. Natural Earth defaults to de facto representations; disputed and claimed boundaries are not legal adjudications."
+        },
+        "score": 25
+      }
+    }
   },
   {
-    "file": "ne_110m_admin_0_countries.geojson",
+    "file": "ne_10m_admin_0_countries.geojson",
     "kind": "input",
-    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.1/geojson/ne_110m_admin_0_countries.geojson",
-    "since": "v0.4.1"
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.1/geojson/ne_10m_admin_0_countries.geojson",
+    "since": "v0.4.1",
+    "assessment": {
+      "rubric_version": 1,
+      "reviewed_on": "2026-12-23",
+      "publisher": "Natural Earth",
+      "authority_type": "generalized cartographic compilation",
+      "scope": "Country and territory geometries at 1:10 million.",
+      "limitations": "Default de facto country map units may not reflect a particular state's recognition or disputed borders; not legal authority.",
+      "evidence": [
+        "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+        "https://www.naturalearthdata.com/about/"
+      ],
+      "quality": {
+        "authority": {
+          "score": 2,
+          "reason": "Identifiable aggregator or cartographic compiler; not the competent authority."
+        },
+        "methodology": {
+          "score": 3,
+          "reason": "Published standards, expert review or defined cartographic methodology."
+        },
+        "traceability": {
+          "score": 3,
+          "reason": "Source documentation and defined record identifiers/method are available."
+        },
+        "reproducibility": {
+          "score": 4,
+          "reason": "Pinned upstream version and verified source digest."
+        },
+        "score": 75
+      },
+      "non_contestability": {
+        "technical": {
+          "score": null,
+          "reason": "Not applicable to the stated claim; no determination of this dimension is made."
+        },
+        "scientific": {
+          "score": 2,
+          "reason": "Generalized, curated, estimated or scientifically revisable information. Default de facto country map units may not reflect a particular state's recognition or disputed borders; not legal authority."
+        },
+        "political": {
+          "score": 1,
+          "reason": "Known dependence on contested classifications, estimates, naming or policy. Default de facto country map units may not reflect a particular state's recognition or disputed borders; not legal authority."
+        },
+        "geopolitical": {
+          "score": 1,
+          "reason": "Known dependence on contested classifications, estimates, naming or policy. Default de facto country map units may not reflect a particular state's recognition or disputed borders; not legal authority."
+        },
+        "score": 25
+      }
+    }
   },
   {
-    "file": "ne_110m_geography_marine_polys.geojson",
+    "file": "ne_50m_geography_marine_polys.geojson",
     "kind": "input",
-    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.1/geojson/ne_110m_geography_marine_polys.geojson",
-    "since": "v0.4.1"
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.1/geojson/ne_50m_geography_marine_polys.geojson",
+    "since": "v0.4.1",
+    "assessment": {
+      "rubric_version": 1,
+      "reviewed_on": "2026-12-23",
+      "publisher": "Natural Earth",
+      "authority_type": "generalized cartographic compilation",
+      "scope": "Named marine geographic features at 1:50 million.",
+      "limitations": "Generalized names and extents, incomplete coverage and potentially disputed toponymy; not official jurisdiction or navigation charts.",
+      "evidence": [
+        "https://www.naturalearthdata.com/about/",
+        "https://www.marineregions.org/sources.php"
+      ],
+      "quality": {
+        "authority": {
+          "score": 2,
+          "reason": "Identifiable aggregator or cartographic compiler; not the competent authority."
+        },
+        "methodology": {
+          "score": 3,
+          "reason": "Published standards, expert review or defined cartographic methodology."
+        },
+        "traceability": {
+          "score": 3,
+          "reason": "Source documentation and defined record identifiers/method are available."
+        },
+        "reproducibility": {
+          "score": 4,
+          "reason": "Pinned upstream version and verified source digest."
+        },
+        "score": 75
+      },
+      "non_contestability": {
+        "technical": {
+          "score": null,
+          "reason": "Not applicable to the stated claim; no determination of this dimension is made."
+        },
+        "scientific": {
+          "score": 2,
+          "reason": "Generalized, curated, estimated or scientifically revisable information. Generalized names and extents, incomplete coverage and potentially disputed toponymy; not official jurisdiction or navigation charts."
+        },
+        "political": {
+          "score": null,
+          "reason": "Not applicable to the stated claim; no determination of this dimension is made."
+        },
+        "geopolitical": {
+          "score": 1,
+          "reason": "Known dependence on contested classifications, estimates, naming or policy. Generalized names and extents, incomplete coverage and potentially disputed toponymy; not official jurisdiction or navigation charts."
+        },
+        "score": 25
+      }
+    }
+  },
+  {
+    "file": "ne_10m_geography_regions_polys.geojson",
+    "kind": "input",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.1/geojson/ne_10m_geography_regions_polys.geojson",
+    "since": "v0.4.1",
+    "assessment": {
+      "rubric_version": 1,
+      "reviewed_on": "2026-12-23",
+      "publisher": "Natural Earth",
+      "authority_type": "generalized cartographic compilation",
+      "scope": "Named island and island-group polygons at 1:10 million.",
+      "limitations": "Cartographic polygons are generalized and incomplete; absence of a matching island is not proof that a place is mainland.",
+      "evidence": [
+        "https://www.naturalearthdata.com/about/",
+        "https://www.naturalearthdata.com/about/terms-of-use/"
+      ],
+      "quality": {
+        "authority": {
+          "score": 2,
+          "reason": "Identifiable aggregator or cartographic compiler; not the competent authority."
+        },
+        "methodology": {
+          "score": 3,
+          "reason": "Published standards, expert review or defined cartographic methodology."
+        },
+        "traceability": {
+          "score": 3,
+          "reason": "Source documentation and defined record identifiers/method are available."
+        },
+        "reproducibility": {
+          "score": 4,
+          "reason": "Pinned upstream version and verified source digest."
+        },
+        "score": 75
+      },
+      "non_contestability": {
+        "technical": {
+          "score": null,
+          "reason": "Not applicable to the stated claim; no determination of this dimension is made."
+        },
+        "scientific": {
+          "score": 2,
+          "reason": "Generalized named island polygons; approximate extent and coverage, not legal or surveying evidence."
+        },
+        "political": {
+          "score": null,
+          "reason": "Not applicable to the stated claim; no determination of this dimension is made."
+        },
+        "geopolitical": {
+          "score": null,
+          "reason": "Not applicable to the stated claim; no determination of this dimension is made."
+        },
+        "score": 50
+      }
+    }
   }
 ]

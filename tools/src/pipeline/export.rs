@@ -295,6 +295,7 @@ pub fn export(
     if let Some(cartography) = &cartography {
         tables.push(Table {name:"geographic_boundaries",title:["Geographic boundaries","Limites géographiques","الحدود الجغرافية","Límites geográficos","גבולות גאוגרפיים"],fields:"id,kind,classification,source_feature_id,source_country_code,country_code,source_version,scale_denominator,source,geometry",rows:json!(cartography.boundaries)});
         tables.push(Table {name:"marine_areas",title:["Marine areas","Zones marines","المناطق البحرية","Zonas marinas","אזורים ימיים"],fields:"id,kind,name,source_feature_id,source_version,scale_denominator,source,geometry",rows:json!(cartography.marine)});
+        tables.push(Table {name:"islands",title:["Islands","Îles","الجزر","Islas","איים"],fields:"id,kind,name,source_feature_id,source_version,scale_denominator,source,geometry",rows:json!(cartography.islands)});
     }
     let path = out;
     if path.exists() {
@@ -385,6 +386,17 @@ pub fn export(
             fs::write(&providers, crate::datasets::providers::REGISTRY)?;
             references.push(json!({"key":"providers","file":metadata(&providers)?}));
         }
+        if let Some(cartography) = &cartography {
+            let report = super::release_quality::build(
+                tag, snapshot, source, &catalog.cities, &cartography.boundaries, &sources,
+            )?;
+            let target = stage.join("quality.json");
+            let mut writer = BufWriter::new(File::create(&target)?);
+            serde_json::to_writer_pretty(&mut writer, &report)?;
+            writer.write_all(b"\n")?;
+            writer.flush()?;
+            references.push(json!({"key":"quality","file":metadata(&target)?}));
+        }
         if historical {
             let notice = stage.join("LICENSE-UNICODE.txt");
             fs::write(
@@ -425,7 +437,7 @@ pub fn export(
         if cartography.is_some() {
             manifest["relationships"]["geographic_boundaries.country_code"] =
                 json!("countries.code");
-            manifest["cartography"] = json!({"source":"Natural Earth","version":crate::datasets::cartography::VERSION,"scale_denominator":crate::datasets::cartography::SCALE,"license":"Public domain","scope":"Approximate cartographic coastlines, administrative boundaries and named marine areas; not authoritative legal maritime delimitation"});
+            manifest["cartography"] = json!({"source":"Natural Earth","version":crate::datasets::cartography::VERSION,"land_scale_denominator":crate::datasets::cartography::SCALE,"marine_scale_denominator":crate::datasets::cartography::MARINE_SCALE,"license":"Public domain","scope":"Approximate cartographic coastlines, administrative boundaries and named marine areas; not authoritative legal maritime delimitation"});
         }
         if historical {
             manifest["relationships"]["territory_currencies.currency_code"] =
@@ -585,6 +597,9 @@ fn dump(engine: Engine, tables: &[Table], path: &Path) -> Result<()> {
             f,
             "CREATE INDEX geo_boundaries_country ON geographic_boundaries(country_code,kind);"
         )?;
+    }
+    if tables.iter().any(|t|t.name=="islands"){
+        writeln!(f,"CREATE TABLE islands (id VARCHAR(120) PRIMARY KEY NOT NULL, kind VARCHAR(16) NOT NULL, name VARCHAR(255) NOT NULL, source_feature_id BIGINT, source_version VARCHAR(16) NOT NULL, scale_denominator BIGINT NOT NULL, source TEXT NOT NULL, geometry {json} NOT NULL){mysql};")?;
     }
     if tables.iter().any(|t| t.name == "marine_areas") {
         writeln!(
@@ -820,6 +835,7 @@ pub(crate) fn source_manifest(source: &Path, locales: &[String], tag: &str) -> R
             sources.push(json!({"source":format!("{}{}",crate::datasets::cartography::BASE,name),"version":crate::datasets::cartography::VERSION,"license":"Public domain","license_url":crate::datasets::cartography::LICENSE,"file":metadata(&source.join(name))?}));
         }
     }
+    let mut assessments=super::freshness::upstream_assessments(locales,tag)?;
     let mut upstream = super::freshness::upstream_urls(locales, tag)?;
     for entry in &mut sources {
         let file = entry["file"]["path"]
@@ -828,7 +844,9 @@ pub(crate) fn source_manifest(source: &Path, locales: &[String], tag: &str) -> R
         let url = upstream
             .remove(file)
             .ok_or_else(|| io::Error::other(format!("Source provenance not declared: {file}")))?;
+        let assessment=assessments.remove(file).ok_or_else(||io::Error::other(format!("Missing source assessment: {file}")))?;
         entry["upstream_url"] = json!(url);
+        entry["assessment"] = serde_json::to_value(assessment)?;
     }
     if !upstream.is_empty() {
         return Err(io::Error::other(

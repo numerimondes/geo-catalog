@@ -161,6 +161,7 @@ struct Entry {
     since: Option<String>,
     #[serde(default)]
     per_locale: bool,
+    assessment: super::source_assessment::Assessment,
 }
 
 #[derive(Clone, Copy, serde::Deserialize)]
@@ -226,7 +227,7 @@ fn official_https(url: &str) -> bool {
         && host.as_bytes().last().is_some_and(u8::is_ascii_alphabetic)
 }
 
-type Sources = BTreeMap<String, (Kind, Option<String>)>;
+type Sources = BTreeMap<String, (Kind, Option<String>, super::source_assessment::Assessment)>;
 
 fn expanded_sources(locales: &[String], tag: &str) -> Result<Sources> {
     let registry = Path::new(env!("CARGO_MANIFEST_DIR")).join("../data/upstream-sources.json");
@@ -234,6 +235,7 @@ fn expanded_sources(locales: &[String], tag: &str) -> Result<Sources> {
     let release = version(tag)?;
     let mut mappings = BTreeMap::new();
     for entry in entries {
+        entry.assessment.validate()?;
         if let Some(since) = &entry.since {
             if release < version(since)? {
                 continue;
@@ -275,7 +277,7 @@ fn expanded_sources(locales: &[String], tag: &str) -> Result<Sources> {
                         .file_name()
                         .and_then(|name| name.to_str())
                         != Some(file.as_str())
-                    || mappings.insert(file.clone(), (entry.kind, None)).is_some()
+                    || mappings.insert(file.clone(), (entry.kind, None, entry.assessment.clone())).is_some()
                 {
                     return Err(io::Error::other(format!(
                         "invalid or duplicate offline source: {file}"
@@ -314,7 +316,7 @@ fn expanded_sources(locales: &[String], tag: &str) -> Result<Sources> {
                 );
             }
             if mappings
-                .insert(file.clone(), (entry.kind, Some(url)))
+                .insert(file.clone(), (entry.kind, Some(url), entry.assessment.clone()))
                 .is_some()
             {
                 return Err(io::Error::other(format!("duplicate upstream source: {file}")).into());
@@ -332,8 +334,12 @@ pub(crate) fn upstream_urls(
 ) -> Result<BTreeMap<String, Option<String>>> {
     Ok(expanded_sources(locales, tag)?
         .into_iter()
-        .map(|(file, (_, url))| (file, url))
+        .map(|(file, (_, url, _))| (file, url))
         .collect())
+}
+
+pub(crate) fn upstream_assessments(locales:&[String],tag:&str)->Result<BTreeMap<String,super::source_assessment::Assessment>>{
+    Ok(expanded_sources(locales,tag)?.into_iter().map(|(file,(_,_,assessment))|(file,assessment)).collect())
 }
 
 fn configured_inputs(source: &Path, locales: &[String], tag: &str) -> Result<Vec<Input>> {
@@ -346,7 +352,7 @@ fn configured_inputs(source: &Path, locales: &[String], tag: &str) -> Result<Vec
         let provenance = entry["source"]
             .as_str()
             .ok_or_else(|| io::Error::other("source manifest is missing provenance"))?;
-        let Some((kind, url)) = mappings.remove(file) else {
+        let Some((kind, url, _)) = mappings.remove(file) else {
             return Err(io::Error::other(format!(
                 "unexpected or duplicate manifest source: {file}"
             ))
@@ -400,7 +406,7 @@ fn configured_inputs(source: &Path, locales: &[String], tag: &str) -> Result<Vec
 /// Initial download requires no local rolling input or generated manifest.
 fn bootstrap_inputs(source: &Path, locales: &[String], tag: &str) -> Result<Vec<Input>> {
     let mut inputs = Vec::new();
-    for (file, (kind, url)) in expanded_sources(locales, tag)? {
+    for (file, (kind, url, _)) in expanded_sources(locales, tag)? {
         let path = match kind {
             Kind::Input => source.join(&file),
             Kind::Telephony => telephony::snapshot(),

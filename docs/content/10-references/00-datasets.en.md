@@ -159,7 +159,7 @@ Versioned coastlines, administrative boundaries and territory polygons.
 
 **Problem.** A city coordinate or a territory identifier does not describe the outline of a geographic area.
 
-**Method and structure.** `geographic_boundaries.json` and `geographic_boundaries` preserve Natural Earth v5.1.1 geometries at 1:110 million scale. Polygon links use the catalogue's publication view; original source country codes remain available.
+**Method and structure.** `geographic_boundaries.json` and `geographic_boundaries` preserve Natural Earth v5.1.1 geometries at 1:10 million scale. Polygon links use the catalogue's publication view; original source country codes remain available.
 
 | Field | Meaning |
 | --- | --- |
@@ -180,16 +180,16 @@ Versioned coastlines, administrative boundaries and territory polygons.
 
 ::: collapsible Marine areas {icon=globe}
 
-Named oceans, seas, bays and gulfs as geographic polygons.
+Named oceans, seas, bays, gulfs, straits and channels as geographic polygons.
 
 **Problem.** Named marine geography is distinct from land territory and maritime jurisdiction.
 
-**Method.** `marine_areas.json` and `marine_areas` preserve the public-domain Natural Earth marine polygons, source names, feature IDs, version and scale.
+**Method.** `marine_areas.json` and `marine_areas` preserve the public-domain Natural Earth v5.1.1 marine polygons at 1:50 million scale, source names, feature IDs, version and scale.
 
 | Field | Meaning |
 | --- | --- |
 | `id` | Stable source feature identifier. |
-| `kind` | Ocean, sea, bay or gulf. |
+| `kind` | Ocean, sea, bay, gulf, strait, channel, reef, sound or river (source classification). |
 | `name` | Source geographic name. |
 | `source_feature_id` | Natural Earth feature identifier. |
 | `source_version` | Natural Earth release. |
@@ -198,6 +198,18 @@ Named oceans, seas, bays and gulfs as geographic polygons.
 | `geometry` | GeoJSON polygon or multipolygon. |
 
 **Limits.** Not exclusive economic zones, territorial waters, navigation charts or bathymetry.
+
+:::
+
+::: collapsible Islands and island groups {icon=map}
+
+Named islands and island groups as geographic polygons.
+
+**Problem.** A country or city code does not identify whether a settlement lies on a documented island.
+
+**Method.** `islands.json` and `islands` preserve Natural Earth v5.1.1 named island and island-group polygons (1:10 million), with stable IDs, names, upstream feature identifiers, source version and geometry. Point-in-polygon matching can identify cities on documented islands.
+
+**Limits.** The coverage is not exhaustive. A missing polygon match is not proof that a city is on the mainland.
 
 :::
 
