@@ -2,6 +2,8 @@ import { marked } from '{{asset:assets/js/marked.mjs}}';
 import DOMPurify from '{{asset:assets/js/dompurify.mjs}}';
 import hljs from '{{asset:assets/js/highlight.mjs}}';
 import { createSearch } from '{{asset:assets/js/search.mjs}}';
+import { createDropdown } from '{{asset:assets/js/dropdown.mjs}}';
+import { formatCallouts } from '{{asset:assets/js/callout.mjs}}';
 
 const payload = JSON.parse(document.querySelector('#documentation-data').textContent);
 const { repository, version, documents } = payload;
@@ -85,13 +87,15 @@ function group(label, id = label) {
   const list = node('div',undefined,'links'); container.append(list); nav.append(container);
   const result={container,list};groups.set(key,result);return result;
 }
+const mobileOptions=[];
+const mobilePicker=createDropdown(mobile,{label:'Documentation page',placeholder:'Select a page',onChange:navigate});
 function addDoc(doc) {
-  const a=routeLink(doc.id,'',doc.label);group(doc.group,doc.id).list.append(a);mobile.add(new Option(doc.label,doc.id));
+  const a=routeLink(doc.id,'',doc.label);group(doc.group,doc.id).list.append(a);mobileOptions.push({value:doc.id,label:doc.label,group:doc.group});
 }
 for (const doc of documents.filter(doc=>doc.id!=='awesome')) addDoc(doc);
-const artifacts=routeLink('artifacts','','Artifacts');group('Downloads').list.append(artifacts);mobile.add(new Option('Artifacts','artifacts'));
+const artifacts=routeLink('artifacts','','Artifacts');group('Downloads').list.append(artifacts);mobileOptions.push({value:'artifacts',label:'Artifacts',group:'Downloads'});
 for (const doc of documents.filter(doc=>doc.id==='awesome')) addDoc(doc);
-mobile.addEventListener('change',()=>navigate(mobile.value));
+mobilePicker.setOptions(mobileOptions);
 createSearch({documents,lexer:marked.lexer.bind(marked),slug,navigate});
 document.querySelector('.brand').href=href('readme');
 
@@ -144,6 +148,7 @@ function buildToc(page){
   tocObserver=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){for(const a of anchors.values())a.classList.remove('current');anchors.get(e.target)?.classList.add('current');}},{rootMargin:'-80px 0px -65% 0px'});for(const h of anchors.keys())tocObserver.observe(h);
 }
 function decorate(doc){
+  formatCallouts(article);
   buildToc(doc.id);
   wrapTables();formatCode();if(doc.id==='awesome')showAwesome();
   for(const img of article.querySelectorAll('img[src]')){
@@ -173,14 +178,14 @@ function assetList(output,selected){
 }
 async function showArtifacts(request, requestedTag){
   article.replaceChildren(node('h1','Artifacts'),node('p','Browse and download verified files from published Geo Catalog releases.'));
-  const toolbar=node('div',undefined,'release-bar'),select=node('select');select.setAttribute('aria-label','Release version');select.disabled=true;select.add(new Option('Loading releases…',''));
+  const toolbar=node('div',undefined,'release-bar'),select=node('div',undefined,'release-picker');select.id='release-picker';
   const refresh=node('button','Refresh','button');refresh.type='button';const status=node('p','Fetching live from GitHub…','release-meta'),output=node('div');toolbar.append(select,refresh);article.append(node('h2','Available releases'),toolbar,status,node('h2','Release assets'),output);
   buildToc('artifacts');
   let choice=requestedTag||store.get('release-version','');
-  function apply(list){releases=list;select.replaceChildren();for(const r of releases)select.add(new Option(r.tag_name+(r.prerelease?' (prerelease)':''),r.tag_name));if(!releases.length){select.disabled=true;output.replaceChildren(node('p','No published releases.','message'));return;}select.disabled=false;choice=releases.some(r=>r.tag_name===choice)?choice:releases[0].tag_name;select.value=choice;assetList(output,choice);}
+  const picker=createDropdown(select,{label:'Release version',placeholder:'Loading releases…',onChange:value=>{choice=value;store.set('release-version',choice);currentRoute={page:'artifacts',section:choice};writeRoute(currentRoute,true);assetList(output,choice);}});picker.setDisabled(true);
+  function apply(list){releases=list;picker.setOptions(releases.map(r=>({value:r.tag_name,label:r.tag_name+(r.prerelease?' (prerelease)':'')})));if(!releases.length){picker.setDisabled(true);output.replaceChildren(node('p','No published releases.','message'));return;}picker.setDisabled(false);choice=releases.some(r=>r.tag_name===choice)?choice:releases[0].tag_name;picker.setValue(choice);assetList(output,choice);}
   const cached=store.get('releases');if(cached&&Array.isArray(cached.items)){apply(cached.items);status.textContent=`Cached release list · ${new Date(cached.checkedAt).toLocaleString()} · refreshing…`;}
   refresh.addEventListener('click',()=>render({page:'artifacts',section:choice},false,true));
-  select.addEventListener('change',()=>{choice=select.value;store.set('release-version',choice);currentRoute={page:'artifacts',section:choice};writeRoute(currentRoute,true);assetList(output,choice);});
   try{
     controller=new AbortController();const result=[];
     for(let page=1;;page++){
@@ -193,7 +198,7 @@ async function showArtifacts(request, requestedTag){
 async function render(route,restore=false,refresh=false){
   const {page,section}=route,request=++sequence;const previous=currentRoute;currentRoute=route;controller?.abort();
   const doc=docs.get(page);for(const a of nav.querySelectorAll('a')){if(a.dataset.page===page){a.setAttribute('aria-current','page');const details=a.closest('details');if(details)details.open=true;}else a.removeAttribute('aria-current');}
-  mobile.value=page;$('current').textContent=doc?.label||'Artifacts';document.title=`${$('current').textContent} · Geo Catalog`;for(const button of copyButtons)button.hidden=!doc;
+  mobilePicker.setValue(page);mobilePicker.close();$('current').textContent=doc?.label||'Artifacts';document.title=`${$('current').textContent} · Geo Catalog`;for(const button of copyButtons)button.hidden=!doc;
   if(page===previous?.page&&doc&&!refresh){if(section)document.getElementById(section)?.scrollIntoView({block:'start'});else if(!restore)window.scrollTo(0,0);return;}
   headings.replaceChildren();article.setAttribute('aria-busy','true');
   if(page==='artifacts')void showArtifacts(request,section);else{article.innerHTML=DOMPurify.sanitize(marked.parse(doc.markdown),{USE_PROFILES:{html:true}});decorate(doc);}
