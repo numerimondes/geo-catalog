@@ -19,6 +19,8 @@ console.log(country?.label?.en); // Morocco
 console.log(country?.calling_code); // 212
 ```
 
+### Localized names and fallbacks
+
 Names are keyed by language. A localized name may be missing, so provide a fallback.
 
 ```javascript

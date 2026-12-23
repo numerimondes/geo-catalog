@@ -31,6 +31,10 @@ Start with the country code to find its extensions. Where we have verified an of
 
 A registrar's ID and registry status do not establish which extensions it can sell. IANA maintains the [registrar ID register](https://www.iana.org/assignments/registrar-ids). For a specific extension, the relevant source is its own registry or authority.
 
+### Registrar fields
+
 Geo Catalog provides `domain_registrars.json` and a matching SQL table. Each row has an IANA ID (`iana_id`), the registrar name (`name`) and the status recorded by IANA (`source_status`). The register retains accredited and terminated entries. Reserved IDs, contact details and service URLs are not included. The source data are covered by [IANA's CC0 terms for its protocol registries](https://www.iana.org/help/licensing-terms).
 
-The next step is to add the providers listed for each extension where the official source can be reused. Those records will carry their source and a verification date. For now the catalogue links to directories; it does not copy the lists or report domain availability.
+### Coverage limits
+
+The catalogue links to official provider directories. It does not copy their lists or report domain availability.

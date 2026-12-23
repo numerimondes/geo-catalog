@@ -35,6 +35,8 @@ FROM countries
 WHERE code = 'MA';
 ```
 
+### Territory-language relationships
+
 To find documented language relationships for a territory:
 
 ```sql
@@ -44,6 +46,8 @@ JOIN languages AS l ON l.code = t.language_code
 WHERE t.country_code = 'MA'
 ORDER BY l.code;
 ```
+
+### Localized names
 
 For localized names, query the `localized_labels` view. A missing translation represents unavailable source data.
 

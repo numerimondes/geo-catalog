@@ -14,7 +14,11 @@ Whenever I build an application that needs geographic or linguistic information,
 
 I created Geo Catalog to build a reference catalogue from existing reference catalogues. The challenge is not merely to gather their data, but to understand how they relate, establish consistent identifiers and preserve the evidence behind each relationship.
 
+### A reproducible reference catalogue
+
 My ambition is to make that process reproducible, idempotent, safe and verifiable. Given the same source snapshots and configuration, the generation should produce the same data. Repeating the process should not accumulate duplicate records or unintended changes. Each transformation should be explainable, and the published artifacts should be independently verifiable against their sources, manifests and checksums.
+
+### Preserving the history of the data
 
 I also want to preserve the history of the data we process. Countries and territories change, currencies change, languages evolve and their usage changes over time. A reference catalogue should help us understand not only the world as it is described today, but also how it was described at a particular point in time. In that sense, Geo Catalog is also a record of the observable world and its evolution.
 

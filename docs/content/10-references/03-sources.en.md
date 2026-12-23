@@ -8,6 +8,8 @@
 
 - [Google libphonenumber v9.0.45](https://github.com/google/libphonenumber/tree/v9.0.45) (Apache 2.0): the pinned [telephone metadata](../../../data/telephony/libphonenumber-v9.0.45/PhoneNumberMetadata.xml) and its [license](../../../data/telephony/libphonenumber-v9.0.45/LICENSE) are bundled in the repository for offline exports. Only each geographic territory’s `id` and `countryCode` are used.
 
+### Source provenance
+
 Each release manifest records the exact source digests, selected outputs, and language coverage. Sources are never altered by the exporter. Language usage is unknown when sources provide insufficient evidence. An unlabeled source name is stored under und; absent translations are not fabricated.
 
 ## Census publication calendar
@@ -17,6 +19,8 @@ operation to count and describe the people in a defined area at a reference
 date. A population and housing census also covers dwellings. The reference
 date, the date results are released, and any announced future census are
 separate facts. An announced census is not an announced publication date.
+
+### Census sources
 
 - [UNSD census calendar](https://unstats.un.org/unsd/demographic-social/census/censusdates/)
   provides the common international calendar.
@@ -30,11 +34,6 @@ separate facts. An announced census is not an announced publication date.
   connect source labels to catalogue codes. Unknown dates and unmatched rows
   remain explicit; no date is inferred from a prior cycle.
 
+### What the census index records
+
 The reference index is separate from place populations. It records announced dates where available; gaps stay unknown rather than being filled from a previous census cycle.
-
-### Catalogue scope
-
-Geo Catalog does not list or recognize the Polisario Front as a sovereign
-state. Territory names and codes retained from upstream statistical sources
-are reference identifiers; their inclusion does not imply recognition or a
-position on sovereignty.
