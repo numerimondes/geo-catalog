@@ -48,6 +48,9 @@ fn run() -> Result<()> {
         }
         return crate::datasets::providers::run(tag.as_deref());
     }
+    if op == "ci-export" {
+        return cli::ci::run(args);
+    }
     if op == "release-flow" {
         return release::run(args);
     }

@@ -1,3 +1,6 @@
 /tools/target/
 /tmp/*
 !/tmp/.gitkeep
+
+# Release artifacts are generated locally or published by GitHub Actions.
+/dist/

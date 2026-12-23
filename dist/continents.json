@@ -1,9 +1,0 @@
-[
-{"code":"AF","label":{"ar":"أفريقيا","en":"Africa","fr":"Afrique","he":"אפריקה"},"world_id":"earth"},
-{"code":"AN","label":{"ar":"القارة القطبية الجنوبية","en":"Antarctica","fr":"Antarctique","he":"אנטארקטיקה"},"world_id":"earth"},
-{"code":"AS","label":{"ar":"آسيا","en":"Asia","fr":"Asie","he":"אסיה"},"world_id":"earth"},
-{"code":"EU","label":{"ar":"أوروبا","en":"Europe","fr":"Europe","he":"אירופה"},"world_id":"earth"},
-{"code":"NA","label":{"ar":"أمريكا الشمالية","en":"North America","fr":"Amérique du Nord","he":"אמריקה הצפונית"},"world_id":"earth"},
-{"code":"OC","label":{"ar":"أوقيانوسيا","en":"Oceania","fr":"Océanie","he":"אוקיאניה"},"world_id":"earth"},
-{"code":"SA","label":{"ar":"أمريكا الجنوبية","en":"South America","fr":"Amérique du Sud","he":"אמריקה הדרומית"},"world_id":"earth"}
-]

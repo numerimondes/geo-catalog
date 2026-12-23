@@ -130,10 +130,21 @@ pub fn run(tag: Option<&str>) -> Result<()> {
             );
             continue;
         }
-        let url = format!(
-            "{}/{tag}/dist/manifest.json",
-            provider.base_url.trim_end_matches('/')
-        );
+        // Previously published tags used committed dist files.
+        let url =
+            if provider.name == "GitHub" && !crate::datasets::territory_languages::required(tag) {
+                let repo = provider
+                    .base_url
+                    .strip_prefix("https://github.com/")
+                    .and_then(|v| v.strip_suffix("/releases/download"))
+                    .ok_or_else(|| io::Error::other("Invalid GitHub release provider base"))?;
+                format!("https://raw.githubusercontent.com/{repo}/{tag}/dist/manifest.json")
+            } else {
+                format!(
+                    "{}/{tag}/manifest.json",
+                    provider.base_url.trim_end_matches('/')
+                )
+            };
         let manifest: serde_json::Value = serde_json::from_slice(&get(&url)?)?;
         if manifest["tag"].as_str() != Some(tag) {
             return Err(

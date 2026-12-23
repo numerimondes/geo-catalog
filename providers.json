@@ -6,7 +6,7 @@
       "support": "https://github.com/numerimondes/geo-catalog/issues",
       "status": "https://www.githubstatus.com/"
     },
-    "base_url": "https://raw.githubusercontent.com/numerimondes/geo-catalog",
+    "base_url": "https://github.com/numerimondes/geo-catalog/releases/download",
     "requires_api_key": false
   },
   {

@@ -125,6 +125,6 @@ Sources: [ISO 639](https://www.iso.org/iso-639-language-code) and
 [Glottolog GlottoScope](https://glottolog.org/langdoc/status).
 
 Run `./platform.sh providers` for local schema/contract checks and
-`./platform.sh providers v0.2.1` for live checks against an existing published
-tag. Provider bases serve `/{tag}/dist/manifest.json` and the listed artifacts,
+`./platform.sh providers v0.2.2` for live checks once that release is published.
+The legacy tag v0.2.1 remains available via its committed dist files. Provider bases serve `/{tag}/manifest.json` and the listed artifacts,
 including the provider registry itself. No inactive provider is queried.

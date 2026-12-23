@@ -12,6 +12,7 @@ use std::{
     fs::{self, File},
     io::{self, BufWriter, Read, Write},
     path::{Path, PathBuf},
+    process::{Command, Stdio},
 };
 
 pub(crate) struct Table {
@@ -333,7 +334,21 @@ pub fn export(
         for engine in [Engine::Postgres, Engine::Sqlite, Engine::Mysql] {
             let filename = stage.join(format!("{}.sql", engine.name()));
             dump(engine, &tables, &filename)?;
-            sql.push(json!({"engine":engine.name(),"file":metadata(&filename)?}));
+            if crate::datasets::territory_languages::required(tag) {
+                let compressed = stage.join(format!("{}.sql.gz", engine.name()));
+                let status = Command::new("gzip")
+                    .args(["-n", "-9", "-c"])
+                    .arg(&filename)
+                    .stdout(Stdio::from(File::create(&compressed)?))
+                    .status()?;
+                if !status.success() {
+                    return Err(io::Error::other("SQL compression failed").into());
+                }
+                sql.push(json!({"engine":engine.name(),"compression":"gzip","file":metadata(&compressed)?,"uncompressed":metadata(&filename)?}));
+                fs::remove_file(filename)?;
+            } else {
+                sql.push(json!({"engine":engine.name(),"file":metadata(&filename)?}));
+            }
         }
         let sources = source_manifest(source, locales, tag)?;
         // Keep the calendar separate from place populations: the figures and
@@ -426,6 +441,13 @@ pub fn export(
         serde_json::to_writer_pretty(&mut file, &manifest)?;
         file.write_all(b"\n")?;
         file.flush()?;
+        if crate::datasets::territory_languages::required(tag) {
+            let mut files: Vec<_> = fs::read_dir(&stage)?
+                .map(|entry| entry.map(|e| e.path()))
+                .collect::<io::Result<_>>()?;
+            files.sort();
+            fs::write(stage.join("SHA256SUMS"), checksum_text(&files)?)?;
+        }
         fs::rename(&stage, path)?;
         Ok(())
     })();
@@ -443,7 +465,24 @@ pub(crate) fn verify_sql_for_rows(tables: &[Table], bundle: &Path, scratch: &Pat
         let file = format!("{}.sql", engine.name());
         let rendered = scratch.join(&file);
         dump(engine, tables, &rendered)?;
-        if metadata(&rendered)? != metadata(&bundle.join(&file))? {
+        let compressed = bundle.join(format!("{file}.gz"));
+        let original = if compressed.is_file() {
+            let decoded = scratch.join(format!("{file}.decoded"));
+            let status = Command::new("gzip")
+                .args(["-dc", "--"])
+                .arg(&compressed)
+                .stdout(Stdio::from(File::create(&decoded)?))
+                .status()?;
+            if !status.success() {
+                return Err(io::Error::other("Cannot decompress SQL artifact").into());
+            }
+            decoded
+        } else {
+            bundle.join(&file)
+        };
+        let expected = metadata(&rendered)?;
+        let actual = metadata(&original)?;
+        if expected["bytes"] != actual["bytes"] || expected["sha256"] != actual["sha256"] {
             return Err(io::Error::other(format!(
                 "{file} differs from the verified JSON datasets"
             ))
@@ -779,6 +818,21 @@ fn hex(data: &[u8]) -> String {
     out
 }
 
+fn checksum_text(files: &[PathBuf]) -> Result<String> {
+    let mut files = files.to_vec();
+    files.sort();
+    let mut text = String::new();
+    for file in files {
+        let data = metadata(&file)?;
+        text.push_str(&format!(
+            "{}  {}\n",
+            data["sha256"].as_str().unwrap(),
+            data["path"].as_str().unwrap()
+        ));
+    }
+    Ok(text)
+}
+
 /// Select only manifest-listed artifacts and verify their export-time identity.
 /// This catches stale/modified assets before preview or upload; it does not sign them.
 pub fn release_files(dir: &Path, tag: &str, flat: bool) -> Result<Vec<PathBuf>> {
@@ -826,6 +880,13 @@ pub fn release_files(dir: &Path, tag: &str, flat: bool) -> Result<Vec<PathBuf>> 
             }
             files.push(file);
         }
+    }
+    if crate::datasets::territory_languages::required(tag) {
+        let sums = dir.join("SHA256SUMS");
+        if fs::read_to_string(&sums)? != checksum_text(&files)? {
+            return Err(io::Error::other("SHA256SUMS does not match the verified assets").into());
+        }
+        files.push(sums);
     }
     Ok(files)
 }
