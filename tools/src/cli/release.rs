@@ -1,5 +1,8 @@
 //! Local version/tag orchestration. GitHub Actions now owns generation and publication.
-use super::{terminal, workspace};
+use super::{
+    terminal::{self, paint, Tone},
+    workspace,
+};
 use crate::{datasets::geography::Result, pipeline::export};
 use std::{
     fs,
@@ -35,7 +38,12 @@ pub fn run(args: impl Iterator<Item = String>) -> Result<()> {
         .find(|tag| terminal::validate_tag(tag).is_ok())
         .unwrap_or("v0.0.0");
     let tag = next_version(old, &bump)?;
-    println!("Geo Catalog {old} -> {tag}");
+    terminal::heading("Geo Catalog release");
+    println!(
+        "  {} -> {}",
+        paint(Tone::Accent, old),
+        paint(Tone::Success, &tag)
+    );
     if preview {
         if let Some(bundle) = requested_bundle {
             super::ci::verify(&tag, &bundle)?;
@@ -50,9 +58,16 @@ pub fn run(args: impl Iterator<Item = String>) -> Result<()> {
                 stamp.as_ref().map(|_| source.as_path()),
                 stamp.as_deref().map(str::trim),
             )?;
-            println!("Verified preview: {}", out.display());
+            println!(
+                "  {} Verified preview: {}",
+                paint(Tone::Success, "[OK]"),
+                out.display()
+            );
         }
-        println!("Preview only. No Git tags or release assets published.");
+        println!(
+            "  {} Preview only. No Git tags or release assets published.",
+            paint(Tone::Accent, "[..]")
+        );
         return Ok(());
     }
     if requested_bundle.is_some() {
@@ -83,20 +98,24 @@ pub fn run(args: impl Iterator<Item = String>) -> Result<()> {
         );
     }
     println!(
-        "Push annotated tag {tag}; GitHub Actions will generate, test and publish the release."
+        "  {} Push annotated tag {tag}; GitHub Actions will generate, test and publish the release.",
+        paint(Tone::Warning, "[!!]")
     );
-    super::display::prompt("Continue? [y/N]");
+    super::display::prompt(&paint(Tone::Warning, "  Continue? [y/N]"));
     io::stdout().flush()?;
     let mut answer = String::new();
     io::stdin().read_line(&mut answer)?;
     if !matches!(answer.trim().to_ascii_lowercase().as_str(), "y" | "yes") {
-        println!("Cancelled.");
+        println!("  {} Cancelled.", paint(Tone::Warning, "[--]"));
         return Ok(());
     }
     let annotation = format!("Release Geo Catalog {tag}");
     git(&["tag", "-a", &tag, "-m", &annotation])?;
     git(&["push", "origin", &tag_ref])?;
-    println!("Tag {tag} pushed. Monitor GitHub Actions for the verified release.");
+    println!(
+        "  {} Tag {tag} pushed. Monitor GitHub Actions for the verified release.",
+        paint(Tone::Success, "[OK]")
+    );
     Ok(())
 }
 

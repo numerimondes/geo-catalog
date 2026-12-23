@@ -3,6 +3,12 @@ set -euo pipefail
 cd -- "$(dirname -- "$0")"
 manifest=tools/Cargo.toml
 export TMPDIR="$PWD/tmp"
+# Respect terminal capability and the standard color opt-outs.
+if [[ -t 1 && ! -v NO_COLOR && ${CLICOLOR:-1} != 0 && ${TERM:-} != dumb ]]; then
+    title=$'\033[1;35m'; accent=$'\033[36m'; warning=$'\033[33m'; reset=$'\033[0m'
+else
+    title=; accent=; warning=; reset=
+fi
 operation=help
 if (( $# )); then operation=$1; fi
 case "$operation" in
@@ -13,7 +19,15 @@ case "$operation" in
     calendar) exec cargo run --locked --quiet --manifest-path "$manifest" --bin geo-catalog-export -- "$@" ;;
     test) shift; exec cargo test --locked --manifest-path "$manifest" -- "$@" ;;
     help|-h|--help)
-        printf '%s\n' 'GEO CATALOG' '' '  release     Prepare the next Git tag (GitHub Actions publishes assets)' '  export      Generate and validate a release bundle' '  verify      Verify an existing release bundle' '' 'Maintenance:' '  calendar    Review or refresh official source dates' '  providers   Validate providers [published-tag for live checks]' '  test        Run the Rust tests'
+        printf '%sGEO CATALOG%s\n\n' "$title" "$reset"
+        command_help() { printf '  %s%-11s%s %s\n' "$accent" "$1" "$reset" "$2"; }
+        command_help release 'Prepare the next Git tag (GitHub Actions publishes assets)'
+        command_help export 'Generate and validate a release bundle'
+        command_help verify 'Verify an existing release bundle'
+        printf '\n%sMaintenance:%s\n' "$title" "$reset"
+        command_help calendar 'Review or refresh official source dates'
+        command_help providers 'Validate providers [published-tag for live checks]'
+        command_help test 'Run the Rust tests'
         ;;
-    *) printf '%s\n' 'Unknown command. Run ./platform.sh help.' >&2; exit 2 ;;
+    *) printf '%sUnknown command.%s Run ./platform.sh help.\n' "$warning" "$reset" >&2; exit 2 ;;
 esac

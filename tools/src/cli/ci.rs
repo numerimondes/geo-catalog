@@ -24,6 +24,7 @@ pub fn prepare(
     if !crate::datasets::territory_languages::required(tag) {
         return Err(io::Error::other("Release assets are available beginning with v0.2.2").into());
     }
+    terminal::heading("Generate release bundle");
     let locales = ["ar", "en", "es", "fr", "he"].map(str::to_owned);
     let run = workspace::allocate("ci")?;
     let result = (|| -> Result<()> {
@@ -68,6 +69,7 @@ pub fn prepare(
 
 pub fn verify(tag: &str, out: &Path) -> Result<()> {
     terminal::validate_tag(tag)?;
+    terminal::heading("Verify release bundle");
     let run = workspace::allocate("audit")?;
     let result = (|| -> Result<()> {
         super::release::public_assets(out, tag)?;
