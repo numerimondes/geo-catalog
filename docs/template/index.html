@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Geo Catalog · Documentation</title>
+  <script>{{include:assets/js/docs-bootstrap.js}}</script>
+  <style>{{include:assets/css/halogen.css}}
+{{include:assets/css/docs.css}}</style>
+</head>
+<body>
+{{include:template/partials/topbar.html}}
+<div class="layout">
+  <aside class="sidebar" aria-label="Documentation navigation">
+    <button class="search control" id="search-trigger" type="button" aria-label="Search documentation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><span>Search documentation</span><kbd>Ctrl K</kbd></button>
+    <nav id="documents" aria-label="Documentation pages"></nav>
+    <select class="mobile" id="mobile" aria-label="Documentation page"></select>
+  </aside>
+  <main><div class="article-container">
+    <div class="doc-toolbar"><div class="breadcrumb">Documentation <span>/</span> <span id="current"></span></div><button class="copy-markdown control mobile-copy" data-copy-markdown type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V4H4v12h4"/></svg><span>Copy as Markdown</span></button></div>
+    <article id="article" aria-live="polite" aria-busy="true"></article><noscript><p>JavaScript is required to view the documentation.</p></noscript>
+  </div></main>
+  <aside class="toc" aria-label="On this page"><button class="copy-markdown control" data-copy-markdown type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V4H4v12h4"/></svg><span>Copy as Markdown</span></button><p class="caption">On this page</p><nav class="links" id="headings"></nav></aside>
+</div>
+{{include:template/search.html}}
+{{include:template/partials/footer.html}}
+<script type="application/json" id="documentation-data">{{documents}}</script>
+<script type="module">{{include:assets/js/docs.mjs}}</script>
+</body>
+</html>

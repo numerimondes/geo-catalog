@@ -4,3 +4,6 @@
 
 # Release artifacts are generated locally or published by GitHub Actions.
 /dist/
+
+# Generated documentation website; source is docs/template and docs/content.
+/docs/site/

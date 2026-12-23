@@ -17,6 +17,7 @@ case "$operation" in
     export) shift; exec cargo run --locked --quiet --manifest-path "$manifest" --bin geo-catalog-export -- ci-export "$@" ;;
     verify) shift; exec cargo run --locked --quiet --manifest-path "$manifest" --bin geo-catalog-export -- ci-export --verify-only "$@" ;;
     calendar) exec cargo run --locked --quiet --manifest-path "$manifest" --bin geo-catalog-export -- "$@" ;;
+    docs) shift; exec node scripts/build-docs.mjs "$@" ;;
     test) shift; exec cargo test --locked --manifest-path "$manifest" -- "$@" ;;
     help|-h|--help)
         printf '%sGEO CATALOG%s\n\n' "$title" "$reset"
@@ -24,6 +25,7 @@ case "$operation" in
         command_help release 'Choose and confirm a release tag (GitHub Actions publishes assets)'
         command_help export 'Generate and validate a release bundle'
         command_help verify 'Verify an existing release bundle'
+        command_help docs 'Generate the standalone documentation HTML'
         printf '\n%sMaintenance:%s\n' "$title" "$reset"
         command_help calendar 'Review or refresh official source dates'
         command_help providers 'Validate providers [published-tag for live checks]'
