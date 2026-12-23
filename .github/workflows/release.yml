@@ -41,10 +41,12 @@ jobs:
       - name: Test Rust tools
         run: cargo test --locked --manifest-path tools/Cargo.toml --bins
       - name: Generate, compress and verify all SQL and JSON
-        run: ./platform.sh ci-export --tag "$TAG" --out tmp/ci-dist
+        run: ./platform.sh export --tag "$TAG" --out tmp/ci-dist
       - name: Verify every SHA-256
         working-directory: tmp/ci-dist
         run: sha256sum --check SHA256SUMS
+      - name: Preview release description
+        run: scripts/release-notes.sh "$TAG" tmp/ci-dist/manifest.json >> "$GITHUB_STEP_SUMMARY"
       - name: Store verified bundle
         uses: actions/upload-artifact@v4
         with:
@@ -63,6 +65,10 @@ jobs:
     env:
       TAG: ${{ github.ref_name }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
       - uses: actions/download-artifact@v4
         with:
           name: geo-catalog-${{ env.TAG }}
@@ -75,4 +81,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          gh release create "$TAG" --verify-tag --generate-notes --title "Geo Catalog $TAG" dist/*
+          scripts/publish-release.sh "$TAG"

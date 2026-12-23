@@ -95,31 +95,3 @@ pub fn verify_bundle_identity(
     }
     Ok(())
 }
-
-fn git_blob(reference: &str, path: &str) -> io::Result<Option<Vec<u8>>> {
-    let output = std::process::Command::new("git")
-        .args(["show", &format!("{reference}:{path}")])
-        .output()?;
-    Ok(output.status.success().then_some(output.stdout))
-}
-
-/// Read a committed bundle. A partial flat layout is an error, never a fallback.
-pub fn committed_bundle(
-    reference: &str,
-    tag: &str,
-) -> io::Result<Option<(Vec<u8>, Option<Vec<u8>>)>> {
-    let manifest = git_blob(reference, "dist/manifest.json")?;
-    let version = git_blob(reference, "dist/VERSION")?;
-    if manifest.is_some() || version.is_some() {
-        let manifest = manifest
-            .ok_or_else(|| io::Error::other("Committed dist/VERSION has no manifest.json"))?;
-        verify_bundle_identity(&manifest, version.as_deref(), tag, true)?;
-        return Ok(Some((manifest, version)));
-    }
-    let Some(manifest) = git_blob(reference, &format!("dist/{tag}/manifest.json"))? else {
-        return Ok(None);
-    };
-    let version = git_blob(reference, &format!("dist/{tag}/VERSION"))?;
-    verify_bundle_identity(&manifest, version.as_deref(), tag, false)?;
-    Ok(Some((manifest, version)))
-}

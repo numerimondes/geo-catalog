@@ -85,7 +85,7 @@ pub fn run(args: impl Iterator<Item = String>) -> Result<()> {
     println!(
         "Push annotated tag {tag}; GitHub Actions will generate, test and publish the release."
     );
-    print!("Continue? [y/N] ");
+    super::display::prompt("Continue? [y/N]");
     io::stdout().flush()?;
     let mut answer = String::new();
     io::stdin().read_line(&mut answer)?;
