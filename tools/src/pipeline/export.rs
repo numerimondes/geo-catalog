@@ -303,7 +303,8 @@ pub fn export(
     fs::create_dir(&stage)?;
     let result = (|| -> Result<()> {
         let mut datasets = Vec::new();
-        for table in &tables {
+        for (i, table) in tables.iter().enumerate() {
+            println!("    [dataset {}/{}] {}", i + 1, tables.len(), table.name);
             let filename = stage.join(format!("{}.json", table.name));
             let mut file = BufWriter::new(File::create(&filename)?);
             let records = table
@@ -332,10 +333,23 @@ pub fn export(
             datasets.push(json!({"key":table.name,"label":label,"rows":records.len(),"label_coverage":coverage,"file":metadata(&filename)?}));
         }
         let mut sql = Vec::new();
-        for engine in [Engine::Postgres, Engine::Sqlite, Engine::Mysql] {
+        let engines = [Engine::Postgres, Engine::Sqlite, Engine::Mysql];
+        for (i, engine) in engines.iter().copied().enumerate() {
+            println!(
+                "    [SQL {}/{}] Generate {}",
+                i + 1,
+                engines.len(),
+                engine.name()
+            );
             let filename = stage.join(format!("{}.sql", engine.name()));
             dump(engine, &tables, &filename)?;
             if crate::datasets::territory_languages::required(tag) {
+                println!(
+                    "    [SQL {}/{}] Compress {}",
+                    i + 1,
+                    engines.len(),
+                    engine.name()
+                );
                 let compressed = stage.join(format!("{}.sql.gz", engine.name()));
                 let status = Command::new("gzip")
                     .args(["-n", "-9", "-c"])
@@ -351,6 +365,7 @@ pub fn export(
                 sql.push(json!({"engine":engine.name(),"file":metadata(&filename)?}));
             }
         }
+        println!("    [metadata] Generate provenance, references and checksums");
         let sources = source_manifest(source, locales, tag)?;
         // Keep the calendar separate from place populations: the figures and
         // dates belong to a different statistical source and reference period.

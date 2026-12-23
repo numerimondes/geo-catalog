@@ -151,7 +151,7 @@ pub(crate) fn verify(path: &Path, run: &Path, tag: &str) -> Result<()> {
     let mut seen = BTreeSet::new();
     let mut tables = Vec::with_capacity(entries.len());
     // The manifest is not the schema. Only datasets with an explicit output contract are used.
-    for entry in entries {
+    for (i, entry) in entries.iter().enumerate() {
         let name = entry["key"]
             .as_str()
             .ok_or_else(|| invalid("Invalid dataset name"))?;
@@ -162,6 +162,7 @@ pub(crate) fn verify(path: &Path, run: &Path, tag: &str) -> Result<()> {
         if !seen.insert(name) || entry["file"]["path"] != format!("{name}.json") {
             return Err(invalid(format!("Duplicate or misnamed dataset {name}")).into());
         }
+        println!("      [dataset {}/{}] Check {name}", i + 1, entries.len());
         let rows = read(&path.join(format!("{name}.json")))?;
         let array = rows
             .as_array()
@@ -330,6 +331,7 @@ pub(crate) fn verify(path: &Path, run: &Path, tag: &str) -> Result<()> {
     drop(tables);
     println!("      SQL: all three files match the staged JSON.");
 
+    println!("      [SQL import 1/3] SQLite");
     let db = Connection::open_in_memory()?;
     db.execute_batch("PRAGMA foreign_keys=ON; PRAGMA trusted_schema=OFF;")?;
     db.execute_batch(&fs::read_to_string(sql_dir.join("sqlite.sql"))?)?;
@@ -345,7 +347,7 @@ pub(crate) fn verify(path: &Path, run: &Path, tag: &str) -> Result<()> {
             return Err(invalid(format!("SQLite row count mismatch: {name}")).into());
         }
     }
-    println!("      SQLite: full import, row counts and foreign keys passed.");
+    println!("      [1/3 OK] SQLite: full import, row counts and foreign keys passed.");
     sql_engines::verify(&sql_dir, tag, &expected)?;
     fs::remove_dir_all(sql_dir)?;
     Ok(())

@@ -22,13 +22,28 @@ pub(crate) fn verify(bundle: &Path, tag: &str, expected: &[(&str, u64)]) -> Resu
     {
         return Err(io::Error::other("Invalid table names for SQL verification").into());
     }
-    let path = crate::cli::workspace::scratch()
-        .canonicalize()?
-        .join(format!(
-            "sql-{}-{:x}",
-            std::process::id(),
-            SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos() as u32
-        ));
+    // Database daemons may be confined to specific paths by the host (for
+    // example Ubuntu's MariaDB AppArmor profile). CI can supply a private,
+    // explicitly authorized scratch directory without relaxing that profile
+    // or changing ordinary repository-local exports.
+    let scratch_parent = match env::var_os("GEO_CATALOG_SQL_SCRATCH") {
+        Some(path) => {
+            let path = PathBuf::from(path);
+            if !path.is_absolute() || !path.is_dir() {
+                return Err(io::Error::other(
+                    "GEO_CATALOG_SQL_SCRATCH must name an existing absolute directory",
+                )
+                .into());
+            }
+            path
+        }
+        None => crate::cli::workspace::scratch(),
+    };
+    let path = scratch_parent.canonicalize()?.join(format!(
+        "sql-{}-{:x}",
+        std::process::id(),
+        SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos() as u32
+    ));
     fs::create_dir_all(path.parent().expect("SQL scratch has parent"))?;
     {
         use std::os::unix::fs::DirBuilderExt as _;
@@ -40,10 +55,12 @@ pub(crate) fn verify(bundle: &Path, tag: &str, expected: &[(&str, u64)]) -> Resu
             io::Error::other("Geo Catalog path too long for private database sockets").into(),
         );
     }
-    eprintln!("      {tag}: import PostgreSQL artifact and verify all tables");
+    eprintln!("      [SQL import 2/3] {tag}: PostgreSQL");
     postgres(&scratch.0, &bundle.join("postgresql.sql"), expected)?;
-    eprintln!("      {tag}: import MySQL artifact with MariaDB and verify all tables");
+    eprintln!("      [2/3 OK] PostgreSQL: all tables verified");
+    eprintln!("      [SQL import 3/3] {tag}: MySQL with MariaDB");
     mariadb(&scratch.0, &bundle.join("mysql.sql"), expected)?;
+    eprintln!("      [3/3 OK] MariaDB: all tables verified");
     Ok(())
 }
 
@@ -235,12 +252,14 @@ fn mariadb(root: &Path, artifact: &Path, expected: &[(&str, u64)]) -> Result<()>
     let socket = root.join("m.sock");
     require(
         command(&init)
+            .current_dir(root)
             .args([
                 "--no-defaults",
                 "--auth-root-authentication-method=normal",
                 "--skip-test-db",
             ])
-            .arg(setting("--datadir=", &data)),
+            .arg(setting("--datadir=", &data))
+            .arg(setting("--tmpdir=", root)),
         "MariaDB database initialization",
     )?;
     let client = || {
@@ -258,6 +277,7 @@ fn mariadb(root: &Path, artifact: &Path, expected: &[(&str, u64)]) -> Result<()>
     };
     let mut launch = command(&executable);
     launch
+        .current_dir(root)
         .args(["--no-defaults", "--skip-networking"])
         .arg(setting("--datadir=", &data))
         .arg(setting("--socket=", &socket))
@@ -326,4 +346,24 @@ fn compare(command: &mut Command, expected: &[(&str, u64)], engine: &str) -> Res
         return Err(io::Error::other(format!("{engine} returned unexpected tables")).into());
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Fast preflight: run the same disposable server and import path as the
+    /// full release, before downloading hundreds of megabytes of source data.
+    #[test]
+    #[ignore = "requires PostgreSQL and MariaDB executables"]
+    fn disposable_sql_preflight() {
+        let fixture = Scratch(crate::cli::workspace::allocate("sql-preflight").unwrap());
+        fs::write(fixture.0.join("postgresql.sql"), "CREATE SCHEMA geo_catalog; CREATE TABLE geo_catalog.probe (id INTEGER PRIMARY KEY); INSERT INTO geo_catalog.probe VALUES (1);\n").unwrap();
+        fs::write(
+            fixture.0.join("mysql.sql"),
+            "CREATE TABLE probe (id INTEGER PRIMARY KEY); INSERT INTO probe VALUES (1);\n",
+        )
+        .unwrap();
+        verify(&fixture.0, "preflight", &[("probe", 1)]).unwrap();
+    }
 }

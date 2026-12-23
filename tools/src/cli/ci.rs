@@ -28,6 +28,7 @@ pub fn prepare(
     let locales = ["ar", "en", "es", "fr", "he"].map(str::to_owned);
     let run = workspace::allocate("ci")?;
     let result = (|| -> Result<()> {
+        println!("  [1/4] Prepare and verify source data");
         let fetched = run.join("sources");
         let date;
         let source = if let Some(source) = local_source {
@@ -48,7 +49,9 @@ pub fn prepare(
             date.trim()
         };
         crate::validate_snapshot(stamp)?;
+        println!("  [2/4] Load source catalog");
         let catalogue = Catalog::read(source, &locales)?;
+        println!("  [3/4] Generate and compress release artifacts");
         export::export(
             catalogue,
             source,
@@ -58,7 +61,9 @@ pub fn prepare(
             tag,
             Some(&index::data_file("census-countries.json")),
         )?;
+        println!("  [4/4] Validate generated release bundle");
         verify(tag, out)?;
+        println!("  Export complete: 4/4 steps.");
         Ok(())
     })();
     if result.is_ok() {
@@ -72,9 +77,13 @@ pub fn verify(tag: &str, out: &Path) -> Result<()> {
     terminal::heading("Verify release bundle");
     let run = workspace::allocate("audit")?;
     let result = (|| -> Result<()> {
+        println!("  [1/3] Check manifest, artifact completeness and SHA-256");
         outputs::verify_release_assets(out, tag)?;
+        println!("  [2/3] Audit data quality");
         quality::recruitment_with_report(out, Some(&run))?;
+        println!("  [3/3] Validate JSON and import all SQL engines");
         outputs::verify(out, &run, tag)?;
+        println!("  Verification complete: 3/3 steps.");
         Ok(())
     })();
     if result.is_ok() {

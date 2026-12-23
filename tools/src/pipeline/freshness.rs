@@ -1,6 +1,6 @@
 //! Fail-closed checks of the exact bytes used to generate a candidate release.
 use crate::cli::display::{console_eprintln as eprintln, console_println as println};
-use crate::cli::terminal::{Tone, paint};
+use crate::cli::terminal::{paint, Tone};
 use crate::datasets::{geography::Result, provider_directories, telephony};
 use sha2::{Digest, Sha256};
 use std::{
@@ -461,7 +461,10 @@ pub(crate) fn refresh(
 fn process(inputs: &[Input], staged: Option<&Path>) -> Result<bool> {
     let mut any_changed = false;
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
-    for batch in inputs.chunks(PARALLEL) {
+    let total = inputs.len();
+    let mut completed = 0;
+    println!("  Source checks: {total} total, up to {PARALLEL} in parallel.");
+    for (batch_index, batch) in inputs.chunks(PARALLEL).enumerate() {
         let (failures, changes) = thread::scope(|scope| {
             let (send, receive) = mpsc::channel();
             let mut current = vec![Some(("connect", Instant::now())); batch.len()];
@@ -482,19 +485,22 @@ fn process(inputs: &[Input], staged: Option<&Path>) -> Result<bool> {
                     Ok(Progress::Stage(i, stage)) => {
                         current[i] = Some((stage, Instant::now()));
                         let path = batch[i].path.strip_prefix(&root).unwrap_or(&batch[i].path);
+                        let number = batch_index * PARALLEL + i + 1;
                         println!(
-                            "    {} {}: {stage}",
+                            "    {} [source {number}/{total}] {}: {stage}",
                             paint(Tone::Accent, "[..]"),
                             path.display()
                         );
                     }
                     Ok(Progress::Done(i, result)) => {
                         current[i] = None;
+                        completed += 1;
+                        let remaining = total - completed;
                         let input = &batch[i];
                         let path = input.path.strip_prefix(&root).unwrap_or(&input.path);
                         match result {
                             Ok(Outcome::Matched(bytes)) => println!(
-                                "    {} {}: identical SHA-256 ({bytes} bytes)",
+                                "    {} [{completed}/{total}, {remaining} left] {}: identical SHA-256 ({bytes} bytes)",
                                 paint(Tone::Success, "[OK]"),
                                 path.display()
                             ),
@@ -505,7 +511,7 @@ fn process(inputs: &[Input], staged: Option<&Path>) -> Result<bool> {
                             }) => {
                                 if staged.is_some() && input.rolling {
                                     println!(
-                                        "    {} {}: updated in stage ({local} -> {online} bytes)",
+                                        "    {} [{completed}/{total}, {remaining} left] {}: updated in stage ({local} -> {online} bytes)",
                                         paint(Tone::Success, "[OK]"),
                                         path.display()
                                     );
@@ -513,7 +519,7 @@ fn process(inputs: &[Input], staged: Option<&Path>) -> Result<bool> {
                                     continue;
                                 }
                                 eprintln!(
-                                    "    {} {}: changed ({proof}; local {local}, online {online} bytes)",
+                                    "    {} [{completed}/{total}, {remaining} left] {}: changed ({proof}; local {local}, online {online} bytes)",
                                     paint(Tone::Warning, "[FAIL]"),
                                     path.display()
                                 );
@@ -521,7 +527,7 @@ fn process(inputs: &[Input], staged: Option<&Path>) -> Result<bool> {
                             }
                             Err(error) => {
                                 eprintln!(
-                                    "    {} {}: {error} | {}",
+                                    "    {} [{completed}/{total}, {remaining} left] {}: {error} | {}",
                                     paint(Tone::Warning, "[FAIL]"),
                                     path.display(),
                                     input.url
@@ -536,7 +542,8 @@ fn process(inputs: &[Input], staged: Option<&Path>) -> Result<bool> {
                                 let path =
                                     batch[i].path.strip_prefix(&root).unwrap_or(&batch[i].path);
                                 println!(
-                                    "         {}: {stage} ({}s)",
+                                    "      [source {}/{total}; {completed}/{total} done] {}: {stage} ({}s)",
+                                    batch_index * PARALLEL + i + 1,
                                     path.display(),
                                     time.elapsed().as_secs()
                                 );
@@ -556,6 +563,7 @@ fn process(inputs: &[Input], staged: Option<&Path>) -> Result<bool> {
             return Err(io::Error::other(format!("Release stopped: {failures} source(s) changed or could not be verified. Remaining batches were not checked. No input was overwritten.")).into());
         }
     }
+    println!("  Source checks complete: {completed}/{total}.");
     Ok(any_changed)
 }
 
@@ -566,24 +574,18 @@ mod tests {
     #[test]
     fn publisher_urls_come_from_the_registry_and_are_not_applied_to_curated_data() {
         let urls = upstream_urls(&["en".into()], "v0.2.1").unwrap();
-        assert!(
-            urls["cities500.zip"]
-                .as_deref()
-                .unwrap()
-                .starts_with("https://")
-        );
-        assert!(
-            urls["cldr-en.xml"]
-                .as_deref()
-                .unwrap()
-                .ends_with("/main/en.xml")
-        );
-        assert!(
-            urls["PhoneNumberMetadata.xml"]
-                .as_deref()
-                .unwrap()
-                .contains("/v9.0.45/")
-        );
+        assert!(urls["cities500.zip"]
+            .as_deref()
+            .unwrap()
+            .starts_with("https://"));
+        assert!(urls["cldr-en.xml"]
+            .as_deref()
+            .unwrap()
+            .ends_with("/main/en.xml"));
+        assert!(urls["PhoneNumberMetadata.xml"]
+            .as_deref()
+            .unwrap()
+            .contains("/v9.0.45/"));
         assert_eq!(urls["domain-provider-directories.json"], None);
     }
 }
