@@ -1,13 +1,15 @@
 # Geo Catalog
 
-Geo Catalog is an open reference catalogue for places, languages, calling codes and currencies. It includes countries and territories, regions and cities, with names in several languages where the sources provide them. It also records when currencies were used, so a lookup can answer for a specific date rather than just for today.
+Geo Catalog provides geographic and linguistic reference data, including territories, administrative divisions, cities, languages, currencies, international calling codes and internet domain extensions.
 
-## What makes Geo Catalog different?
+## What Geo Catalog provides
 
-- **A country is not a language.** Languages and their regional variants are linked to territories using documented evidence, including oral usage, writing systems and official status where available.
-- **More than a list of places.** Alongside geography, the catalogue includes international dialing codes, historical currency usage, domain extensions and registrar references, language vitality and grammatical rules.
-- **A shared, interoperable reference.** Stable identifiers and relationships connect the same datasets in JSON, PostgreSQL, SQLite and MySQL; applications can consume them without maintaining separate lookup tables.
-- **Verifiable and portable.** Each release records source provenance and SHA-256 checksums. Imports are tested against three databases, and the provider registry makes alternative distribution sources possible.
+- Languages and their regional variants are linked to territories. The catalogue records official languages, documented language usage, writing systems, oral languages and language vitality.
+- Cardinal and ordinal plural rules and grammatical features are catalogued separately and linked to languages.
+- Currency records include historical periods of use, allowing applications to determine which currency was used in a territory on a given date.
+- Countries and territories are linked to telephone calling codes, domain extensions and other geographic identifiers.
+- All datasets are exported as JSON and SQL for PostgreSQL, SQLite and MySQL, with consistent identifiers and documented sources.
+- A versioned provider registry lists distribution sources so applications can obtain the catalogue from alternative providers when necessary. SHA-256 checksums allow downloaded files to be verified.
 
 <div class="photo-grid">
 <figure>
@@ -55,7 +57,7 @@ The catalogue links each country to its extensions and, where available, to the 
 
 The release command checks local and remote tags and asks for explicit confirmation. The GitHub Actions workflow downloads sources, builds the catalogue, verifies JSON and SHA-256, and test-imports SQL into PostgreSQL, SQLite and MariaDB before publishing.
 
-Run `./platform.sh docs` to generate a standalone HTML documentation viewer from this README and the numbered Markdown files in `docs/content/`.
+Run `./platform.sh docs` to build the documentation from this README and the numbered Markdown files in `docs/content/`. The generated website is placed in `.github/pages/src/`.
 
 ## License
 

@@ -74,20 +74,23 @@ applyTheme(document.documentElement.dataset.appearance || 'system');
 $('theme').addEventListener('click', () => {const modes=['system','light','dark'];applyTheme(modes[(modes.indexOf(document.documentElement.dataset.appearance)+1)%modes.length]);});
 system.addEventListener('change', () => {if(document.documentElement.dataset.appearance==='system')applyTheme('system');});
 
-function group(label) {
-  if (groups.has(label)) return groups.get(label);
+function group(label, id = label) {
+  const key = label || id;
+  if (groups.has(key)) return groups.get(key);
   const container = node(label ? 'details' : 'section', undefined, label ? 'nav-group' : 'nav-group nav-standalone');
   if (label) {
     container.append(node('summary',label)); container.open = store.get(`group:${label}`,true);
     container.addEventListener('toggle',()=>store.set(`group:${label}`,container.open));
   }
   const list = node('div',undefined,'links'); container.append(list); nav.append(container);
-  const result={container,list};groups.set(label,result);return result;
+  const result={container,list};groups.set(key,result);return result;
 }
-for (const doc of documents) {
-  const a=routeLink(doc.id,'',doc.label);group(doc.group).list.append(a);mobile.add(new Option(doc.label,doc.id));
+function addDoc(doc) {
+  const a=routeLink(doc.id,'',doc.label);group(doc.group,doc.id).list.append(a);mobile.add(new Option(doc.label,doc.id));
 }
+for (const doc of documents.filter(doc=>doc.id!=='awesome')) addDoc(doc);
 const artifacts=routeLink('artifacts','','Artifacts');group('Downloads').list.append(artifacts);mobile.add(new Option('Artifacts','artifacts'));
+for (const doc of documents.filter(doc=>doc.id==='awesome')) addDoc(doc);
 mobile.addEventListener('change',()=>navigate(mobile.value));
 createSearch({documents,lexer:marked.lexer.bind(marked),slug,navigate});
 document.querySelector('.brand').href=href('readme');
@@ -116,14 +119,32 @@ function formatCode(){
 function showAwesome(){
   const entries=Array.isArray(payload.awesome)?payload.awesome:[];
   const list=node('div',undefined,'awesome-list');
-  for(const entry of entries){const card=node('section',undefined,'awesome-card'),title=node('a',entry.name);const url=new URL(entry.url);if(url.protocol!=='https:')continue;title.href=url.href;card.append(title,node('span',entry.type,'awesome-type'),node('p',entry.description));list.append(card);}
+  for(const entry of entries){
+    const url=new URL(entry.url);if(url.protocol!=='https:')continue;
+    const card=node('a',undefined,'awesome-card');card.href=url.href;
+    const header=node('div',undefined,'awesome-card-header');
+    const title=node('span',entry.name,'awesome-card-title');
+    const icon=node('span',undefined,'awesome-card-icon');
+    icon.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
+    header.append(title,icon);
+    card.append(header,node('span',entry.type,'awesome-type'),node('p',entry.description));
+    list.append(card);
+  }
   article.append(list);
 }
-function decorate(doc){
+function buildToc(page){
   const seen=new Set();headings.replaceChildren();tocObserver?.disconnect();const anchors=new Map();
   for(const h of article.querySelectorAll('h2,h3,h4')){const base=slug(h.textContent);let id=base,n=2;while(seen.has(id))id=`${base}-${n++}`;seen.add(id);h.id=id;
-    if(h.tagName==='H4')continue;const a=routeLink(doc.id,id,h.textContent);if(h.tagName==='H3')a.className='sub';headings.append(a);anchors.set(h,a);}
+    if(h.tagName==='H4')continue;const a=page==='artifacts'?node('a',h.textContent):routeLink(page,id,h.textContent);
+    if(page==='artifacts'){
+      // The release selector owns the route state; section navigation must not change its selected tag.
+      a.href=href(page);a.addEventListener('click',event=>{event.preventDefault();h.scrollIntoView({block:'start'});});
+    }
+    if(h.tagName==='H3')a.className='sub';headings.append(a);anchors.set(h,a);}
   tocObserver=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){for(const a of anchors.values())a.classList.remove('current');anchors.get(e.target)?.classList.add('current');}},{rootMargin:'-80px 0px -65% 0px'});for(const h of anchors.keys())tocObserver.observe(h);
+}
+function decorate(doc){
+  buildToc(doc.id);
   wrapTables();formatCode();if(doc.id==='awesome')showAwesome();
   for(const img of article.querySelectorAll('img[src]')){
     const raw=img.getAttribute('src');if(/^[a-z]+:|^\/\//i.test(raw))continue;
@@ -153,7 +174,8 @@ function assetList(output,selected){
 async function showArtifacts(request, requestedTag){
   article.replaceChildren(node('h1','Artifacts'),node('p','Browse and download verified files from published Geo Catalog releases.'));
   const toolbar=node('div',undefined,'release-bar'),select=node('select');select.setAttribute('aria-label','Release version');select.disabled=true;select.add(new Option('Loading releases…',''));
-  const refresh=node('button','Refresh','button');refresh.type='button';const status=node('p','Fetching live from GitHub…','release-meta'),output=node('div');toolbar.append(select,refresh);article.append(toolbar,status,output);
+  const refresh=node('button','Refresh','button');refresh.type='button';const status=node('p','Fetching live from GitHub…','release-meta'),output=node('div');toolbar.append(select,refresh);article.append(node('h2','Available releases'),toolbar,status,node('h2','Release assets'),output);
+  buildToc('artifacts');
   let choice=requestedTag||store.get('release-version','');
   function apply(list){releases=list;select.replaceChildren();for(const r of releases)select.add(new Option(r.tag_name+(r.prerelease?' (prerelease)':''),r.tag_name));if(!releases.length){select.disabled=true;output.replaceChildren(node('p','No published releases.','message'));return;}select.disabled=false;choice=releases.some(r=>r.tag_name===choice)?choice:releases[0].tag_name;select.value=choice;assetList(output,choice);}
   const cached=store.get('releases');if(cached&&Array.isArray(cached.items)){apply(cached.items);status.textContent=`Cached release list · ${new Date(cached.checkedAt).toLocaleString()} · refreshing…`;}

@@ -8,7 +8,8 @@ import { spawnSync } from 'node:child_process';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const docsRoot = resolve(root, 'docs/content');
-let out = resolve(root, 'index.html');
+const siteRoot = resolve(root, '.github/pages/src');
+let out = null;
 let version = '';
 let site = true;
 for (let i=2;i<process.argv.length;i++) {
@@ -64,9 +65,9 @@ async function expand(text,stack=[]){
 const template=resolve(root,'docs/template/index.html');
 const source=await readFile(template,'utf8');
 const routes=[{id:'readme',route:''},...documents.filter(doc=>doc.route),{id:'artifacts',route:'artifacts'}];
-// The only root output is the explicitly requested standalone index.html.
-// Actual path routes are generated below docs/site, used as the web root.
-const entries=site?[{...routes[0],target:out,web:false},...routes.map(entry=>({...entry,target:resolve(root,'docs/site',entry.route,'index.html'),web:true}))]:[{...routes[0],target:out,web:false}];
+// The website is generated only inside the dedicated GitHub Pages web root.
+// Release builds can request a single portable file with --out.
+const entries=site?routes.map(entry=>({...entry,target:resolve(siteRoot,entry.route,'index.html'),web:true})):[{...routes[0],target:out,web:false}];
 for(const entry of entries){
   const target=entry.target;
   serialized=JSON.stringify({...payload,entry:entry.id,rootRelative:entry.web&&entry.route?'../'.repeat(entry.route.split('/').length):'./',site:entry.web}).replace(/[<>&]/g,ch=>`\\u${ch.charCodeAt(0).toString(16).padStart(4,'0')}`);

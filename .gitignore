@@ -6,4 +6,4 @@
 /dist/
 
 # Generated documentation website; source is docs/template and docs/content.
-/docs/site/
+/.github/pages/src/
