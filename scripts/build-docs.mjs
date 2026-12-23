@@ -5,6 +5,7 @@ import { readFile, readdir, mkdir, writeFile, rename } from "node:fs/promises";
 import { resolve, dirname, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { buildMetadata } from "./docs-metadata.mjs";
 import { buildVisualization } from "./docs-visualization.mjs";
 
@@ -154,6 +155,21 @@ if (visualData) {
   } else {
     assessmentText = label + "no source assessment recorded in its manifest.";
   }
+  const qualityEntry = manifest.references?.find(entry => entry.key === "quality");
+  if (qualityEntry) {
+    const raw = await readFile(resolve(dataDir, "quality.json"));
+    const digest = createHash("sha256").update(raw).digest("hex");
+    if (qualityEntry.file.path !== "quality.json" ||
+        qualityEntry.file.sha256 !== digest || qualityEntry.file.bytes !== raw.length)
+      throw Error("Quality report does not match manifest");
+    const quality = JSON.parse(raw);
+    if (quality.tag !== visualData.version || quality.snapshot !== manifest.snapshot)
+      throw Error("Quality report release identity mismatch");
+    const review = quality.checks?.city_geography;
+    if (review && Number.isInteger(review.review_count) && Number.isInteger(review.total))
+      assessmentText += " Geographic consistency: " + review.review_count +
+        " of " + review.total + " city records require review.";
+  }
   if (version && version !== visualData.version)
     assessmentText += " This local dataset snapshot differs from the documentation version " + version + ".";
 }
@@ -278,7 +294,16 @@ const source = await readFile(template, "utf8");
 // Map code and geometry are embedded only in the map pages (or the one-file
 // standalone edition). Ordinary documentation must not pay their startup cost.
 const mapSource=sourcePath("assets/js/visualization.mjs");
-const mapModule="data:text/javascript;base64,"+Buffer.from(await expand(await readFile(mapSource,"utf8"),[mapSource])).toString("base64");
+const mapCode = await expand(await readFile(mapSource, "utf8"), [mapSource]);
+const fallbackBytes = await readFile(sourcePath("assets/geo/natural-earth-v5.1.1.json.gz"));
+const fallbackDigest = createHash("sha256").update(fallbackBytes).digest("hex");
+const mapModule = site
+  ? "visualization/module.mjs"
+  : "data:text/javascript;base64," + Buffer.from(mapCode).toString("base64");
+const mapFallback = {
+  url: site ? "visualization/cartography.json.gz" : "data:application/gzip;base64," + fallbackBytes.toString("base64"),
+  digest: fallbackDigest,
+};
 const routes = [
   { id: "readme", route: "" },
   ...documents.filter((doc) => doc.route),
@@ -298,11 +323,12 @@ for (const entry of entries) {
   serialized = JSON.stringify({
     ...payload,
     visualizationModule: !site || entry.id === "visualization" || entry.id === "visualization-map" ? mapModule : null,
+    visualizationFallback: !site || entry.id === "visualization" || entry.id === "visualization-map" ? mapFallback : null,
     visualization:
       !site || entry.id === "visualization" || entry.id === "visualization-map"
         ? visualDescriptor && {
             ...visualDescriptor,
-            ...(!site || !explicitData ? { encoded: visualData.encoded } : {}),
+            ...(!site ? { encoded: visualData.encoded } : {}),
           }
         : null,
     entry: entry.id,
@@ -326,6 +352,9 @@ for (const entry of entries) {
 }
 // Publish the machine-readable guide beside the website, not at repository root.
 if (site) {
+  await mkdir(resolve(siteRoot, "visualization"), { recursive: true });
+  await writeFile(resolve(siteRoot, "visualization/module.mjs"), mapCode);
+  await writeFile(resolve(siteRoot, "visualization/cartography.json.gz"), fallbackBytes);
   if (visualData) {
     await mkdir(resolve(siteRoot, "visualization"), { recursive: true });
     await writeFile(

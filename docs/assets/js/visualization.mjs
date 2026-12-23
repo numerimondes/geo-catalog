@@ -1018,12 +1018,22 @@ export function mountVisualization(
         : saved
           ? "Verified data saved in browser storage."
           : "Verified data loaded; browser storage unavailable.";
-      loader.replaceWith(title,status);
-      const fallback=data.geographic_boundaries&&data.marine_areas&&data.islands?null:await loadCartographyFallback();
+      const needsFallback = !(data.geographic_boundaries && data.marine_areas && data.islands);
+      if (needsFallback) status.textContent = "Loading verified cartography…";
+      const fallback = needsFallback ? await loadCartographyFallback(mapOptions.fallbackURL, mapOptions.fallbackDigest) : null;
       if(disposed)return;
+      status.textContent = "Initializing interactive map…";
+      await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
+      if(disposed)return;
+      loader.replaceWith(title,status);
       cleanup = createMap(root, data, createDropdown,{...mapOptions,fallback,version:descriptor.version+":"+descriptor.digest});
-      if(!mapOptions.expanded)createExplorer(root, data, createDropdown);
       onReady();
+      if (!mapOptions.expanded) requestAnimationFrame(() => setTimeout(() => {
+        if (!disposed) {
+          try { createExplorer(root, data, createDropdown); onReady(); }
+          catch (error) { root.append(el("p", "Dataset explorer unavailable: " + error.message, "viz-legend")); }
+        }
+      }, 0));
     } catch (error) {
       if (!disposed) {
         if(!loader.isConnected){root.replaceChildren(loader);loadingCard.append(title,status,prepare);}

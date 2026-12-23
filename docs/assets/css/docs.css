@@ -233,3 +233,6 @@ article .katex{font-size:1.05em}
 .map-page .brand .separator{font-size:inherit;color:var(--muted);opacity:.72;margin:0}
 .map-page .brand-product{color:color-mix(in srgb,var(--ink) 82%,var(--muted))}
 .map-page .brand-section{color:var(--muted);font-weight:600;letter-spacing:-.035em}
+
+/* Long cryptographic digests are selectable text, not indivisible badges. */
+article td>code.table-digest{white-space:normal;overflow-wrap:anywhere;word-break:break-all;user-select:text;-webkit-user-select:text}

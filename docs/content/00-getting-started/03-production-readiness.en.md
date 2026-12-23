@@ -40,24 +40,7 @@ These figures are specific to the audited files, not an assessment of every rele
 
 The GeoNames record for Sintra (ID 2262912) is an example requiring review: the source's latitude places it offshore, and GeoNames' [own quality-control report](https://qa.geonames.org/qa/2026-12-21/chkLocationCities.html) flags the record. The [municipal map](https://cm-sintra.pt/images/01-CMS2018/municipal/institucional/sobre_o_concelho/MapaFace1-2019-DTUR-PtGb.pdf) identifies a different location for the town hall. That location should not be substituted automatically for an unspecified city reference point.
 
-### Reproduce the audit
-
-Use the original pinned inputs and run the repository's geographic audit:
-
-```bash
-node scripts/audit-geography.mjs \
-  --data-dir dist \
-  --source-dir tmp/sources \
-  --out tmp/geographic-audit
-```
-
-The audit writes a summary by territory and a machine-readable list of coordinate exceptions. The audited files were identified by the following SHA-256 digests:
-
-| Input | SHA-256 |
-| --- | --- |
-| cities.json | `da33cb78156bb9c3a392ed2977f8eb5de2f9f7d6d60d652ebb66acdd93075336` |
-| cities500.zip | `455541efa7c0eeb829a28f44a4068288f1e4aa67786aaf1091ca798a1f4efd10` |
-| ne_10m_admin_0_countries.geojson | `239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255` |
+For the technical procedure and exact audited file digests, see [Reproduce the geographic audit](../15-maintenance/00-cli.en.md#reproduce-the-geographic-audit).
 
 ## Machine-readable quality report
 

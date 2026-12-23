@@ -221,9 +221,9 @@ for (const doc of documents.filter(
     doc.id !== "visualization" && !doc.virtual,
 ))
   addDoc(doc);
-const artifacts = routeLink("artifacts", "", "Artifacts");
+const artifacts = routeLink("artifacts", "", "Download");
 group("", "artifacts").list.append(artifacts);
-mobileOptions.push({ value: "artifacts", label: "Artifacts", group: "" });
+mobileOptions.push({ value: "artifacts", label: "Download", group: "" });
 for (const doc of documents.filter((doc) => doc.id === "awesome")) addDoc(doc);
 for (const doc of documents.filter((doc) => doc.id === "visualization"))
   addDoc(doc);
@@ -291,6 +291,10 @@ function slug(text) {
 }
 function wrapTables() {
   for (const table of article.querySelectorAll("table")) {
+    // Digests must wrap without changing the behaviour of ordinary inline code.
+    for (const code of table.querySelectorAll("td code")) {
+      if (/^[a-f0-9]{64}$/i.test(code.textContent.trim())) code.classList.add("table-digest");
+    }
     const box = node("div", undefined, "table-scroll");
     table.before(box);
     box.append(table);
@@ -610,7 +614,7 @@ function assetList(output, selected) {
 function artifactTabs(guide) {
   const tabs = node("div", undefined, "artifact-tabs");
   tabs.setAttribute("role", "tablist");
-  tabs.setAttribute("aria-label", "Artifacts");
+  tabs.setAttribute("aria-label", "Download");
   for (const [id, label, isGuide] of [
     ["release-assets", "Release assets", false],
     ["how-it-works", "How it works", true],
@@ -651,7 +655,7 @@ async function showArtifacts(request, requestedTag) {
     "aria-labelledby",
     guide ? "how-it-works-tab" : "release-assets-tab",
   );
-  article.replaceChildren(node("h1", "Artifacts"), artifactTabs(guide), panel);
+  article.replaceChildren(node("h1", "Download"), artifactTabs(guide), panel);
   if (guide) {
     panel.innerHTML = DOMPurify.sanitize(
       marked.parse(expandTabs(expandCollapsibles(doc.markdown))),
@@ -779,7 +783,7 @@ async function render(route, restore = false, refresh = false) {
   }
   mobilePicker.setValue(page);
   mobilePicker.close();
-  $("current").textContent = doc?.label || "Artifacts";
+  $("current").textContent = doc?.label || "Download";
   document.title = `${$("current").textContent} · Geo Catalog`;
   for (const button of copyButtons)
     button.hidden =
@@ -801,16 +805,35 @@ async function render(route, restore = false, refresh = false) {
     );
     decorate(doc);
     if (page === "visualization" || page === "visualization-map") {
-      const {mountVisualization}=await import(payload.visualizationModule);
-      if(request!==sequence)return;
-      cleanupVisualization = mountVisualization(
-        document.getElementById("geo-visualization"),
-        payload.visualization,
-        rootURL,
-        createDropdown,
-        () => buildToc(page),
-        {expanded:page==="visualization-map",openUrl:physicalRoutes?href("visualization-map"):"",exitUrl:physicalRoutes?href("visualization"):""},
-      );
+      const mapRoot = document.getElementById("geo-visualization");
+      if (mapRoot) {
+        const pending = node("div", undefined, "viz-loading");
+        pending.setAttribute("role", "status");
+        pending.append(node("p", "Loading interactive map…"));
+        mapRoot.append(pending);
+        // Let the document paint before downloading or initializing the map.
+        requestAnimationFrame(() => setTimeout(async () => {
+          if (request !== sequence || !mapRoot.isConnected) return;
+          try {
+            const {mountVisualization} = await import(new URL(payload.visualizationModule, rootURL).href);
+            if (request !== sequence || !mapRoot.isConnected) return;
+            pending.remove();
+            cleanupVisualization = mountVisualization(
+              mapRoot, payload.visualization, rootURL, createDropdown,
+              () => buildToc(page),
+              {
+                expanded: page === "visualization-map",
+                openUrl: physicalRoutes ? href("visualization-map") : "",
+                exitUrl: physicalRoutes ? href("visualization") : "",
+                fallbackURL: new URL(payload.visualizationFallback.url, rootURL).href,
+                fallbackDigest: payload.visualizationFallback.digest,
+              },
+            );
+          } catch (error) {
+            if (request === sequence) pending.textContent = "Interactive map unavailable: " + error.message;
+          }
+        }, 0));
+      }
     }
   }
   article.setAttribute("aria-busy", "false");

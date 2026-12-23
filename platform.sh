@@ -17,6 +17,7 @@ case "$operation" in
     export) shift; exec cargo run --locked --quiet --manifest-path "$manifest" --bin geo-catalog-export -- ci-export "$@" ;;
     verify) shift; exec cargo run --locked --quiet --manifest-path "$manifest" --bin geo-catalog-export -- ci-export --verify-only "$@" ;;
     calendar) exec cargo run --locked --quiet --manifest-path "$manifest" --bin geo-catalog-export -- "$@" ;;
+    audit-geography) shift; exec node scripts/audit-geography.mjs "$@" ;;
     docs) shift; exec node scripts/build-docs.mjs "$@" ;;
     test) shift; exec cargo test --locked --manifest-path "$manifest" -- "$@" ;;
     help|-h|--help)
@@ -29,6 +30,7 @@ case "$operation" in
         printf '\n%sMaintenance:%s\n' "$title" "$reset"
         command_help calendar 'Review or refresh official source dates'
         command_help providers 'Validate providers [published-tag for live checks]'
+        command_help audit-geography 'Audit place coordinates against pinned source geometry'
         command_help test 'Run the Rust tests'
         ;;
     *) printf '%sUnknown command.%s Run ./platform.sh help.\n' "$warning" "$reset" >&2; exit 2 ;;

@@ -1,7 +1,13 @@
-// Natural Earth v5.1.1 compressed fallback for snapshots predating the cartographic datasets.
-export async function loadCartographyFallback(){
-  const response=await fetch("{{asset:assets/geo/natural-earth-v5.1.1.json.gz}}");
-  const stream=response.body.pipeThrough(new DecompressionStream("gzip"));
+// Natural Earth v5.1.1 fallback for older snapshots. Verify the exact bytes
+// before decompression; a hosted map fetches this separately from its document.
+export async function loadCartographyFallback(url, digest){
+  const response=await fetch(url);
+  if(!response.ok)throw Error("Cartography download failed: HTTP " + response.status);
+  const bytes=await response.arrayBuffer();
+  const actual=[...new Uint8Array(await crypto.subtle.digest("SHA-256",bytes))]
+    .map(x=>x.toString(16).padStart(2,"0")).join("");
+  if(actual!==digest)throw Error("Cartography checksum mismatch.");
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
   return new Response(stream).json();
 }
 export function buildTerritoryIndex(features) {
