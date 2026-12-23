@@ -26,26 +26,24 @@ On MySQL, use CAST(c.id AS CHAR) in that last comparison. In JSON, use the same 
 
 ## Telephone calling codes
 
-New exports include `countries.calling_code`: the E.164 country calling code as a
+Geo Catalog provides `countries.calling_code`: the E.164 country calling code as a
 string of one to three digits. Add `+` for display (for example, Morocco
 is stored as `"212"`). Territories can share a code: Antigua and Barbuda and
 the United States both have `"1"`, not an area code. The value is null if the
 pinned telephone source has no matching geographic territory. Global service
-codes are excluded. The previous v0.1.0 export does not contain this field.
+codes are excluded.
 
-## Public geography view
+## Publication policy
 
-From v0.1.2, the publication view groups source geography coded EH under MA
-rather than publishing a separate country row. Reparented places retain their
-source identifiers, original code in `source_country_code`, names, coordinates
-and population observations. The manifest documents the projection. Regional
-assignments for Dakhla and Laâyoune follow the [RGPH 2024 regional tables](https://www.hcp.ma/file/246713/#page=16);
-other rows keep existing verified source links, if present, or no region. The
-public census index omits the separate source entry without folding those
-observations into Morocco's totals. Upstream extracts and the internal census
-source index are unchanged.
+> [!NOTE]
+>
+> **Explicit overrides**
+>
+> Geo Catalog applies documented publication overrides when source classifications differ from its publication policy. The publication view groups source geography coded EH under MA, reflecting Numerimondes’ position on the disputed territory, rather than publishing a separate country entry.
+>
+> Reparented places retain their source identifiers, original code in `source_country_code`, names, coordinates and population observations. The manifest documents the projection. Regional assignments follow the [RGPH 2024 regional tables](https://www.hcp.ma/file/246713/#page=16); unknown assignments remain null. The public census index does not add the separate source population to Morocco’s totals. Upstream data and the internal census source index are unchanged.
 
-## Territory languages (v0.2.2 and later)
+## Territory languages
 
 `territory_languages.json` is a small, independently downloadable, many-to-many
 evidence table. Use `country_code` and `language_code` to join the existing
@@ -77,24 +75,11 @@ retained, and the ISO join remains null). This does not impute a country's
 literacy, infer dialect locations from family membership, or merge a spoken
 variety into a standard written language.
 
-### Distribution and future API
+### Distribution providers
 
-Geo Catalog is a reusable Numerimondes data product, not a TBR-only database.
-Consumers currently obtain immutable release assets from the official GitHub
-repository and pin the tag. The official repository is now under Numerimondes; keep the provider base URL
-configurable so future provider changes do not require application edits. A future versioned
-Numerimondes API (for example `/api/v1/geo-catalog/countries/{code}/languages` and
-`/api/v1/geo-catalog/languages/{code}/territories`) can expose the same contract from
-the validated dataset. API version and catalogue release version are separate.
-Use release metadata, ETags and cache validation; consumers should not need a
-new application build just because a data release changes. No API deployment is required for this release.
+`providers.json` lists provider names, status, support contacts, base URLs and API-key requirements. It is included in the release manifest as a hashed reference file. Use active providers only. Pin a published tag and verify the downloaded files against the manifest.
 
-`providers.json` is the distribution-provider registry: provider name,
-status (active/inactive), support contacts, base URL and API-key requirement. It is included in the release manifest
-as a hashed reference file. GitHub is the active provider; the Numerimondes API
-is reserved but explicitly inactive. Clients must not attempt an inactive
-provider. The registry may be supplied at installation time to select a new
-provider without modifying application code.
+`base_url` is the provider's distribution base. Append the chosen version tag and artifact filename. GitHub is an active provider; the registry defines any alternatives when available.
 
 ### Grammatical schema catalogue
 
@@ -124,7 +109,4 @@ proof of current speakers.
 Sources: [ISO 639](https://www.iso.org/iso-639-language-code) and
 [Glottolog GlottoScope](https://glottolog.org/langdoc/status).
 
-Run `./platform.sh providers` for local schema/contract checks and
-`./platform.sh providers v0.2.2` for live checks once that release is published.
-The legacy tag v0.2.1 remains available via its committed dist files. Provider bases serve `/{tag}/manifest.json` and the listed artifacts,
-including the provider registry itself. No inactive provider is queried.
+Run `./platform.sh providers` to validate the provider registry locally. For live checks, pass the published tag as an argument. See the [CLI reference](../15-maintenance/00-cli.en.md).

@@ -1,10 +1,24 @@
 # Yassine El Moumen
 
-## About Yassine
-
 Founder and Managing Director of [Numerimondes](https://numerimondes.com), an independent consulting and solutions company based in Casablanca, Morocco.
 
 My work brings together business operations, consulting, software engineering and systems design. I am interested in how organizations work, how technology can improve them, and how ideas become useful, dependable systems.
+
+<figure class="founder-portrait">
+  <img src="../../assets/img/yassine-el-moumen.jpg" alt="Yassine El Moumen" width="4928" height="3264">
+</figure>
+
+## Why I created Geo Catalog
+
+Whenever I build an application that needs geographic or linguistic information, I find myself doing the same work: collecting language data from one source, telephone calling codes from another, currencies from another, and bringing them together. Even something as apparently simple as choosing the languages available in a country involves a much more complex reality. Languages, their regional variants, writing systems, official status and actual usage differ from one territory to another.
+
+I created Geo Catalog to build a reference catalogue from existing reference catalogues. The challenge is not merely to gather their data, but to understand how they relate, establish consistent identifiers and preserve the evidence behind each relationship.
+
+My ambition is to make that process reproducible, idempotent, safe and verifiable. Given the same source snapshots and configuration, the generation should produce the same data. Repeating the process should not accumulate duplicate records or unintended changes. Each transformation should be explainable, and the published artifacts should be independently verifiable against their sources, manifests and checksums.
+
+I also want to preserve the history of the data we process. Countries and territories change, currencies change, languages evolve and their usage changes over time. A reference catalogue should help us understand not only the world as it is described today, but also how it was described at a particular point in time. In that sense, Geo Catalog is also a record of the observable world and its evolution.
+
+The Best Recruit was the first project to use Geo Catalog. I want other developers and organizations to be able to use this work instead of repeatedly assembling the same information themselves.
 
 ## Professional practice
 
@@ -30,12 +44,6 @@ I lead the assessment of opportunities, solution design and delivery coordinatio
 | Systems | Linux (Debian and Arch), Node.js, self-hosted infrastructure |
 | Markup | HTML, XML, CSS, Markdown, LaTeX, SVG |
 | Tooling | Git, VitePress, Rsync, CLI automation, CI/CD |
-
-## Why Geo Catalog
-
-Geo Catalog grew out of a practical need to use the same geographic and linguistic reference data across applications. It links territories to languages and their regional variants, records currency use over time, and provides stable identifiers that developers can use across systems without maintaining separate reference lists.
-
-The Best Recruit was the first project to use Geo Catalog.
 
 ## Beyond technology
 

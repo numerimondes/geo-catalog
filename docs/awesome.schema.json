@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Projects using Geo Catalog",
+  "description": "Publicly accessible projects that use data from Geo Catalog.",
+  "type": "array",
+  "uniqueItems": true,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["name", "url", "type", "description"],
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S",
+        "description": "The public name of the project."
+      },
+      "url": {
+        "type": "string",
+        "format": "uri",
+        "pattern": "^https://[^\\s]+$",
+        "description": "The official HTTPS website, source repository or package registry page."
+      },
+      "type": {
+        "type": "string",
+        "description": "The project category displayed on its documentation card. Select exactly one category.",
+        "oneOf": [
+          {"const": "Platform", "description": "A platform providing multiple features or services to users."},
+          {"const": "Website", "description": "A public website or information portal."},
+          {"const": "Application", "description": "A standalone web, desktop or mobile application."},
+          {"const": "Library", "description": "Reusable code consumed by other software."},
+          {"const": "Package", "description": "A distributable software package published for use by developers."},
+          {"const": "Tool", "description": "A command-line or developer tool."},
+          {"const": "Service", "description": "A service or API providing functionality to other applications."}
+        ]
+      },
+      "description": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S",
+        "description": "A concise explanation of the project and how it uses Geo Catalog."
+      }
+    }
+  }
+}

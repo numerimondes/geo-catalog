@@ -57,6 +57,8 @@ function savedScroll(route) { try { return Number(sessionStorage.getItem(scrollK
 function saveScroll(route) { try { sessionStorage.setItem(scrollKey(route), String(window.scrollY)); } catch {} }
 window.addEventListener('pagehide', () => { if (currentRoute) saveScroll(currentRoute); });
 window.addEventListener('popstate', () => render(readRoute(), true));
+document.addEventListener('contextmenu',event=>{if(event.target.closest?.('img'))event.preventDefault();});
+document.addEventListener('dragstart',event=>{if(event.target.closest?.('img'))event.preventDefault();});
 document.addEventListener('click', event => {
   const a = event.target.closest?.('a[data-page]');
   if (!a || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -92,11 +94,11 @@ const mobilePicker=createDropdown(mobile,{label:'Documentation page',placeholder
 function addDoc(doc) {
   const a=routeLink(doc.id,'',doc.label);group(doc.group,doc.id).list.append(a);mobileOptions.push({value:doc.id,label:doc.label,group:doc.group});
 }
-for (const doc of documents.filter(doc=>doc.id!=='awesome')) addDoc(doc);
-const artifacts=routeLink('artifacts','','Artifacts');group('Downloads').list.append(artifacts);mobileOptions.push({value:'artifacts',label:'Artifacts',group:'Downloads'});
+for (const doc of documents.filter(doc=>doc.id!=='awesome'&&doc.id!=='artifacts')) addDoc(doc);
+const artifacts=routeLink('artifacts','','Artifacts');group('','artifacts').list.append(artifacts);mobileOptions.push({value:'artifacts',label:'Artifacts',group:''});
 for (const doc of documents.filter(doc=>doc.id==='awesome')) addDoc(doc);
 mobilePicker.setOptions(mobileOptions);
-createSearch({documents,lexer:marked.lexer.bind(marked),slug,navigate});
+createSearch({documents,lexer:marked.lexer.bind(marked),slug,navigate:(page,section)=>navigate(page,page==='artifacts'?'guide:'+section:section)});
 document.querySelector('.brand').href=href('readme');
 
 async function copy(text) {
@@ -148,10 +150,27 @@ function buildToc(page){
   tocObserver=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){for(const a of anchors.values())a.classList.remove('current');anchors.get(e.target)?.classList.add('current');}},{rootMargin:'-80px 0px -65% 0px'});for(const h of anchors.keys())tocObserver.observe(h);
 }
 function decorate(doc){
+  for(const frame of article.querySelectorAll('.founder-portrait')){
+    const image=frame.querySelector('img');if(!image)continue;
+    // Keep the point beneath the pointer fixed while magnifying the photograph.
+    function track(event){
+      const rect=frame.getBoundingClientRect();
+      const x=Math.max(0,Math.min(100,(event.clientX-rect.left)/rect.width*100));
+      const y=Math.max(0,Math.min(100,(event.clientY-rect.top)/rect.height*100));
+      image.style.transformOrigin=x+'% '+y+'%';
+    }
+    frame.addEventListener('pointerenter',event=>{if(event.pointerType!=='touch')track(event);});
+    frame.addEventListener('pointermove',event=>{if(event.pointerType!=='touch')track(event);});
+    frame.tabIndex=0;frame.setAttribute('role','button');frame.setAttribute('aria-label','Zoom portrait');frame.setAttribute('aria-pressed','false');
+    function toggleZoom(){const zoomed=frame.classList.toggle('is-zoomed');frame.setAttribute('aria-pressed',String(zoomed));}
+    frame.addEventListener('click',event=>{if(event.pointerType==='touch'||matchMedia('(hover:none)').matches){track(event);toggleZoom();}});
+    frame.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();image.style.transformOrigin='50% 50%';toggleZoom();}});
+  }
   formatCallouts(article);
   buildToc(doc.id);
   wrapTables();formatCode();if(doc.id==='awesome')showAwesome();
   for(const img of article.querySelectorAll('img[src]')){
+    img.draggable=false;
     const raw=img.getAttribute('src');if(/^[a-z]+:|^\/\//i.test(raw))continue;
     const path=decodeURIComponent(new URL(raw,`https://repository.invalid/${doc.path}`).pathname.slice(1));
     if(payload.images[path])img.src=payload.images[path];
@@ -176,10 +195,28 @@ function assetList(output,selected){
   for(const asset of assets){const tr=node('tr'),name=node('td'),size=node('td',bytes(asset.size),'asset-size'),download=node('td',undefined,'asset-download');name.append(node('span',asset.name,'asset-name'));if(asset.digest)name.append(node('code',asset.digest,'asset-digest'));const url=validReleaseURL(asset.browser_download_url);if(url){const a=node('a','Download');a.href=url;download.append(a);}tr.append(name,size,download);tbody.append(tr);}
   table.append(tbody);const box=node('div',undefined,'table-scroll');box.append(table);output.append(box);
 }
+function artifactTabs(guide){
+  const tabs=node('div',undefined,'artifact-tabs');tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Artifacts');
+  for(const [id,label,isGuide] of [['release-assets','Release assets',false],['how-it-works','How it works',true]]){
+    const tab=node('button',label,'artifact-tab');tab.type='button';tab.id=id+'-tab';tab.setAttribute('role','tab');tab.setAttribute('aria-selected',String(guide===isGuide));tab.setAttribute('aria-controls','artifact-panel');
+    tab.addEventListener('click',()=>navigate('artifacts',isGuide?'guide:':store.get('release-version','')));
+    tabs.append(tab);
+  }
+  tabs.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();const next=[...tabs.children].find(tab=>tab.getAttribute('aria-selected')==='false');next?.click();document.getElementById(next?.id)?.focus();}});
+  return tabs;
+}
 async function showArtifacts(request, requestedTag){
-  article.replaceChildren(node('h1','Artifacts'),node('p','Browse and download verified files from published Geo Catalog releases.'));
+  const doc=docs.get('artifacts'),guide=requestedTag?.startsWith('guide:')||false;
+  const panel=node('div',undefined,'artifact-panel');panel.id='artifact-panel';panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby',guide?'how-it-works-tab':'release-assets-tab');
+  article.replaceChildren(node('h1','Artifacts'),artifactTabs(guide),panel);
+  if(guide){
+    panel.innerHTML=DOMPurify.sanitize(marked.parse(doc.markdown),{USE_PROFILES:{html:true}});
+    panel.querySelector('h1')?.remove();
+    decorate(doc);return;
+  }
+  panel.append(node('p','Browse and download verified files from published Geo Catalog releases.'));
   const toolbar=node('div',undefined,'release-bar'),select=node('div',undefined,'release-picker');select.id='release-picker';
-  const refresh=node('button','Refresh','button');refresh.type='button';const status=node('p','Fetching live from GitHub…','release-meta'),output=node('div');toolbar.append(select,refresh);article.append(node('h2','Available releases'),toolbar,status,node('h2','Release assets'),output);
+  const refresh=node('button','Refresh','button');refresh.type='button';const status=node('p','Fetching live from GitHub…','release-meta'),output=node('div');toolbar.append(select,refresh);panel.append(node('h2','Available releases'),toolbar,status,node('h2','Release assets'),output);
   buildToc('artifacts');
   let choice=requestedTag||store.get('release-version','');
   const picker=createDropdown(select,{label:'Release version',placeholder:'Loading releases…',onChange:value=>{choice=value;store.set('release-version',choice);currentRoute={page:'artifacts',section:choice};writeRoute(currentRoute,true);assetList(output,choice);}});picker.setDisabled(true);
@@ -198,14 +235,15 @@ async function showArtifacts(request, requestedTag){
 async function render(route,restore=false,refresh=false){
   const {page,section}=route,request=++sequence;const previous=currentRoute;currentRoute=route;controller?.abort();
   const doc=docs.get(page);for(const a of nav.querySelectorAll('a')){if(a.dataset.page===page){a.setAttribute('aria-current','page');const details=a.closest('details');if(details)details.open=true;}else a.removeAttribute('aria-current');}
-  mobilePicker.setValue(page);mobilePicker.close();$('current').textContent=doc?.label||'Artifacts';document.title=`${$('current').textContent} · Geo Catalog`;for(const button of copyButtons)button.hidden=!doc;
-  if(page===previous?.page&&doc&&!refresh){if(section)document.getElementById(section)?.scrollIntoView({block:'start'});else if(!restore)window.scrollTo(0,0);return;}
+  mobilePicker.setValue(page);mobilePicker.close();$('current').textContent=doc?.label||'Artifacts';document.title=`${$('current').textContent} · Geo Catalog`;for(const button of copyButtons)button.hidden=!doc||(page==='artifacts'&&!section?.startsWith('guide:'));
+  if(page===previous?.page&&doc&&page!=='artifacts'&&!refresh){if(section)document.getElementById(section)?.scrollIntoView({block:'start'});else if(!restore)window.scrollTo(0,0);return;}
   headings.replaceChildren();article.setAttribute('aria-busy','true');
   if(page==='artifacts')void showArtifacts(request,section);else{article.innerHTML=DOMPurify.sanitize(marked.parse(doc.markdown),{USE_PROFILES:{html:true}});decorate(doc);}
   article.setAttribute('aria-busy','false');
   if(document.documentElement.classList.contains('booting')){try{await document.fonts.ready;}catch{}await new Promise(requestAnimationFrame);}
   if(request!==sequence)return;
   if(section&&page!=='artifacts')document.getElementById(section)?.scrollIntoView({block:'start'});
+  else if(page==='artifacts'&&section?.startsWith('guide:')&&section.length>6)document.getElementById(section.slice(6))?.scrollIntoView({block:'start'});
   else window.scrollTo(0,restore?savedScroll(route):0);
   document.documentElement.classList.remove('booting');
 }

@@ -24,7 +24,9 @@ Geo Catalog provides geographic and linguistic reference data, including territo
 
 ## Use the catalogue
 
-Pick a [GitHub Release](https://github.com/numerimondes/geo-catalog/releases) to download the versioned datasets and compressed SQL, or inspect an older Git tag for legacy dist files. The VERSION file identifies the export; manifest.json and SHA256SUMS bind its contents.
+Start with [Download Geo Catalog](docs/content/00-getting-started/00-download.en.md), [Use JSON datasets](docs/content/00-getting-started/01-json.en.md) or [Import and query SQL](docs/content/00-getting-started/02-sql.en.md).
+
+Pick a [GitHub Release](https://github.com/numerimondes/geo-catalog/releases) to download the versioned datasets and compressed SQL. The VERSION file identifies the export; manifest.json and SHA256SUMS bind its contents.
 
 The JSON files are arrays. The same datasets are available as SQL for PostgreSQL, SQLite and MySQL. Country and currency codes and place IDs link the records across formats. Names are objects keyed by language, for example:
 
@@ -43,15 +45,16 @@ The JSON files are arrays. The same datasets are available as SQL for PostgreSQL
 
 ## Domains
 
-The catalogue links each country to its extensions and, where available, to the extension’s official provider directory. IANA registrar IDs do not say which extensions a registrar can sell. See [Domain extensions and registrars](docs/content/00-references/02-domains.en.md).
+The catalogue links each country to its extensions and, where available, to the extension’s official provider directory. IANA registrar IDs do not say which extensions a registrar can sell. See [Domain extensions and registrars](docs/content/10-references/02-domains.en.md).
 
 ## Reference
 
-- [Datasets and join keys](docs/content/00-references/00-datasets.en.md)
-- [Currencies and minor units](docs/content/00-references/01-currencies.en.md)
-- [Domain extensions and registrars](docs/content/00-references/02-domains.en.md)
-- [Sources and census dates](docs/content/00-references/03-sources.en.md)
-- [Versions and verification](docs/content/00-references/04-releases.en.md)
+- [Datasets and join keys](docs/content/10-references/00-datasets.en.md)
+- [Currencies and minor units](docs/content/10-references/01-currencies.en.md)
+- [Domain extensions and registrars](docs/content/10-references/02-domains.en.md)
+- [Sources and census dates](docs/content/10-references/03-sources.en.md)
+- [Artifacts and verification](docs/content/80-artifacts.en.md)
+- [CLI reference](docs/content/15-maintenance/00-cli.en.md)
 
 ## Release checks
 

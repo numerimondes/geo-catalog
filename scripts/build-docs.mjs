@@ -27,7 +27,7 @@ function title(name){return name.replace(/^\d+[-_. ]+/,'').replace(/[-_]/g,' ').
 const documents=[];
 const readme=await readFile(resolve(root,'README.md'),'utf8');
 documents.push({id:'readme',route:'',path:'README.md',label:'Overview',group:'',markdown:readme});
-const ids=new Set(['readme','artifacts']);
+const ids=new Set(['readme']);
 async function walk(dir,group='',segments=[]){
   const entries=(await readdir(dir,{withFileTypes:true})).sort(order);
   for(const entry of entries){const path=resolve(dir,entry.name);if(entry.isDirectory()){if(!/^\d+-/.test(entry.name))throw Error(`Unnumbered documentation group: ${relativePath(path)}`);await walk(path,group?`${group} / ${title(entry.name)}`:title(entry.name),[...segments,entry.name.replace(/^\d+-/,'')]);continue;}
@@ -64,7 +64,7 @@ async function expand(text,stack=[]){
 }
 const template=resolve(root,'docs/template/index.html');
 const source=await readFile(template,'utf8');
-const routes=[{id:'readme',route:''},...documents.filter(doc=>doc.route),{id:'artifacts',route:'artifacts'}];
+const routes=[{id:'readme',route:''},...documents.filter(doc=>doc.route)];
 // The website is generated only inside the dedicated GitHub Pages web root.
 // Release builds can request a single portable file with --out.
 const entries=site?routes.map(entry=>({...entry,target:resolve(siteRoot,entry.route,'index.html'),web:true})):[{...routes[0],target:out,web:false}];
@@ -74,5 +74,18 @@ for(const entry of entries){
   const html=await expand(source,[template]);
   await mkdir(dirname(target),{recursive:true});const temp=`${target}.${process.pid}.tmp`;await writeFile(temp,html);await rename(temp,target);
   console.log(`[OK] ${entry.route||'/'} → ${relativePath(target)} (${Buffer.byteLength(html)} bytes)`);
+}
+// Publish the machine-readable guide beside the website, not at repository root.
+if(site){
+  const ref=version||'main';
+  const releaseBase='https://github.com/'+payload.repository+'/releases/'+(version?'download/'+version:'latest/download');
+  const rawBase='https://raw.githubusercontent.com/'+payload.repository+'/'+ref+'/';
+  const links=documents.map(doc=>'- ['+doc.label+']('+rawBase+doc.path.split('/').map(encodeURIComponent).join('/')+'): '+(doc.group||'Overview and additional information')+'.').join('\n');
+  const llms=(await readFile(resolve(docsRoot,'llms.txt'),'utf8'))
+    .replaceAll('{{documentation_version}}',version||'development preview; use a published release for production')
+    .replaceAll('{{release_base}}',releaseBase)
+    .replace('{{document_links}}',links);
+  await writeFile(resolve(siteRoot,'llms.txt'),llms);
+  console.log('[OK] llms.txt → '+relativePath(resolve(siteRoot,'llms.txt')));
 }
 console.log(`[OK] Documentation: ${documents.length} Markdown pages and ${entries.length} standalone HTML files.`);

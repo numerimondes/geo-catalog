@@ -1,0 +1,25 @@
+# Geo Catalog
+
+> Geographic and linguistic reference data published by Numerimondes as versioned JSON and SQL datasets.
+
+Geo Catalog links countries and territories, regions, cities, languages and their regional variants, currencies, calling codes, domain extensions, language vitality and grammatical rules. It does not infer a person's language or preferences from their location. Data includes source provenance and SHA-256 checksums.
+
+Documentation version: {{documentation_version}}.
+
+## Download and verify
+
+- [Published releases](https://github.com/numerimondes/geo-catalog/releases): Choose and pin a published release tag.
+- [Release manifest]({{release_base}}/manifest.json): Dataset inventory, source provenance and artifact digests.
+- [SHA256SUMS]({{release_base}}/SHA256SUMS): Verify downloaded files.
+- [Provider registry]({{release_base}}/providers.json): Use active providers only.
+- [Repository](https://github.com/numerimondes/geo-catalog): Source and maintenance tooling.
+
+## Use the data
+
+JSON datasets contain arrays of objects. Join territories using country codes, languages using language codes, currencies using currency codes, and geographic records using their documented identifiers. Labels are keyed by language. A null value indicates missing or unknown information; do not invent data to fill gaps.
+
+The compressed SQL files are sqlite.sql.gz, postgresql.sql.gz and mysql.sql.gz. Import the appropriate file into a dedicated database.
+
+## Documentation
+
+{{document_links}}
