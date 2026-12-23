@@ -24,6 +24,18 @@ I also want to preserve the history of the data we process. Countries and territ
 
 The Best Recruit was the first project to use Geo Catalog. I want other developers and organizations to be able to use this work instead of repeatedly assembling the same information themselves.
 
+::: collapsible The long-term vision {icon=globe}
+
+I do not want Geo Catalog to stop at the surface of the Earth.
+
+I want it to grow into a free, open reference for the observable world: the geography of the land, the oceans and their depths, what lies beneath the Earth's surface, volcanoes and other geological phenomena, and ultimately planetary and celestial cartography. Space is beyond geography in its usual terrestrial sense; it calls for its own coordinate systems, reference frames and geometries.
+
+My intention is to build on existing datasets wherever possible, respecting their licences, retaining their provenance and making their relationships verifiable. I want anyone to be able to use Geo Catalog for free and contribute to it.
+
+When sources disagree or a publication decision requires an override, those overrides should be separate, explicit, documented and reproducible. The exact governance and override rules will be defined as the catalogue develops.
+
+:::
+
 ## Professional practice
 
 Through Numerimondes, I work with business owners, executives and operational teams, from small businesses looking to move beyond paper and spreadsheets to established companies and institutions facing more complex challenges.

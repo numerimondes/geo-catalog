@@ -3,6 +3,8 @@
     "name": "The Best Recruit",
     "url": "https://thebestrecruit.com",
     "type": "Platform",
-    "description": "A recruitment platform by Numerimondes and the first project to integrate Geo Catalog for geographical, linguistic and currency reference data."
+    "description": "A recruitment platform by Numerimondes and the first project to integrate Geo Catalog.",
+    "logo": "docs/assets/img/the-best-recruit.png",
+    "usage": "The Best Recruit uses Geo Catalog alongside browser and geographic detection to cross-reference the territory, available languages and currencies. This helps the platform offer relevant language options and adapt the experience to the visitor’s context, while respecting their explicit preferences rather than assuming an individual’s language from their location."
   }
 ]

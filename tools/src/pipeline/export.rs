@@ -4,8 +4,8 @@
 //! escaping settings, so quotes and non-Latin names cannot alter a statement.
 //! A release directory only becomes visible after all its artifacts are written.
 
-use crate::datasets::geography::{Catalog, Result, CLDR, GEONAMES, GLOTTOLOG};
-use serde_json::{json, Value};
+use crate::datasets::geography::{CLDR, Catalog, GEONAMES, GLOTTOLOG, Result};
+use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use std::{
     collections::BTreeSet,
@@ -97,6 +97,9 @@ pub fn export(
     let language_statuses = crate::datasets::territory_languages::required(tag)
         .then(|| crate::datasets::language_statuses::read(source, &catalog.languages))
         .transpose()?;
+    let cartography = crate::datasets::cartography::required(tag)
+        .then(|| crate::datasets::cartography::read(source, &catalog.countries))
+        .transpose()?;
     let mut locale_codes = BTreeSet::new();
     let languages: BTreeSet<_> = catalog
         .languages
@@ -165,8 +168,7 @@ pub fn export(
         Table {
             name: "cities",
             title: ["Cities", "Villes", "المدن", "Ciudades", "ערים"],
-            fields:
-                "id,country_code,source_country_code,region_id,latitude,longitude,population,label",
+            fields: "id,country_code,source_country_code,region_id,latitude,longitude,population,label",
             rows: json!(catalog.cities),
         },
         Table {
@@ -289,6 +291,10 @@ pub fn export(
     }
     if let Some(rows) = &language_statuses {
         tables.push(Table { name: "language_statuses", title: ["Language status","Statut des langues","حالة اللغات","Estado de lenguas","מעמד שפות"], fields:"id,source,source_language_code,language_code,language_type,scope,vitality,classification", rows:json!(rows) });
+    }
+    if let Some(cartography) = &cartography {
+        tables.push(Table {name:"geographic_boundaries",title:["Geographic boundaries","Limites géographiques","الحدود الجغرافية","Límites geográficos","גבולות גאוגרפיים"],fields:"id,kind,classification,source_feature_id,source_country_code,country_code,source_version,scale_denominator,source,geometry",rows:json!(cartography.boundaries)});
+        tables.push(Table {name:"marine_areas",title:["Marine areas","Zones marines","المناطق البحرية","Zonas marinas","אזורים ימיים"],fields:"id,kind,name,source_feature_id,source_version,scale_denominator,source,geometry",rows:json!(cartography.marine)});
     }
     let path = out;
     if path.exists() {
@@ -416,6 +422,11 @@ pub fn export(
                 "*.label.*":"label_locales.code"
             }
         });
+        if cartography.is_some() {
+            manifest["relationships"]["geographic_boundaries.country_code"] =
+                json!("countries.code");
+            manifest["cartography"] = json!({"source":"Natural Earth","version":crate::datasets::cartography::VERSION,"scale_denominator":crate::datasets::cartography::SCALE,"license":"Public domain","scope":"Approximate cartographic coastlines, administrative boundaries and named marine areas; not authoritative legal maritime delimitation"});
+        }
         if historical {
             manifest["relationships"]["territory_currencies.currency_code"] =
                 json!("currencies.code");
@@ -565,6 +576,22 @@ fn dump(engine: Engine, tables: &[Table], path: &Path) -> Result<()> {
         f,
         "CREATE TABLE label_locales (code VARCHAR(35) NOT NULL PRIMARY KEY, language_code VARCHAR(3), FOREIGN KEY(language_code) REFERENCES languages(code)){mysql};"
     )?;
+    if tables.iter().any(|t| t.name == "geographic_boundaries") {
+        writeln!(
+            f,
+            "CREATE TABLE geographic_boundaries (id VARCHAR(120) NOT NULL PRIMARY KEY, kind VARCHAR(24) NOT NULL, classification VARCHAR(100) NOT NULL, source_feature_id BIGINT, source_country_code VARCHAR(2), country_code VARCHAR(2), source_version VARCHAR(16) NOT NULL, scale_denominator BIGINT NOT NULL, source TEXT NOT NULL, geometry {json} NOT NULL, FOREIGN KEY (country_code) REFERENCES countries(code)){mysql};"
+        )?;
+        writeln!(
+            f,
+            "CREATE INDEX geo_boundaries_country ON geographic_boundaries(country_code,kind);"
+        )?;
+    }
+    if tables.iter().any(|t| t.name == "marine_areas") {
+        writeln!(
+            f,
+            "CREATE TABLE marine_areas (id VARCHAR(120) PRIMARY KEY NOT NULL, kind VARCHAR(16) NOT NULL, name VARCHAR(255) NOT NULL, source_feature_id BIGINT, source_version VARCHAR(16) NOT NULL, scale_denominator BIGINT NOT NULL, source TEXT NOT NULL, geometry {json} NOT NULL){mysql};"
+        )?;
+    }
     if tables.iter().any(|t| t.name == "language_statuses") {
         writeln!(
             f,
@@ -787,6 +814,11 @@ pub(crate) fn source_manifest(source: &Path, locales: &[String], tag: &str) -> R
             "file": metadata(&crate::datasets::provider_directories::snapshot())?,
             "reuse_scope": "catalogue-authored links; upstream directory contents not included"
         }));
+    }
+    if crate::datasets::cartography::required(tag) {
+        for (name, _, _) in crate::datasets::cartography::SOURCES {
+            sources.push(json!({"source":format!("{}{}",crate::datasets::cartography::BASE,name),"version":crate::datasets::cartography::VERSION,"license":"Public domain","license_url":crate::datasets::cartography::LICENSE,"file":metadata(&source.join(name))?}));
+        }
     }
     let mut upstream = super::freshness::upstream_urls(locales, tag)?;
     for entry in &mut sources {

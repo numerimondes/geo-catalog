@@ -78,7 +78,7 @@ jobs:
         run: scripts/release-notes.sh "$TAG" tmp/ci-dist/manifest.json >> "$GITHUB_STEP_SUMMARY"
       - name: Generate standalone documentation
         run: |
-          ./platform.sh docs --tag "$TAG" --out tmp/ci-docs/index.html
+          ./platform.sh docs --tag "$TAG" --data-dir tmp/ci-dist --out tmp/ci-docs/index.html
           (cd tmp/ci-docs && sha256sum index.html > index.html.sha256)
       - name: Store verified documentation
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

@@ -14,3 +14,5 @@ pub mod providers;
 pub mod plural_schemas;
 
 pub mod language_statuses;
+
+pub(crate) mod cartography;

@@ -50,6 +50,15 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
 
+      - name: Download and verify published visualization data
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          mkdir -p tmp/pages-data
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --dir tmp/pages-data --pattern '*.json' --pattern VERSION --pattern SHA256SUMS
+          (cd tmp/pages-data && sha256sum --ignore-missing --check SHA256SUMS)
+
       - name: Generate documentation
         env:
           NO_COLOR: '1'
@@ -60,7 +69,7 @@ jobs:
             echo "::error::This published release predates the documentation generator. Publish a new release first."
             exit 1
           fi
-          ./platform.sh docs --tag "$RELEASE_TAG"
+          ./platform.sh docs --tag "$RELEASE_TAG" --data-dir tmp/pages-data
           test -s .github/pages/src/index.html
           test -s .github/pages/src/artifacts/index.html
 

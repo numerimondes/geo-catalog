@@ -85,5 +85,29 @@
     "kind": "input",
     "url": "https://iso639-3.sil.org/sites/iso639-3/files/downloads/iso-639-3.tab",
     "since": "v0.2.2"
+  },
+  {
+    "file": "ne_110m_coastline.geojson",
+    "kind": "input",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.1/geojson/ne_110m_coastline.geojson",
+    "since": "v0.4.1"
+  },
+  {
+    "file": "ne_110m_admin_0_boundary_lines_land.geojson",
+    "kind": "input",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.1/geojson/ne_110m_admin_0_boundary_lines_land.geojson",
+    "since": "v0.4.1"
+  },
+  {
+    "file": "ne_110m_admin_0_countries.geojson",
+    "kind": "input",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.1/geojson/ne_110m_admin_0_countries.geojson",
+    "since": "v0.4.1"
+  },
+  {
+    "file": "ne_110m_geography_marine_polys.geojson",
+    "kind": "input",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.1/geojson/ne_110m_geography_marine_polys.geojson",
+    "since": "v0.4.1"
   }
 ]

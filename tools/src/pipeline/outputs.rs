@@ -78,12 +78,24 @@ pub(crate) const SCHEMA: &[(&str, &str, &str)] = &[
         "id",
         "id,source,source_language_code,language_code,language_type,scope,vitality,classification",
     ),
+    (
+        "geographic_boundaries",
+        "id",
+        "id,kind,classification,source_feature_id,source_country_code,country_code,source_version,scale_denominator,source,geometry",
+    ),
+    (
+        "marine_areas",
+        "id",
+        "id,kind,name,source_feature_id,source_version,scale_denominator,source,geometry",
+    ),
 ];
 
 /// One version-aware schema governs completeness of both JSON and the bundle.
 fn schema_for_version(tag: &str) -> &'static [(&'static str, &'static str, &'static str)] {
     let count = if crate::datasets::domains::required(tag) {
-        SCHEMA.len() - 5 * usize::from(!crate::datasets::territory_languages::required(tag))
+        SCHEMA.len()
+            - 5 * usize::from(!crate::datasets::territory_languages::required(tag))
+            - 2 * usize::from(!crate::datasets::cartography::required(tag))
     } else if !tag.starts_with("v0.0.") && !tag.starts_with("v0.1.") {
         9
     } else {
@@ -189,6 +201,11 @@ pub(crate) fn verify(path: &Path, run: &Path, tag: &str) -> Result<()> {
             }
             match name {
                 "territory_currencies" => currency_period(row)?,
+                "geographic_boundaries" | "marine_areas" => {
+                    if !crate::datasets::cartography::valid_row(row, name == "marine_areas") {
+                        return Err(invalid(format!("Invalid cartographic record: {id}")).into());
+                    }
+                }
                 "plural_schemas" => {
                     if !matches!(row["kind"].as_str(), Some("cardinal" | "ordinal"))
                         || !row["rules"]
