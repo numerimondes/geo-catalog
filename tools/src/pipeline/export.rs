@@ -81,6 +81,21 @@ pub fn export(
         .as_ref()
         .map(|domains| crate::datasets::provider_directories::read(&domains.rows))
         .transpose()?;
+    let territory_languages = crate::datasets::territory_languages::required(tag)
+        .then(|| {
+            crate::datasets::territory_languages::read(
+                source,
+                &catalog.countries,
+                &catalog.languages,
+            )
+        })
+        .transpose()?;
+    let plurals = crate::datasets::territory_languages::required(tag)
+        .then(|| crate::datasets::plural_schemas::read(source, &catalog.languages))
+        .transpose()?;
+    let language_statuses = crate::datasets::territory_languages::required(tag)
+        .then(|| crate::datasets::language_statuses::read(source, &catalog.languages))
+        .transpose()?;
     let mut locale_codes = BTreeSet::new();
     let languages: BTreeSet<_> = catalog
         .languages
@@ -222,6 +237,57 @@ pub fn export(
         });
     }
     let mut coverage = std::collections::BTreeMap::new();
+    if let Some(rows) = &territory_languages {
+        tables.push(Table {
+            name: "territory_languages",
+            title: ["Territory languages", "Langues par territoire", "لغات الأقاليم", "Lenguas por territorio", "שפות לפי אזור"],
+            fields: "id,source,source_territory_code,country_code,source_language_tag,language_code,source_glottocode,source_language_name,source_level,source_category,official_status,population_percent,literacy_percent,writing_percent,source_references",
+            rows: json!(rows),
+        });
+    }
+    if let Some(plurals) = &plurals {
+        tables.extend([
+            Table {
+                name: "plural_schemas",
+                title: [
+                    "Plural schemas",
+                    "Schémas de pluriels",
+                    "قواعد الجمع",
+                    "Reglas de plural",
+                    "כללי ריבוי",
+                ],
+                fields: "id,kind,rules",
+                rows: json!(plurals.schemas),
+            },
+            Table {
+                name: "language_plural_schemas",
+                title: [
+                    "Language plural schemas",
+                    "Schémas de pluriels par langue",
+                    "قواعد الجمع حسب اللغة",
+                    "Reglas por lengua",
+                    "כללים לפי שפה",
+                ],
+                fields: "id,source_locale,language_code,kind,schema_id",
+                rows: json!(plurals.links),
+            },
+            Table {
+                name: "language_grammar_features",
+                title: [
+                    "Grammar features",
+                    "Caractéristiques grammaticales",
+                    "خصائص نحوية",
+                    "Rasgos gramaticales",
+                    "מאפיינים דקדוקיים",
+                ],
+                fields: "id,source_locale,language_code,targets,features",
+                rows: json!(plurals.grammar),
+            },
+        ]);
+    }
+    if let Some(rows) = &language_statuses {
+        tables.push(Table { name: "language_statuses", title: ["Language status","Statut des langues","حالة اللغات","Estado de lenguas","מעמד שפות"], fields:"id,source,source_language_code,language_code,language_type,scope,vitality,classification", rows:json!(rows) });
+    }
     let path = out;
     if path.exists() {
         return Err(io::Error::other(format!("{} already exists; export to a new directory, review it, then replace dist/ explicitly", path.display())).into());
@@ -273,6 +339,15 @@ pub fn export(
         // Keep the calendar separate from place populations: the figures and
         // dates belong to a different statistical source and reference period.
         let mut references = Vec::new();
+        if territory_languages.is_some() {
+            crate::datasets::providers::validate()?;
+            let schema = stage.join("providers.schema.json");
+            fs::write(&schema, crate::datasets::providers::SCHEMA)?;
+            references.push(json!({"key":"providers-schema","file":metadata(&schema)?}));
+            let providers = stage.join("providers.json");
+            fs::write(&providers, crate::datasets::providers::REGISTRY)?;
+            references.push(json!({"key":"providers","file":metadata(&providers)?}));
+        }
         if historical {
             let notice = stage.join("LICENSE-UNICODE.txt");
             fs::write(
@@ -317,6 +392,25 @@ pub fn export(
                 json!("countries.code");
             manifest["relationships"]["currencies.symbol.*"] = json!("label_locales.code");
             manifest["currency_history"] = json!({"source":"Unicode CLDR","attribution":"Copyright © 1991-2026 Unicode, Inc.","license":"Unicode-3.0","license_file":"LICENSE-UNICODE.txt","coverage_target_from":"1970-01-01","scope":"CLDR territory usage, not exchange rates or subnational usage"});
+        }
+        if language_statuses.is_some() {
+            manifest["relationships"]["language_statuses.language_code"] = json!("languages.code");
+            manifest["language_statuses"] = json!({"sources":["ISO 639-3/SIL","Glottolog"],"scope":"Independent language type, scope, vitality and source classification; historic location is not current usage"});
+        }
+        if plurals.is_some() {
+            manifest["relationships"]["language_plural_schemas.language_code"] =
+                json!("languages.code");
+            manifest["relationships"]["language_plural_schemas.schema_id"] =
+                json!("plural_schemas.id");
+            manifest["relationships"]["language_grammar_features.language_code"] =
+                json!("languages.code");
+            manifest["plural_schemas"] = json!({"source":"Unicode CLDR","scope":"Cardinal and ordinal numeric rules and separate nominal grammatical features; no unsupported combinations are implied"});
+        }
+        if territory_languages.is_some() {
+            manifest["relationships"]["territory_languages.country_code"] = json!("countries.code");
+            manifest["relationships"]["territory_languages.language_code"] =
+                json!("languages.code");
+            manifest["territory_languages"] = json!({"sources":["Unicode CLDR","Glottolog"],"scope":"Independent source evidence; CLDR functional language population estimates, not native-speaker counts; Glottolog geographic associations without official status or estimates; null links denote unmatched source identifiers"});
         }
         if let Some(domains) = &domains {
             manifest["relationships"]["domain_extensions.country_code"] = json!("countries.code");
@@ -416,6 +510,48 @@ fn dump(engine: Engine, tables: &[Table], path: &Path) -> Result<()> {
         f,
         "CREATE TABLE label_locales (code VARCHAR(35) NOT NULL PRIMARY KEY, language_code VARCHAR(3), FOREIGN KEY(language_code) REFERENCES languages(code)){mysql};"
     )?;
+    if tables.iter().any(|t| t.name == "language_statuses") {
+        writeln!(
+            f,
+            "CREATE TABLE language_statuses (id VARCHAR(100) NOT NULL PRIMARY KEY, source VARCHAR(16) NOT NULL, source_language_code VARCHAR(35) NOT NULL, language_code VARCHAR(3), language_type VARCHAR(16), scope VARCHAR(16), vitality VARCHAR(32), classification {json}, FOREIGN KEY(language_code) REFERENCES languages(code)){mysql};"
+        )?;
+        writeln!(
+            f,
+            "CREATE INDEX geo_language_status ON language_statuses(language_code,source);"
+        )?;
+    }
+    if tables.iter().any(|t| t.name == "plural_schemas") {
+        writeln!(
+            f,
+            "CREATE TABLE plural_schemas (id VARCHAR(80) PRIMARY KEY NOT NULL, kind VARCHAR(8) NOT NULL CHECK(kind IN ('cardinal','ordinal')), rules {json} NOT NULL){mysql};"
+        )?;
+        writeln!(
+            f,
+            "CREATE TABLE language_plural_schemas (id VARCHAR(80) PRIMARY KEY NOT NULL, source_locale VARCHAR(35) NOT NULL, language_code VARCHAR(3), kind VARCHAR(8) NOT NULL, schema_id VARCHAR(80) NOT NULL, FOREIGN KEY(language_code) REFERENCES languages(code), FOREIGN KEY(schema_id) REFERENCES plural_schemas(id)){mysql};"
+        )?;
+        writeln!(
+            f,
+            "CREATE INDEX geo_language_plural ON language_plural_schemas(language_code,kind);"
+        )?;
+        writeln!(
+            f,
+            "CREATE TABLE language_grammar_features (id VARCHAR(100) PRIMARY KEY NOT NULL, source_locale VARCHAR(35) NOT NULL, language_code VARCHAR(3), targets VARCHAR(80) NOT NULL, features {json} NOT NULL, FOREIGN KEY(language_code) REFERENCES languages(code)){mysql};"
+        )?;
+        writeln!(
+            f,
+            "CREATE INDEX geo_language_grammar ON language_grammar_features(language_code);"
+        )?;
+    }
+    if tables.iter().any(|t| t.name == "territory_languages") {
+        writeln!(
+            f,
+            "CREATE TABLE territory_languages (id VARCHAR(190) NOT NULL PRIMARY KEY, source VARCHAR(16) NOT NULL, source_territory_code VARCHAR(3) NOT NULL, country_code VARCHAR(2), source_language_tag VARCHAR(35) NOT NULL, language_code VARCHAR(3), source_glottocode VARCHAR(16), source_language_name TEXT, source_level VARCHAR(16), source_category VARCHAR(64), official_status VARCHAR(24), population_percent DOUBLE PRECISION CHECK(population_percent BETWEEN 0 AND 100), literacy_percent DOUBLE PRECISION CHECK(literacy_percent BETWEEN 0 AND 100), writing_percent DOUBLE PRECISION CHECK(writing_percent BETWEEN 0 AND 100), source_references TEXT, FOREIGN KEY(country_code) REFERENCES countries(code), FOREIGN KEY(language_code) REFERENCES languages(code)){mysql};"
+        )?;
+        writeln!(
+            f,
+            "CREATE INDEX geo_territory_languages_country ON territory_languages(country_code,language_code);\nCREATE INDEX geo_territory_languages_language ON territory_languages(language_code,country_code);"
+        )?;
+    }
     if tables.iter().any(|t| t.name == "domain_extensions") {
         writeln!(
             f,
@@ -560,6 +696,14 @@ pub(crate) fn source_manifest(source: &Path, locales: &[String], tag: &str) -> R
         sources.push(
             json!({"source":CLDR,"license":"Unicode-3.0","file":metadata(&source.join(name))?}),
         );
+    }
+    if crate::datasets::territory_languages::required(tag) {
+        sources.push(json!({"source":crate::datasets::language_statuses::SOURCE,"file":metadata(&source.join(crate::datasets::language_statuses::FILE))?,"reuse_scope":"ISO identifiers and factual scope/type classification; no source names or comments republished"}));
+        for name in crate::datasets::plural_schemas::FILES {
+            sources.push(
+                json!({"source":CLDR,"license":"Unicode-3.0","file":metadata(&source.join(name))?}),
+            );
+        }
     }
     sources.push(
         json!({"source":crate::datasets::telephony::SOURCE,"version":crate::datasets::telephony::VERSION,

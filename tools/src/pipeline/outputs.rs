@@ -57,6 +57,27 @@ pub(crate) const SCHEMA: &[(&str, &str, &str)] = &[
         "extension",
         "extension,source_url,source_label,checked_on",
     ),
+    (
+        "territory_languages",
+        "id",
+        "id,source,source_territory_code,country_code,source_language_tag,language_code,source_glottocode,source_language_name,source_level,source_category,official_status,population_percent,literacy_percent,writing_percent,source_references",
+    ),
+    ("plural_schemas", "id", "id,kind,rules"),
+    (
+        "language_plural_schemas",
+        "id",
+        "id,source_locale,language_code,kind,schema_id",
+    ),
+    (
+        "language_grammar_features",
+        "id",
+        "id,source_locale,language_code,targets,features",
+    ),
+    (
+        "language_statuses",
+        "id",
+        "id,source,source_language_code,language_code,language_type,scope,vitality,classification",
+    ),
 ];
 
 fn read(path: &Path) -> Result<Value> {
@@ -113,6 +134,64 @@ pub(crate) fn verify(path: &Path, run: &Path, tag: &str) -> Result<()> {
             }
             match name {
                 "territory_currencies" => currency_period(row)?,
+                "plural_schemas" => {
+                    if !matches!(row["kind"].as_str(), Some("cardinal" | "ordinal"))
+                        || !row["rules"]
+                            .as_array()
+                            .is_some_and(|rules| rules.iter().any(|r| r["category"] == "other"))
+                    {
+                        return Err(invalid("Invalid plural schema").into());
+                    }
+                }
+                "language_plural_schemas" => {
+                    if !matches!(row["kind"].as_str(), Some("cardinal" | "ordinal"))
+                        || row["source_locale"].as_str().is_none_or(str::is_empty)
+                    {
+                        return Err(invalid("Invalid locale plural link").into());
+                    }
+                }
+                "language_grammar_features" => {
+                    if !row["features"].is_array() {
+                        return Err(invalid("Invalid grammar features").into());
+                    }
+                }
+                "territory_languages" => {
+                    if !matches!(row["source"].as_str(), Some("cldr" | "glottolog"))
+                        || row["source_language_tag"]
+                            .as_str()
+                            .is_none_or(str::is_empty)
+                        || row["source_territory_code"]
+                            .as_str()
+                            .is_none_or(str::is_empty)
+                    {
+                        return Err(invalid(format!("Invalid territory language: {id}")).into());
+                    }
+                    for field in ["population_percent", "literacy_percent", "writing_percent"] {
+                        if !row[field].is_null()
+                            && !row[field]
+                                .as_f64()
+                                .is_some_and(|v| (0.0..=100.0).contains(&v))
+                        {
+                            return Err(
+                                invalid(format!("Invalid language percentage: {id}")).into()
+                            );
+                        }
+                    }
+                    if row["source"] == "glottolog"
+                        && [
+                            "official_status",
+                            "population_percent",
+                            "literacy_percent",
+                            "writing_percent",
+                        ]
+                        .iter()
+                        .any(|field| !row[*field].is_null())
+                    {
+                        return Err(
+                            invalid(format!("Invented Glottolog estimate/status: {id}")).into()
+                        );
+                    }
+                }
                 "domain_extensions" => match row["kind"].as_str() {
                     Some("country-code") => {}
                     Some("generic" | "special-use" | "test") if row["country_code"].is_null() => {}
@@ -159,7 +238,7 @@ pub(crate) fn verify(path: &Path, run: &Path, tag: &str) -> Result<()> {
         });
     }
     let mandatory_count = if crate::datasets::domains::required(tag) {
-        SCHEMA.len()
+        SCHEMA.len() - 5 * usize::from(!crate::datasets::territory_languages::required(tag))
     } else if !tag.starts_with("v0.0.") && !tag.starts_with("v0.1.") {
         9
     } else {

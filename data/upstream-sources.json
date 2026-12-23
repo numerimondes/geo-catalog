@@ -61,5 +61,29 @@
     "file": "domain-provider-directories.json",
     "kind": "curated",
     "since": "v0.2.1"
+  },
+  {
+    "file": "cldr-plurals.xml",
+    "kind": "input",
+    "url": "https://raw.githubusercontent.com/unicode-org/cldr/main/common/supplemental/plurals.xml",
+    "since": "v0.2.2"
+  },
+  {
+    "file": "cldr-ordinals.xml",
+    "kind": "input",
+    "url": "https://raw.githubusercontent.com/unicode-org/cldr/main/common/supplemental/ordinals.xml",
+    "since": "v0.2.2"
+  },
+  {
+    "file": "cldr-grammaticalFeatures.xml",
+    "kind": "input",
+    "url": "https://raw.githubusercontent.com/unicode-org/cldr/main/common/supplemental/grammaticalFeatures.xml",
+    "since": "v0.2.2"
+  },
+  {
+    "file": "iso-639-3.tab",
+    "kind": "input",
+    "url": "https://iso639-3.sil.org/sites/iso639-3/files/downloads/iso-639-3.tab",
+    "since": "v0.2.2"
   }
 ]

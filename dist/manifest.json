@@ -253,6 +253,91 @@
       },
       "label_coverage": {},
       "rows": 3
+    },
+    {
+      "file": {
+        "bytes": 5956710,
+        "path": "territory_languages.json",
+        "sha256": "03124c0d1ec2ca23e4cebc66d11ef19087697b0b48cce3e2d9652b300b6e9c82"
+      },
+      "key": "territory_languages",
+      "label": {
+        "ar": "لغات الأقاليم",
+        "en": "Territory languages",
+        "es": "Lenguas por territorio",
+        "fr": "Langues par territoire",
+        "he": "שפות לפי אזור"
+      },
+      "label_coverage": {},
+      "rows": 13496
+    },
+    {
+      "file": {
+        "bytes": 37196,
+        "path": "plural_schemas.json",
+        "sha256": "6a4138fda9e23577bace0688b960df678e30fa225035a206c573c55b4e14afac"
+      },
+      "key": "plural_schemas",
+      "label": {
+        "ar": "قواعد الجمع",
+        "en": "Plural schemas",
+        "es": "Reglas de plural",
+        "fr": "Schémas de pluriels",
+        "he": "כללי ריבוי"
+      },
+      "label_coverage": {},
+      "rows": 67
+    },
+    {
+      "file": {
+        "bytes": 57617,
+        "path": "language_plural_schemas.json",
+        "sha256": "9b4aec8b980ef2cebfe303b8a5410d502289554295996f8ffac55e68dd4f24d1"
+      },
+      "key": "language_plural_schemas",
+      "label": {
+        "ar": "قواعد الجمع حسب اللغة",
+        "en": "Language plural schemas",
+        "es": "Reglas por lengua",
+        "fr": "Schémas de pluriels par langue",
+        "he": "כללים לפי שפה"
+      },
+      "label_coverage": {},
+      "rows": 339
+    },
+    {
+      "file": {
+        "bytes": 17974,
+        "path": "language_grammar_features.json",
+        "sha256": "10cb5d57c5c545fc5d87302cd6db0f04c3ce2accae406625969d1871bb75a3c2"
+      },
+      "key": "language_grammar_features",
+      "label": {
+        "ar": "خصائص نحوية",
+        "en": "Grammar features",
+        "es": "Rasgos gramaticales",
+        "fr": "Caractéristiques grammaticales",
+        "he": "מאפיינים דקדוקיים"
+      },
+      "label_coverage": {},
+      "rows": 61
+    },
+    {
+      "file": {
+        "bytes": 7169779,
+        "path": "language_statuses.json",
+        "sha256": "738bb61668d6ac44bf1d135d89875af6a4224d2257a65107df952dbdf4507e6d"
+      },
+      "key": "language_statuses",
+      "label": {
+        "ar": "حالة اللغات",
+        "en": "Language status",
+        "es": "Estado de lenguas",
+        "fr": "Statut des langues",
+        "he": "מעמד שפות"
+      },
+      "label_coverage": {},
+      "rows": 30323
     }
   ],
   "domain_extensions": {
@@ -262,6 +347,13 @@
   "domain_registrars": {
     "scope": "IANA registrar IDs and source status; no contact data or TLD authorization claims"
   },
+  "language_statuses": {
+    "scope": "Independent language type, scope, vitality and source classification; historic location is not current usage",
+    "sources": [
+      "ISO 639-3/SIL",
+      "Glottolog"
+    ]
+  },
   "locales": [
     "ar",
     "en",
@@ -269,6 +361,10 @@
     "fr",
     "he"
   ],
+  "plural_schemas": {
+    "scope": "Cardinal and ordinal numeric rules and separate nominal grammatical features; no unsupported combinations are implied",
+    "source": "Unicode CLDR"
+  },
   "publication_view": {
     "grouped_country": {
       "parent": "MA",
@@ -288,6 +384,22 @@
     ]
   },
   "references": [
+    {
+      "file": {
+        "bytes": 866,
+        "path": "providers.schema.json",
+        "sha256": "32e00a78d45208c8014d8cb779f9b9c2d8b3c5b012f833941997e4a1804b367f"
+      },
+      "key": "providers-schema"
+    },
+    {
+      "file": {
+        "bytes": 561,
+        "path": "providers.json",
+        "sha256": "1a7ed8a9b002b302731113e030decfda216ac17d7b30bbe928a5f7f2cf241230"
+      },
+      "key": "providers"
+    },
     {
       "file": {
         "bytes": 1995,
@@ -316,9 +428,15 @@
     "domain_extensions.country_code": "countries.code",
     "domain_provider_directories.extension": "domain_extensions.name",
     "label_locales.language_code": "languages.code",
+    "language_grammar_features.language_code": "languages.code",
+    "language_plural_schemas.language_code": "languages.code",
+    "language_plural_schemas.schema_id": "plural_schemas.id",
+    "language_statuses.language_code": "languages.code",
     "regions.country_code": "countries.code",
     "territory_currencies.country_code": "countries.code",
-    "territory_currencies.currency_code": "currencies.code"
+    "territory_currencies.currency_code": "currencies.code",
+    "territory_languages.country_code": "countries.code",
+    "territory_languages.language_code": "languages.code"
   },
   "schema_version": 1,
   "snapshot": "2026-12-21",
@@ -445,6 +563,46 @@
     },
     {
       "file": {
+        "bytes": 178362,
+        "path": "iso-639-3.tab",
+        "sha256": "07ce5fed94472312bdd1a4bd7f297c83e7cd4ac4ff335dfbed0824a270f482ed"
+      },
+      "reuse_scope": "ISO identifiers and factual scope/type classification; no source names or comments republished",
+      "source": "https://iso639-3.sil.org/code_tables/download_tables",
+      "upstream_url": "https://iso639-3.sil.org/sites/iso639-3/files/downloads/iso-639-3.tab"
+    },
+    {
+      "file": {
+        "bytes": 25422,
+        "path": "cldr-plurals.xml",
+        "sha256": "69a30c57a621de9c52ec6ca95fe7bf9f06df6f8c13ca71a72e447b532c92cff7"
+      },
+      "license": "Unicode-3.0",
+      "source": "https://github.com/unicode-org/cldr/tree/main/common",
+      "upstream_url": "https://raw.githubusercontent.com/unicode-org/cldr/main/common/supplemental/plurals.xml"
+    },
+    {
+      "file": {
+        "bytes": 11924,
+        "path": "cldr-ordinals.xml",
+        "sha256": "6c62fa2250f4f0150a3c7e24fc93c20ae6722f65bd26b49aaad799b40f8014b3"
+      },
+      "license": "Unicode-3.0",
+      "source": "https://github.com/unicode-org/cldr/tree/main/common",
+      "upstream_url": "https://raw.githubusercontent.com/unicode-org/cldr/main/common/supplemental/ordinals.xml"
+    },
+    {
+      "file": {
+        "bytes": 20584,
+        "path": "cldr-grammaticalFeatures.xml",
+        "sha256": "5dbab16f4b42a46c622af122bc91568cd0748e51175f8d90d157db891528107c"
+      },
+      "license": "Unicode-3.0",
+      "source": "https://github.com/unicode-org/cldr/tree/main/common",
+      "upstream_url": "https://raw.githubusercontent.com/unicode-org/cldr/main/common/supplemental/grammaticalFeatures.xml"
+    },
+    {
+      "file": {
         "bytes": 971652,
         "path": "PhoneNumberMetadata.xml",
         "sha256": "f62a559f536414faeb33f5d966f8b3ef21a14484c6cfdbbe57beae9ecdbdc581"
@@ -491,27 +649,34 @@
     {
       "engine": "postgresql",
       "file": {
-        "bytes": 51096493,
+        "bytes": 72912055,
         "path": "postgresql.sql",
-        "sha256": "951c129709f2233fc9a513335bca12c82cbb96b0605bf18cedf9e7083ce55d51"
+        "sha256": "682904b8a48e4526535dd54f60cf087808e4b438213fdedd0ebe69ddb23af5bc"
       }
     },
     {
       "engine": "sqlite",
       "file": {
-        "bytes": 38571551,
+        "bytes": 54320503,
         "path": "sqlite.sql",
-        "sha256": "3be22e37b5c31734f5b2f1ee16b47d78fd033c014241bff864a950b4e59f6179"
+        "sha256": "e429182b7f9bbebd716fe7fb4ea27a210f7066a971582b5590ef87c87d737a97"
       }
     },
     {
       "engine": "mysql",
       "file": {
-        "bytes": 43395653,
+        "bytes": 61804494,
         "path": "mysql.sql",
-        "sha256": "59ae11c379c36c5cac736bcf69b7e81fe4dab5a905b1a7e1952fbf9c1250687e"
+        "sha256": "52845b40b07904a5e0c6014669dd26fc03411d42587b94b06500c8c51cdddb3c"
       }
     }
   ],
-  "tag": "v0.2.1"
+  "tag": "v0.2.2",
+  "territory_languages": {
+    "scope": "Independent source evidence; CLDR functional language population estimates, not native-speaker counts; Glottolog geographic associations without official status or estimates; null links denote unmatched source identifiers",
+    "sources": [
+      "Unicode CLDR",
+      "Glottolog"
+    ]
+  }
 }

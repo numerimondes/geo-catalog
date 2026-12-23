@@ -16,7 +16,7 @@ use std::{
 
 const MAX_BYTES: u64 = 1_073_741_824;
 const PARALLEL: usize = 3;
-const AGENT: &str = "Geo-Catalog (+https://github.com/thebestrecruit/geo-catalog)";
+const AGENT: &str = "Geo-Catalog (+https://github.com/numerimondes/geo-catalog)";
 
 struct Input {
     path: PathBuf,

@@ -1,0 +1,21 @@
+[
+  {
+    "name": "GitHub",
+    "status": "active",
+    "contacts": {
+      "support": "https://github.com/numerimondes/geo-catalog/issues",
+      "status": "https://www.githubstatus.com/"
+    },
+    "base_url": "https://raw.githubusercontent.com/numerimondes/geo-catalog",
+    "requires_api_key": false
+  },
+  {
+    "name": "Numerimondes",
+    "status": "inactive",
+    "contacts": {
+      "support": "https://github.com/numerimondes/geo-catalog/issues"
+    },
+    "base_url": "https://numerimondes.com/api/v1/geo-catalog",
+    "requires_api_key": false
+  }
+]

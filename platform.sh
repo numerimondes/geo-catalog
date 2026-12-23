@@ -7,10 +7,11 @@ operation=help
 if (( $# )); then operation=$1; fi
 case "$operation" in
     release) mkdir -p -- "$TMPDIR"; shift; exec cargo run --locked --quiet --manifest-path "$manifest" --bin geo-catalog-export -- release-flow "$@" ;;
+    providers) shift; exec cargo run --locked --quiet --manifest-path "$manifest" --bin geo-catalog-export -- providers "$@" ;;
     calendar) exec cargo run --locked --quiet --manifest-path "$manifest" --bin geo-catalog-export -- "$@" ;;
     test) shift; exec cargo test --locked --manifest-path "$manifest" -- "$@" ;;
     help|-h|--help)
-        printf '%s\n' 'GEO CATALOG' '' '  release     Prepare, verify and publish a new version' '' 'Maintenance:' '  calendar    Review or refresh official source dates' '  test        Run the Rust tests'
+        printf '%s\n' 'GEO CATALOG' '' '  release     Prepare, verify and publish a new version' '' 'Maintenance:' '  calendar    Review or refresh official source dates' '  providers   Validate providers [published-tag for live checks]' '  test        Run the Rust tests'
         ;;
     *) printf '%s\n' 'Unknown command. Run ./platform.sh help.' >&2; exit 2 ;;
 esac

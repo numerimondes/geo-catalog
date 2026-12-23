@@ -41,6 +41,13 @@ fn run() -> Result<()> {
         println!("{HELP}");
         return Ok(());
     }
+    if op == "providers" {
+        let tag = args.next();
+        if args.next().is_some() {
+            return Err(io::Error::other("Usage: providers [published-tag]").into());
+        }
+        return crate::datasets::providers::run(tag.as_deref());
+    }
     if op == "release-flow" {
         return release::run(args);
     }

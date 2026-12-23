@@ -4,7 +4,7 @@ Geo Catalog is an open reference catalogue for places, languages, calling codes 
 
 ## Use the catalogue
 
-Pick a [Git tag](https://github.com/thebestrecruit/geo-catalog/tags) and open its `dist/` directory. There is no GitHub Release to download separately. The `VERSION` file identifies the export, and `manifest.json` lists its files, sources and checksums.
+Pick a [Git tag](https://github.com/numerimondes/geo-catalog/tags) and open its `dist/` directory. There is no GitHub Release to download separately. The `VERSION` file identifies the export, and `manifest.json` lists its files, sources and checksums.
 
 The JSON files are arrays. The same datasets are available as SQL for PostgreSQL, SQLite and MySQL. Country and currency codes and place IDs link the records across formats. Names are objects keyed by language, for example:
 

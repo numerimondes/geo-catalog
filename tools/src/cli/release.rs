@@ -420,6 +420,17 @@ fn public_assets(path: &Path, tag: &str) -> Result<Vec<PathBuf>> {
         expected.insert("domain_registrars.json");
         expected.insert("domain_provider_directories.json");
     }
+    if crate::datasets::territory_languages::required(tag) {
+        expected.insert("territory_languages.json");
+        expected.insert("providers.json");
+        expected.insert("providers.schema.json");
+        expected.extend([
+            "plural_schemas.json",
+            "language_plural_schemas.json",
+            "language_grammar_features.json",
+            "language_statuses.json",
+        ]);
+    }
     for file in &files {
         let name = file
             .file_name()
@@ -525,6 +536,7 @@ fn print_verified_export(path: &Path, tag: &str, stamp: &str) -> Result<()> {
             "cities",
             "currencies",
             "territory_currencies",
+            "territory_languages",
             "domain_extensions",
             "domain_registrars",
             "domain_provider_directories",
