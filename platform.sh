@@ -21,7 +21,7 @@ case "$operation" in
     help|-h|--help)
         printf '%sGEO CATALOG%s\n\n' "$title" "$reset"
         command_help() { printf '  %s%-11s%s %s\n' "$accent" "$1" "$reset" "$2"; }
-        command_help release 'Prepare the next Git tag (GitHub Actions publishes assets)'
+        command_help release 'Choose and confirm a release tag (GitHub Actions publishes assets)'
         command_help export 'Generate and validate a release bundle'
         command_help verify 'Verify an existing release bundle'
         printf '\n%sMaintenance:%s\n' "$title" "$reset"
