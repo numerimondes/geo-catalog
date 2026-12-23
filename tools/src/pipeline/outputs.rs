@@ -80,6 +80,60 @@ pub(crate) const SCHEMA: &[(&str, &str, &str)] = &[
     ),
 ];
 
+/// One version-aware schema governs completeness of both JSON and the bundle.
+fn schema_for_version(tag: &str) -> &'static [(&'static str, &'static str, &'static str)] {
+    let count = if crate::datasets::domains::required(tag) {
+        SCHEMA.len() - 5 * usize::from(!crate::datasets::territory_languages::required(tag))
+    } else if !tag.starts_with("v0.0.") && !tag.starts_with("v0.1.") {
+        9
+    } else {
+        7
+    };
+    &SCHEMA[..count]
+}
+
+fn expected_assets(tag: &str) -> BTreeSet<String> {
+    let mut files: BTreeSet<_> = schema_for_version(tag)
+        .iter()
+        .map(|(name, _, _)| format!("{name}.json"))
+        .collect();
+    files.extend(export::sql_asset_names(tag));
+    // Metadata and non-table reference artifacts are part of the release contract.
+    files.extend(["VERSION", "manifest.json", "census-countries.json"].map(str::to_owned));
+    if !tag.starts_with("v0.0.") && !tag.starts_with("v0.1.") {
+        files.insert("LICENSE-UNICODE.txt".to_owned());
+    }
+    if crate::datasets::territory_languages::required(tag) {
+        files.extend(["providers.json", "providers.schema.json", "SHA256SUMS"].map(str::to_owned));
+    }
+    files
+}
+
+/// The manifest alone cannot prove completeness: a broken exporter could omit
+/// an entire dataset. Derive required datasets from the output schema, verify
+/// the hashes and reject unlisted files or symlinks before publication.
+pub(crate) fn verify_release_assets(path: &Path, tag: &str) -> Result<()> {
+    let files = export::release_files(path, tag, true)?;
+    let mut expected = expected_assets(tag);
+    for file in &files {
+        let name = file
+            .file_name()
+            .and_then(|name| name.to_str())
+            .ok_or_else(|| invalid("Invalid release filename"))?;
+        if !expected.remove(name) || !fs::symlink_metadata(file)?.file_type().is_file() {
+            return Err(invalid(format!("Unexpected release asset: {name}")).into());
+        }
+    }
+    if !expected.is_empty() {
+        return Err(invalid(format!("Missing release assets: {expected:?}")).into());
+    }
+    let actual = fs::read_dir(path)?.collect::<io::Result<Vec<_>>>()?;
+    if actual.len() != files.len() {
+        return Err(invalid("Release directory contains unlisted artifacts").into());
+    }
+    Ok(())
+}
+
 fn read(path: &Path) -> Result<Value> {
     Ok(serde_json::from_reader(BufReader::new(File::open(path)?))?)
 }
@@ -237,18 +291,8 @@ pub(crate) fn verify(path: &Path, run: &Path, tag: &str) -> Result<()> {
             rows,
         });
     }
-    let mandatory_count = if crate::datasets::domains::required(tag) {
-        SCHEMA.len() - 5 * usize::from(!crate::datasets::territory_languages::required(tag))
-    } else if !tag.starts_with("v0.0.") && !tag.starts_with("v0.1.") {
-        9
-    } else {
-        7
-    };
-    if seen.len() != mandatory_count
-        || SCHEMA[..mandatory_count]
-            .iter()
-            .any(|(name, _, _)| !seen.contains(name))
-    {
+    let required = schema_for_version(tag);
+    if seen.len() != required.len() || required.iter().any(|(name, _, _)| !seen.contains(name)) {
         return Err(invalid("The output datasets do not match the version schema").into());
     }
     let census = read(&path.join("census-countries.json"))?;
@@ -395,7 +439,18 @@ fn valid_date(value: &str) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use super::verify;
+    use super::{expected_assets, verify};
+    #[test]
+    fn assets_follow_the_versioned_schema() {
+        let recent = expected_assets("v0.2.2");
+        assert!(recent.contains("language_statuses.json"));
+        assert!(recent.contains("postgresql.sql.gz"));
+        assert!(!recent.contains("postgresql.sql"));
+        assert_eq!(recent.len(), 27);
+        let legacy = expected_assets("v0.2.1");
+        assert!(legacy.contains("postgresql.sql"));
+        assert!(!legacy.contains("language_statuses.json"));
+    }
     use crate::cli::workspace;
     use std::{env, fs, path::PathBuf};
 

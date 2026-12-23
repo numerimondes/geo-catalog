@@ -4,8 +4,8 @@
 //! escaping settings, so quotes and non-Latin names cannot alter a statement.
 //! A release directory only becomes visible after all its artifacts are written.
 
-use crate::datasets::geography::{CLDR, Catalog, GEONAMES, GLOTTOLOG, Result};
-use serde_json::{Value, json};
+use crate::datasets::geography::{Catalog, Result, CLDR, GEONAMES, GLOTTOLOG};
+use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use std::{
     collections::BTreeSet,
@@ -165,7 +165,8 @@ pub fn export(
         Table {
             name: "cities",
             title: ["Cities", "Villes", "المدن", "Ciudades", "ערים"],
-            fields: "id,country_code,source_country_code,region_id,latitude,longitude,population,label",
+            fields:
+                "id,country_code,source_country_code,region_id,latitude,longitude,population,label",
             rows: json!(catalog.cities),
         },
         Table {
@@ -831,6 +832,18 @@ fn checksum_text(files: &[PathBuf]) -> Result<String> {
         ));
     }
     Ok(text)
+}
+
+/// Keep the SQL release filenames tied to the engines used by the exporter.
+pub(crate) fn sql_asset_names(tag: &str) -> impl Iterator<Item = String> {
+    let extension = if crate::datasets::territory_languages::required(tag) {
+        "sql.gz"
+    } else {
+        "sql"
+    };
+    [Engine::Postgres, Engine::Sqlite, Engine::Mysql]
+        .into_iter()
+        .map(move |engine| format!("{}.{extension}", engine.name()))
 }
 
 /// Select only manifest-listed artifacts and verify their export-time identity.

@@ -72,7 +72,7 @@ pub fn verify(tag: &str, out: &Path) -> Result<()> {
     terminal::heading("Verify release bundle");
     let run = workspace::allocate("audit")?;
     let result = (|| -> Result<()> {
-        super::release::public_assets(out, tag)?;
+        outputs::verify_release_assets(out, tag)?;
         quality::recruitment_with_report(out, Some(&run))?;
         outputs::verify(out, &run, tag)?;
         Ok(())
