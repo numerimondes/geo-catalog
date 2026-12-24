@@ -4,6 +4,46 @@
 **Status:** Proposed roadmap — not implemented or institutionally qualified.  
 **Principle:** Reuse existing authoritative and openly licensed data before creating new data.
 
+## 0. Product architecture and responsibilities
+
+Geo Catalog is not merely the final bundle of exported data. It is a project
+with two fundamental, independently useful deliverables and an optional
+third integration layer.
+
+### Curated datasets and sources
+
+The first deliverable is the curated body of geographic, linguistic and other
+reference datasets: their upstream sources, selection criteria, provenance,
+licences, quality and non-contestability assessments, corroboration evidence
+and documented limitations. This is a product in its own right. Consumers can
+discover, evaluate and reuse the qualified sources independently of the Geo
+Catalog exports. Source-level assessments and record-level evidence remain
+distinct; neither a score nor a curated source constitutes a blanket guarantee
+of accuracy.
+
+### Normalized and distributed outputs
+
+The second deliverable is the reproducible, versioned output of the curation
+and normalization pipeline. It includes joinable JSON datasets, ready-to-import
+SQLite, PostgreSQL and MySQL/MariaDB SQL exports, manifests, checksums and the
+machine-readable quality report. Consumers can use these artifacts directly
+without constructing their own acquisition, normalization and export pipeline.
+The output must remain traceable to the curated inputs and their assessments.
+
+### Optional consumer adapters
+
+A third layer may provide native integration packages for Rust, JavaScript or
+TypeScript, Go, PHP and other ecosystems as demand warrants. These adapters
+may handle release discovery, downloads, integrity verification, compatibility,
+installation, querying and version transitions through a stable consumer-facing
+interface. They consume the versioned outputs and their quality metadata;
+they do not replace the source curation pipeline or dictate the storage engine
+of the consuming application.
+
+The curated data and distributed outputs must remain useful without any
+adapter. Adapters are optional convenience and interoperability products,
+not a prerequisite for using Geo Catalog.
+
 ## 1. Why this upgrade is necessary
 
 Geo Catalog v0.4.1 provides consistent identifiers, documented source assessments,
